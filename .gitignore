@@ -1,0 +1,8 @@
+*.xcodeproj
+build/
+build-sim/
+out/
+TestLots/
+Resources/cards.json
+__pycache__/
+.DS_Store
