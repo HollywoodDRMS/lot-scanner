@@ -25,12 +25,13 @@ enum CardReader {
         var quads = findRectangles(ci)
         // nothing card-shaped found: treat the whole photo as one card
         if quads.isEmpty { quads = [Quad.whole] }
-        let found: [FoundCard] = quads.compactMap { q in
+        var found: [FoundCard] = quads.compactMap { q in
             guard let card = readCard(ci, q, index: index) else { return nil }
             // a "card" with no readable text at all is probably not a card
             if card.text.name.isEmpty && card.text.number == nil && quads.count > 1 { return nil }
             return card
         }
+        if quads.count >= 2 { found += recoverMissed(ci, cards: quads, index: index) }
         // reading order: top to bottom, then left to right
         return found.sorted { a, b in
             let ay = a.corners.map(\.y).reduce(0, +) / 4, by = b.corners.map(\.y).reduce(0, +) / 4
@@ -69,6 +70,43 @@ enum CardReader {
         case .check: return 1
         case .none: return 0
         }
+    }
+
+    /// Cards the box finder missed: look for card numbers on the whole photo that aren't inside a found card,
+    /// and read a card-sized area around each one (the number sits at the bottom left or bottom right)
+    private static func recoverMissed(_ ci: CIImage, cards: [Quad], index: CardIndex) -> [FoundCard] {
+        guard let cg = context.createCGImage(ci, from: ci.extent) else { return [] }
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = .accurate
+        request.usesLanguageCorrection = false
+        try? VNImageRequestHandler(cgImage: cg, options: [:]).perform([request])
+        let ws = cards.map(\.box.width).sorted(), hs = cards.map(\.box.height).sorted()
+        let w = ws[ws.count / 2], h = hs[hs.count / 2]
+        var out: [FoundCard] = []
+        var taken = cards.map(\.box)
+        for obs in request.results ?? [] {
+            guard let text = obs.topCandidates(1).first?.string, CardText.findNumber(in: [text]) != nil else { continue }
+            let b = obs.boundingBox
+            if taken.contains(where: { $0.insetBy(dx: -0.01, dy: -0.01).contains(CGPoint(x: b.midX, y: b.midY)) }) { continue }
+            var best: FoundCard?
+            // number at the bottom left (newer cards) or bottom right (older cards)
+            for left in [true, false] {
+                let x = left ? b.minX - w * 0.06 : b.maxX - w * 0.94
+                let box = CGRect(x: x, y: b.minY - h * 0.03, width: w, height: h)
+                    .intersection(CGRect(x: 0, y: 0, width: 1, height: 1))
+                guard box.width > w * 0.8, box.height > h * 0.8 else { continue }
+                let q = Quad(topLeft: CGPoint(x: box.minX, y: box.maxY), topRight: CGPoint(x: box.maxX, y: box.maxY),
+                             bottomRight: CGPoint(x: box.maxX, y: box.minY), bottomLeft: CGPoint(x: box.minX, y: box.minY))
+                guard let card = readCard(ci, q, index: index), card.match.card != nil else { continue }
+                if best == nil || rank(card.match.confidence) > rank(best!.match.confidence) { best = card }
+            }
+            if let best {
+                out.append(best)
+                let xs = best.corners.map(\.x), ys = best.corners.map { 1 - $0.y }
+                taken.append(CGRect(x: xs.min()!, y: ys.min()!, width: xs.max()! - xs.min()!, height: ys.max()! - ys.min()!))
+            }
+        }
+        return out
     }
 
     // MARK: Finding the cards
@@ -120,7 +158,10 @@ enum CardReader {
         var kept: [Quad] = []
         for q in quads {
             if let i = kept.firstIndex(where: { overlap($0.box, q.box) > 0.6 }) {
-                if cardLike(q) < cardLike(kept[i]) - 0.03 { kept[i] = q }
+                let outer = kept[i].box, inner = q.box
+                let sizeShare = (inner.width * inner.height) / max(outer.width * outer.height, 0.0001)
+                // much smaller inside: it's the picture or a text box on the card, keep the whole card
+                if sizeShare > 0.72 && cardLike(q) < cardLike(kept[i]) - 0.03 { kept[i] = q }
                 continue
             }
             kept.append(q)
@@ -178,7 +219,7 @@ enum CardReader {
             if best == nil || score > best!.score {
                 best = Reading(image: UIImage(cgImage: cg), text: text, score: score)
             }
-            // a clear read the first way round is good enough
+            // a clear read the first way round (number found, near the bottom) is good enough
             if score > 60 && text.number != nil { break }
         }
         return best
@@ -206,16 +247,27 @@ enum CardReader {
         }
         var text = CardText()
         text.lines = lines.map(\.text)
-        let topLines = lines.filter { $0.box.midY > 0.72 }
+        let topLines = lines.filter { $0.box.midY > 0.74 }
         text.japanese = topLines.contains { CardText.hasJapanese($0.text) }
         // the number is near the bottom: look there first
         let bottomFirst = lines.sorted { $0.box.midY < $1.box.midY }.map(\.text)
         text.number = CardText.findNumber(in: bottomFirst)
+        // Vision can read upside-down text too: if the number is in the top half, the card is the wrong way up
+        var upsideDown = false
+        if text.number != nil,
+           let numberLine = lines.sorted(by: { $0.box.midY < $1.box.midY }).first(where: { CardText.findNumber(in: [$0.text]) != nil }),
+           numberLine.box.midY > 0.5 {
+            upsideDown = true
+        }
         text.setCode = text.japanese ? CardText.findJapaneseSetCode(in: bottomFirst) : CardText.findSetCode(in: bottomFirst)
         text.hp = CardText.findHP(in: topLines.map(\.text))
         text.name = name(from: topLines, japanese: text.japanese) ?? name(from: lines, japanese: text.japanese) ?? ""
         let letters = lines.filter { $0.confidence > 0.4 }.reduce(0) { $0 + $1.text.count }
-        let score = Double(letters) + (text.number != nil ? 60 : 0) + (text.name.isEmpty ? 0 : 20)
+        var score = Double(letters) + (text.number != nil ? 60 : 0) + (text.name.isEmpty ? 0 : 20)
+        if upsideDown {
+            score -= 150
+            text.number = nil
+        }
         return (text, score)
     }
 
@@ -229,13 +281,19 @@ enum CardReader {
             let lower = t.lowercased()
             if japanese {
                 guard CardText.hasJapanese(t), !skipWords.contains(where: { lower.hasPrefix($0) }) else { return nil }
-                return (t, line.box.height)
+                return (t, nameWeight(line.box))
             }
             guard t.filter(\.isLetter).count >= 3, line.confidence > 0.3,
-                  !skipWords.contains(where: { lower.hasPrefix($0) }), t.count <= 28 else { return nil }
-            return (t, line.box.height)
+                  !skipWords.contains(where: { lower.hasPrefix($0) }), t.count <= 28,
+                  !["weakness", "resistance", "retreat", "retreat cost", "illus"].contains(lower) else { return nil }
+            return (t, nameWeight(line.box))
         }
         return candidates.max { $0.1 < $1.1 }?.0
+    }
+
+    /// Bigger text and text nearer the top make a better name
+    private static func nameWeight(_ box: CGRect) -> CGFloat {
+        box.height * (box.midY > 0.84 ? 1.0 : box.midY > 0.74 ? 0.75 : 0.4)
     }
 
     // MARK: Pictures

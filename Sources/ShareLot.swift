@@ -126,7 +126,8 @@ struct LotsView: View {
                                     .font(.system(size: 12)).foregroundStyle(Theme.soft)
                             }
                             Spacer()
-                            Text(money(item.value)).font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.value)
+                            Text(money(item.id == lot.current.id ? lot.total : item.value))
+                                .font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.value)
                         }
                     }
                     .swipeActions {

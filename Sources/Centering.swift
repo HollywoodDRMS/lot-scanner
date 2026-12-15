@@ -61,16 +61,34 @@ struct Centering: Codable, Hashable {
             let dr = a.0 - b.0, dg = a.1 - b.1, db = a.2 - b.2
             return (dr * dr + dg * dg + db * db).squareRoot()
         }
-        /// How far in from the edge the border ends
+        // The border colour: what the card looks like 3–5% in from each side (the middle of the border on most
+        // cards). Shadows and table showing at the very edge of the photo don't count.
+        func sideSample(_ count: Int, _ sample: (Int) -> (Double, Double, Double)) -> (Double, Double, Double) {
+            var r = 0.0, g = 0.0, b = 0.0, n = 0.0
+            for i in (count * 3 / 100)...(count * 5 / 100) { let p = sample(i); r += p.0; g += p.1; b += p.2; n += 1 }
+            return (r / n, g / n, b / n)
+        }
+        let samples = [sideSample(w) { column($0) }, sideSample(w) { column(w - 1 - $0) },
+                       sideSample(h) { row($0) }, sideSample(h) { row(h - 1 - $0) }]
+        func median(_ v: [Double]) -> Double { let s = v.sorted(); return (s[1] + s[2]) / 2 }
+        let borderColour = (median(samples.map { $0.0 }), median(samples.map { $0.1 }), median(samples.map { $0.2 }))
+        // all four sides should share that colour, or it isn't a plain border (full-art cards)
+        guard samples.allSatisfy({ distance($0, borderColour) < 45 }) else { return nil }
+
+        /// Border width on one side: from where the border colour starts (skipping shadow or table at the edge)
+        /// to where the card's picture frame starts
         func border(count: Int, sample: (Int) -> (Double, Double, Double)) -> Int? {
-            let start = max(2, count * 15 / 1000), end = max(start + 2, count * 3 / 100)
-            var r = 0.0, g = 0.0, b = 0.0
-            for i in start..<end { let p = sample(i); r += p.0; g += p.1; b += p.2 }
-            let n = Double(end - start)
-            let edge = (r / n, g / n, b / n)
-            for i in end..<(count / 5) {
-                if distance(sample(i), edge) > 38 && distance(sample(i + 1), edge) > 38 && distance(sample(i + 2), edge) > 38 {
-                    return i
+            let limit = count / 5
+            var outer: Int?
+            for i in 0..<limit where distance(sample(i), borderColour) < 40 {
+                outer = i
+                break
+            }
+            guard let start = outer else { return nil }
+            for i in (start + 2)..<limit {
+                if distance(sample(i), borderColour) > 45 && distance(sample(i + 1), borderColour) > 45
+                    && distance(sample(i + 2), borderColour) > 45 {
+                    return i - start
                 }
             }
             return nil

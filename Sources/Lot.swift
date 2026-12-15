@@ -56,6 +56,10 @@ final class LotStore: ObservableObject {
     @Published private(set) var working: String?
 
     private let prices = PriceList.shared
+    /// How picture matching went for each card (for the test report)
+    private var pictureNotes: [UUID: String] = [:]
+    /// True while a lot is being read from the phone (so it isn't saved half-loaded)
+    private var loading = false
 
     nonisolated private static var root: URL {
         let url = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("lots")
@@ -106,6 +110,8 @@ final class LotStore: ObservableObject {
     }
 
     private func load() {
+        loading = true
+        defer { loading = false }
         let file = LotStore.folder(current.id).appendingPathComponent("lot.json")
         if let data = try? Data(contentsOf: file), let saved = try? JSONDecoder().decode(Saved.self, from: data) {
             photos = saved.photos
@@ -119,13 +125,14 @@ final class LotStore: ObservableObject {
     }
 
     private func save() {
+        guard !loading else { return }
         let file = LotStore.folder(current.id).appendingPathComponent("lot.json")
         if let data = try? JSONEncoder().encode(Saved(photos: photos, cards: cards, asking: asking)) {
             try? data.write(to: file, options: .atomic)
         }
         // keep the list of lots up to date
         current.cards = cards.count
-        current.value = total
+        if prices.ready { current.value = total }
         if let i = lots.firstIndex(where: { $0.id == current.id }) { lots[i] = current }
         if let data = try? JSONEncoder().encode(Index(lots: lots, current: current.id)) {
             try? data.write(to: LotStore.root.appendingPathComponent("index.json"), options: .atomic)
@@ -307,8 +314,9 @@ final class LotStore: ObservableObject {
             working = "Comparing pictures \(n + 1) of \(todo.count)…"
             guard let current = info(card), let photo = UIImage(contentsOfFile: LotStore.cropURL(card.id).path) else { continue }
             let options = [current] + card.alternatives.compactMap { prices.index.card($0) }
-            guard let verdict = await PictureMatcher.shared.pick(photo: photo, from: options),
-                  let i = cards.firstIndex(where: { $0.id == card.id }) else { continue }
+            let (result, note) = await PictureMatcher.shared.pick(photo: photo, from: options)
+            pictureNotes[card.id] = note
+            guard let verdict = result, let i = cards.firstIndex(where: { $0.id == card.id }) else { continue }
             if verdict.best.id != current.id && verdict.clear {
                 cards[i].cardID = verdict.best.id
                 cards[i].printing = verdict.best.defaultPrinting
@@ -401,7 +409,7 @@ final class LotStore: ObservableObject {
                     "photo": name, "seconds": Date().timeIntervalSince(started),
                     "readName": c.read.name, "readNumber": c.read.number?.printed ?? "", "readCode": c.read.setCode ?? "",
                     "readHP": c.read.hp, "japanese": c.read.japanese, "confidence": c.confidence.rawValue,
-                    "picture": c.pictureChecked,
+                    "picture": c.pictureChecked, "pictureNote": pictureNotes[c.id] ?? "",
                     "centering": c.centering.map { "\($0.leftRightWords) \($0.topBottomWords)" } ?? "",
                     "name": i?.name ?? "", "number": i?.number ?? "", "set": i?.set.name ?? "", "id": i?.id ?? 0,
                     "price": value(c), "lines": c.read.lines,

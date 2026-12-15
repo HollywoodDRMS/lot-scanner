@@ -158,7 +158,7 @@ jobs:
           rec_run share 12 -autoShare 1
           cp "$docs/share-preview.png" shots/share-preview.png || true
           # 3) live scan, with a test photo sliding past like a camera moving over the table
-          rec_run live 40 -fakeCamera lot-1-table.jpg
+          rec_run live 45 -fakeCamera lot-1-table.jpg
           ls -la shots
 
       - name: Save screenshots to the screenshots branch

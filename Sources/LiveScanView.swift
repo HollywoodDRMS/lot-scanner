@@ -38,6 +38,9 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
 
     let session = AVCaptureSession()
     private let queue = DispatchQueue(label: "live-scan", qos: .userInitiated)
+    /// Reading text is slow, so it happens on its own queue while the boxes keep following the cards
+    private let readQueue = DispatchQueue(label: "live-read", qos: .userInitiated)
+    private var reading = false
     private var index = CardIndex(cards: [], japaneseNames: [])
     private var state: [LiveTrack] = []
     private var busy = false
@@ -116,17 +119,17 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
         let started = Date()
         let W = CGFloat(cg.width), H = CGFloat(cg.height)
         let winW = W * 0.62, winH = min(H, winW * 1.3)
-        fakeTimer = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
+        fakeTimer = Timer.scheduledTimer(withTimeInterval: 0.15, repeats: true) { [weak self] _ in
             guard let self else { return }
-            let t = min(1, Date().timeIntervalSince(started) / 16)
+            let t = min(1, Date().timeIntervalSince(started) / 24)
             let x = (W - winW) * t
             let y = (H - winH) * 0.5
             guard let piece = cg.cropping(to: CGRect(x: x, y: y, width: winW, height: winH)) else { return }
             let frame = UIImage(cgImage: piece)
-            self.fakeFrame = frame
             self.queue.async {
                 guard !self.busy else { return }
                 self.busy = true
+                DispatchQueue.main.async { self.fakeFrame = frame }
                 self.process(CIImage(cgImage: piece))
                 self.busy = false
             }
@@ -144,7 +147,8 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
             processStack(ci, quads.first, now: now)
         } else {
             for q in quads { follow(ci, q, now: now) }
-            state.removeAll { now.timeIntervalSince($0.lastSeen) > 1.2 }
+            // forget cards gone for a while (added ones are kept a little longer, to spot them coming back)
+            state.removeAll { now.timeIntervalSince($0.lastSeen) > ($0.added ? 4 : 1.2) }
         }
         let snapshot = state.filter { now.timeIntervalSince($0.lastSeen) < 0.6 }
         DispatchQueue.main.async {
@@ -157,10 +161,11 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
         [q.topLeft, q.topRight, q.bottomRight, q.bottomLeft].map { CGPoint(x: $0.x, y: 1 - $0.y) }
     }
 
-    /// Table mode: keep following each card, read new ones, and add each card once
+    /// Table mode: follow every card on every frame (fast), read one unread card at a time (slow, on the
+    /// reading queue), and add each card once
     private func follow(_ ci: CIImage, _ q: CardReader.Quad, now: Date) {
         let box = q.screenBox
-        var i = state.firstIndex { now.timeIntervalSince($0.lastSeen) < 1.0 && CardReader.overlap($0.box, box) > 0.45 }
+        var i = state.firstIndex { now.timeIntervalSince($0.lastSeen) < 0.6 && CardReader.overlap($0.box, box) > 0.3 }
         if i == nil {
             state.append(LiveTrack(corners: corners(q), box: box))
             i = state.count - 1
@@ -170,19 +175,43 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
         state[k].box = box
         state[k].lastSeen = now
         let needsRead = !state[k].added && now.timeIntervalSince(state[k].lastRead) > 0.35
-        guard needsRead, let found = CardReader.readCard(ci, q, index: index) else { return }
+        guard needsRead, !reading else { return }
+        reading = true
         state[k].lastRead = now
+        let trackID = state[k].id
+        let index = self.index
+        readQueue.async {
+            let found = CardReader.readCard(ci, q, index: index)
+            self.queue.async {
+                self.reading = false
+                if let found { self.apply(found, to: trackID) }
+            }
+        }
+    }
+
+    /// A card was read: decide whether to add it
+    private func apply(_ found: FoundCard, to trackID: UUID) {
+        guard let k = state.firstIndex(where: { $0.id == trackID }) else { return }
+        let now = Date()
         state[k].found = found
         state[k].card = found.match.card
         state[k].confidence = found.match.confidence
-        if let id = found.match.card?.id { state[k].reads.append(id) }
+        guard let id = found.match.card?.id else { return }
+        state[k].reads.append(id)
         // add when it's sure, or when two reads in a row agree
         let reads = state[k].reads
         let agreed = reads.count >= 2 && reads[reads.count - 1] == reads[reads.count - 2]
-        if found.match.card != nil && (found.match.confidence == .sure || agreed) {
-            state[k].added = true
-            add(found)
+        guard found.match.confidence == .sure || agreed else { return }
+        state[k].added = true
+        // the camera lost a card for a moment and found it again: it's the same card, don't add it twice.
+        // (Two copies side by side are both on screen at once, so they still count as two.)
+        if let old = state.firstIndex(where: { $0.id != trackID && $0.added && $0.card?.id == id
+                                               && now.timeIntervalSince($0.lastSeen) > 0.12
+                                               && now.timeIntervalSince($0.lastSeen) < 4 }) {
+            state.remove(at: old)
+            return
         }
+        add(found)
     }
 
     /// One-by-one mode: one card under the camera; add it when it's read the same twice,
