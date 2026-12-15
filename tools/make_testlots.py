@@ -3,7 +3,7 @@ real card pictures laid out like photos of a lot: on a table, scattered (some si
 and in a binder page, with a slight camera angle, shadows and glare.
 Card pictures come from the free Pokémon TCG data (github.com/PokemonTCG/pokemon-tcg-data).
 Writes TestLots/lot-*.jpg and TestLots/expected.json (which card is where).
-Usage: python3 tools/make_testlots.py TestLots
+Usage: python3 tools/make_testlots.py TestLots [cards.json]   (cards.json adds a Japanese test photo)
 """
 import io
 import json
@@ -49,6 +49,34 @@ def pick_cards(n, seed):
             total = sets[sid].get("printedTotal") or sets[sid].get("total")
             chosen.append({"name": c["name"], "number": f"{c['number']}/{total}", "set": sets[sid]["name"], "img": img})
     return chosen
+
+
+def japanese_cards(cards_path, n, seed):
+    """Modern Japanese cards from our price list, with TCGplayer's pictures (white edges trimmed off)"""
+    rnd = random.Random(seed)
+    data = json.load(open(cards_path, encoding="utf-8"))
+    sets = data["sets"]
+    pool = [c for c in data["cards"]
+            if len(sets[c[3]]) > 5 and sets[c[3]][5] == "ja" and sets[c[3]][3] >= 2023 and c[6] and "/" in c[2]]
+    out = []
+    for c in rnd.sample(pool, min(len(pool), n * 3)):
+        if len(out) >= n:
+            break
+        try:
+            img = Image.open(io.BytesIO(fetch(f"https://tcgplayer-cdn.tcgplayer.com/product/{c[0]}_in_1000x1000.jpg"))).convert("RGB")
+        except Exception:
+            continue
+        # trim the white space around the card
+        gray = img.convert("L").point(lambda v: 255 if v < 235 else 0)
+        box = gray.getbbox()
+        if not box:
+            continue
+        img = img.crop(box)
+        w, h = img.size
+        if not 0.66 < w / h < 0.76:
+            continue
+        out.append({"name": c[1], "number": c[2], "set": sets[c[3]][1], "img": img.convert("RGBA")})
+    return out
 
 
 def fake_cards(n):
@@ -102,7 +130,7 @@ def finish(img, rnd):
     return img.filter(ImageFilter.GaussianBlur(0.6))
 
 
-def main(out_dir, fake=False):
+def main(out_dir, fake=False, cards_path=None):
     os.makedirs(out_dir, exist_ok=True)
     rnd = random.Random(7)
     cards = fake_cards(30) if fake else pick_cards(30, 11)
@@ -155,10 +183,22 @@ def main(out_dir, fake=False):
     img.save(os.path.join(out_dir, "lot-3-binder.jpg"), quality=86)
     expected["lot-3-binder.jpg"] = [{k: c[k] for k in ("name", "number", "set")} for c in lot]
 
+    # 4) Japanese cards on a light table
+    if cards_path and os.path.exists(cards_path):
+        jp = japanese_cards(cards_path, 6, 5)
+        if jp:
+            img = table(W, H, rnd, dark=False)
+            for i, c in enumerate(jp):
+                place(img, c["img"], 760 + (i % 3) * 1250, 800 + (i // 3) * 1350, 1100, rnd.uniform(-4, 4))
+            img = finish(camera_angle(img, rnd, 0.03), rnd)
+            img.save(os.path.join(out_dir, "lot-4-japanese.jpg"), quality=88)
+            expected["lot-4-japanese.jpg"] = [{k: c[k] for k in ("name", "number", "set")} for c in jp]
+
     with open(os.path.join(out_dir, "expected.json"), "w", encoding="utf-8") as f:
         json.dump(expected, f, ensure_ascii=False, indent=1)
     print("wrote", sorted(os.listdir(out_dir)))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], fake="--fake" in sys.argv)
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    main(args[0], fake="--fake" in sys.argv, cards_path=args[1] if len(args) > 1 else None)

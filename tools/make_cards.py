@@ -1,10 +1,13 @@
-"""Builds cards.json: every English Pokémon card with its card number, set and TCGplayer market prices
+"""Builds cards.json: every English and Japanese Pokémon card with its card number, set and TCGplayer market prices
 (one price per printing: Normal, Holofoil, Reverse Holofoil, 1st Edition...).
 Prices come from TCGCSV (tcgcsv.com), a free daily copy of TCGplayer's catalog and prices.
 Set codes printed on newer cards (like "PAL" or "SVI") come from the free Pokémon TCG data on GitHub.
 Runs once a day on GitHub; the app only reads our copy.
 Usage: python3 tools/make_cards.py out/cards.json
 """
+import csv
+import datetime
+import io
 import json
 import os
 import re
@@ -13,18 +16,22 @@ import time
 import unicodedata
 import urllib.request
 
-BASE = "https://tcgcsv.com/tcgplayer/3"   # 3 = Pokémon (English)
+TCGCSV = "https://tcgcsv.com/tcgplayer"
+CATEGORIES = [(3, "en"), (85, "ja")]   # 3 = Pokémon (English), 85 = Pokémon Japan
+POKEAPI_NAMES = "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv"
+# Slab Roller's saved daily prices (cards worth $1+), used for the price trends
+HISTORY = "https://raw.githubusercontent.com/HollywoodDRMS/slab-roller/pool/history/{}.json"
 PTCG_SETS = "https://raw.githubusercontent.com/PokemonTCG/pokemon-tcg-data/master/sets/en.json"
 HEADERS = {"User-Agent": "LotScanner/1.0 (github.com/HollywoodDRMS/lot-scanner)"}
 PLACEHOLDERS = {999.99, 9999.99, 99999.99, 999999.99}
 
 
-def get(url):
+def get(url, raw=False):
     for attempt in range(4):
         try:
             req = urllib.request.Request(url, headers=HEADERS)
             with urllib.request.urlopen(req, timeout=60) as r:
-                return json.load(r)
+                return r.read() if raw else json.load(r)
         except Exception as e:
             print(f"retry {attempt + 1}: {url}: {e}", file=sys.stderr)
             time.sleep(3 * (attempt + 1))
@@ -75,6 +82,46 @@ def clean_name(name):
     return re.sub(r"\s+-\s+[A-Za-z]*\d+[a-z]?/[A-Za-z]*\d+$", "", name).strip()
 
 
+def japanese_names():
+    """Japanese Pokémon names -> English (ピカチュウ -> Pikachu), from PokeAPI's data on GitHub"""
+    try:
+        rows = list(csv.DictReader(io.StringIO(get(POKEAPI_NAMES, raw=True).decode("utf-8"))))
+    except Exception as e:
+        print("no Japanese names today:", e, file=sys.stderr)
+        return []
+    english = {r["pokemon_species_id"]: r["name"] for r in rows if r["local_language_id"] == "9"}
+    out = set()
+    for r in rows:
+        if r["local_language_id"] in ("1", "11") and r["pokemon_species_id"] in english:
+            out.add((r["name"], english[r["pokemon_species_id"]]))
+    return sorted(out, key=lambda x: -len(x[0]))
+
+
+def price_trends():
+    """productId -> [% change over 7 days, % change over 30 days] (null when there's no older price)"""
+    out = {}
+    for shard in range(64):
+        try:
+            h = get(HISTORY.format(shard))
+        except RuntimeError:
+            continue
+        days = [datetime.date.fromisoformat(d) for d in h.get("days", [])]
+        if not days:
+            continue
+        for pid, series in h.get("p", {}).items():
+            points = [(d, v) for d, v in zip(days, series) if v]
+            if len(points) < 2:
+                continue
+            last_day, last = points[-1]
+            res = []
+            for back in (7, 30):
+                old = [v for d, v in points if d <= last_day - datetime.timedelta(days=back - 2)]
+                res.append(round((last - old[-1]) * 100 / old[-1]) if old and old[-1] > 0 else None)
+            if any(r is not None for r in res):
+                out[pid] = res
+    return out
+
+
 def main(out_path):
     started = time.time()
     codes = {}
@@ -85,8 +132,6 @@ def main(out_path):
     except RuntimeError:
         print("no set codes today", file=sys.stderr)
 
-    groups = get(f"{BASE}/groups")["results"]
-    groups.sort(key=lambda g: g.get("publishedOn") or "")
     printings, rarities = [], []
     p_index, r_index = {}, {}
 
@@ -97,40 +142,52 @@ def main(out_path):
         return index[value]
 
     sets, cards = [], []
-    for g in groups:
-        name = g.get("name", "")
-        products = get(f"{BASE}/{g['groupId']}/products")["results"]
-        singles = [p for p in products if field(p, "Number")]
-        if not singles:
-            continue
-        prices = get(f"{BASE}/{g['groupId']}/prices")["results"]
-        time.sleep(0.15)
-        by_product = {}
-        for p in prices:
-            value, est = price_of(p)
-            if value > 0:
-                sub = p.get("subTypeName") or "Normal"
-                by_product.setdefault(p["productId"], []).append([idx(printings, p_index, sub), value, est])
-        key = group_key(name)
-        code = codes.get(key) or next((c for k, c in codes.items() if key and k.startswith(key + " ")), "")
-        set_index = len(sets)
-        sets.append([g["groupId"], name, (g.get("abbreviation") or "").upper(),
-                     int((g.get("publishedOn") or "0")[:4] or 0), code])
-        for p in singles:
-            hp = field(p, "HP")
-            cards.append([
-                p["productId"],
-                clean_name(p.get("name", "")),
-                field(p, "Number"),
-                set_index,
-                int(hp) if hp.isdigit() else 0,
-                idx(rarities, r_index, field(p, "Rarity")),
-                sorted(by_product.get(p["productId"], []), key=lambda x: x[0]),
-            ])
-        print(f"{name}: {len(singles)} cards  code={code or '-'} abbr={g.get('abbreviation')}")
+    for category, lang in CATEGORIES:
+        groups = get(f"{TCGCSV}/{category}/groups")["results"]
+        groups.sort(key=lambda g: g.get("publishedOn") or "")
+        for g in groups:
+            name = g.get("name", "")
+            products = get(f"{TCGCSV}/{category}/{g['groupId']}/products")["results"]
+            singles = [p for p in products if field(p, "Number")]
+            if not singles:
+                continue
+            prices = get(f"{TCGCSV}/{category}/{g['groupId']}/prices")["results"]
+            time.sleep(0.15)
+            by_product = {}
+            for p in prices:
+                value, est = price_of(p)
+                if value > 0:
+                    sub = p.get("subTypeName") or "Normal"
+                    by_product.setdefault(p["productId"], []).append([idx(printings, p_index, sub), value, est])
+            code = ""
+            if lang == "en":
+                key = group_key(name)
+                code = codes.get(key) or next((c for k, c in codes.items() if key and k.startswith(key + " ")), "")
+            set_index = len(sets)
+            sets.append([g["groupId"], name, (g.get("abbreviation") or "").upper(),
+                         int((g.get("publishedOn") or "0")[:4] or 0), code, lang])
+            for p in singles:
+                hp = field(p, "HP")
+                cards.append([
+                    p["productId"],
+                    clean_name(p.get("name", "")),
+                    field(p, "Number"),
+                    set_index,
+                    int(hp) if hp.isdigit() else 0,
+                    idx(rarities, r_index, field(p, "Rarity")),
+                    sorted(by_product.get(p["productId"], []), key=lambda x: x[0]),
+                ])
+            print(f"[{lang}] {name}: {len(singles)} cards  code={code or '-'} abbr={g.get('abbreviation')}")
+
+    trends = price_trends()
+    for c in cards:
+        t = trends.get(str(c[0]))
+        if t:
+            c.append(t)
+    print(f"price trends for {sum(1 for c in cards if len(c) > 7)} cards")
 
     out = {"updated": time.strftime("%Y-%m-%d"), "printings": printings, "rarities": rarities,
-           "sets": sets, "cards": cards}
+           "sets": sets, "cards": cards, "jpNames": japanese_names()}
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))

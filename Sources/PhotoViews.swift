@@ -14,11 +14,19 @@ struct PhotoListView: View {
                 ForEach(lot.photos.reversed()) { photo in
                     NavigationLink { PhotoDetailView(photoID: photo.id) } label: {
                         HStack(spacing: 12) {
-                            LocalImage(url: LotStore.photoURL(photo.id))
-                                .frame(width: 90, height: 68)
-                                .clipShape(RoundedRectangle(cornerRadius: 8))
+                            if photo.kind == "live" {
+                                Image(systemName: "viewfinder")
+                                    .font(.system(size: 28))
+                                    .foregroundStyle(Theme.accent)
+                                    .frame(width: 90, height: 68)
+                                    .background(RoundedRectangle(cornerRadius: 8).fill(Theme.accent.opacity(0.12)))
+                            } else {
+                                LocalImage(url: LotStore.photoURL(photo.id))
+                                    .frame(width: 90, height: 68)
+                                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                            }
                             VStack(alignment: .leading, spacing: 3) {
-                                Text("\(photo.found) \(photo.found == 1 ? "card" : "cards") found")
+                                Text("\(photo.kind == "live" ? "Live scan: " : "")\(photo.found) \(photo.found == 1 ? "card" : "cards") found")
                                     .font(.system(size: 16, weight: .semibold))
                                 Text(photo.date.formatted(date: .abbreviated, time: .shortened))
                                     .font(.system(size: 12)).foregroundStyle(Theme.soft)
@@ -56,11 +64,25 @@ struct PhotoDetailView: View {
     @State private var image: UIImage?
 
     private var cards: [LotCard] { lot.cards.filter { $0.photo == photoID } }
+    private var isLive: Bool { lot.photos.first(where: { $0.id == photoID })?.kind == "live" }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                if let image {
+                if isLive {
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
+                        ForEach(cards) { card in
+                            VStack(spacing: 3) {
+                                LocalImage(url: LotStore.cropURL(card.id))
+                                    .aspectRatio(63.0 / 88.0, contentMode: .fit)
+                                    .clipShape(RoundedRectangle(cornerRadius: 4))
+                                Text(lot.info(card) == nil ? "?" : money(lot.value(card)))
+                                    .font(.system(size: 11, weight: .bold)).foregroundStyle(Theme.value)
+                            }
+                            .onTapGesture { picked = card }
+                        }
+                    }
+                } else if let image {
                     GeometryReader { geo in
                         let size = fit(image.size, in: geo.size.width)
                         ZStack(alignment: .topLeading) {
@@ -97,7 +119,7 @@ struct PhotoDetailView: View {
         .navigationTitle("\(cards.count) cards")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $picked) { card in
-            CardDetailView(cardID: card.id).environmentObject(lot)
+            CardDetailView(ids: [card.id]).environmentObject(lot)
         }
         .task { image = UIImage(contentsOfFile: LotStore.photoURL(photoID).path) }
     }

@@ -36,7 +36,7 @@ jobs:
         continue-on-error: true
         run: |
           pip install -q pillow
-          python3 tools/make_testlots.py out/TestLots
+          python3 tools/make_testlots.py out/TestLots out/cards.json
 
       - uses: actions/upload-artifact@v4
         with:
@@ -144,15 +144,21 @@ jobs:
             wait $rec || true
             xcrun simctl terminate "$udid" $app || true
           }
-          # 1) scan the three test photos (cards on a table, scattered, binder page)
-          rec_run scan 120 -testLot 1
+          # 1) scan the test photos (cards on a table, scattered, binder page, Japanese cards)
+          rec_run scan 200 -testLot 1 -testAsking 1
           cp "$docs/test-results.json" shots/test-results.json || true
           if [ -f shots/test-results.json ]; then
             python3 tools/check_test.py data/TestLots/expected.json shots/test-results.json | tee shots/check.txt
           fi
-          # 2) the same lot: a photo with boxes, and the top card up close
+          # 2) the same lot: a photo with boxes, the top card up close (top and bottom), lots, sharing
           rec_run photo 12 -autoPhoto 1
           rec_run detail 12 -autoDetail 1
+          rec_run grading 14 -autoDetail 1 -detailBottom 1
+          rec_run lots 10 -autoLots 1
+          rec_run share 12 -autoShare 1
+          cp "$docs/share-preview.png" shots/share-preview.png || true
+          # 3) live scan, with a test photo sliding past like a camera moving over the table
+          rec_run live 40 -fakeCamera lot-1-table.jpg
           ls -la shots
 
       - name: Save screenshots to the screenshots branch

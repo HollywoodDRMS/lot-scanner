@@ -1,0 +1,422 @@
+import SwiftUI
+import AVFoundation
+import AudioToolbox
+
+/// A card the camera is following from frame to frame
+struct LiveTrack: Identifiable {
+    let id = UUID()
+    /// Where it is on screen: 0 to 1, top-left origin
+    var corners: [CGPoint]
+    var box: CGRect
+    var card: CardInfo?
+    var confidence: MatchConfidence = .none
+    var lastSeen = Date()
+    var lastRead = Date.distantPast
+    var reads: [Int] = []
+    var added = false
+    var found: FoundCard?
+}
+
+/// Runs the camera (or, on the test iPhone, slides across a test photo) and reads cards as they appear
+final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSampleBufferDelegate {
+    enum Mode: String, CaseIterable {
+        case table = "Table"
+        case stack = "One by one"
+    }
+
+    @Published var mode = Mode.table {
+        didSet { queue.async { self.state = []; self.stackLast = nil; self.stackSawEmpty = true } }
+    }
+    @Published private(set) var tracks: [LiveTrack] = []
+    /// Upright frame size, for drawing boxes in the right places
+    @Published private(set) var frameSize = CGSize(width: 9, height: 16)
+    @Published private(set) var fakeFrame: UIImage?
+    @Published private(set) var message: String?
+
+    /// Called on the main thread for each card to add
+    var onAdd: ((FoundCard) -> Void)?
+
+    let session = AVCaptureSession()
+    private let queue = DispatchQueue(label: "live-scan", qos: .userInitiated)
+    private var index = CardIndex(cards: [], japaneseNames: [])
+    private var state: [LiveTrack] = []
+    private var busy = false
+    private var stackLast: Int?
+    private var stackCandidate: Int?
+    private var stackSawEmpty = true
+    private var emptySince: Date?
+    private var fakeTimer: Timer?
+
+    func start(index: CardIndex) {
+        self.index = index
+        if let name = UserDefaults.standard.string(forKey: "fakeCamera") {
+            startFake(name)
+            return
+        }
+        AVCaptureDevice.requestAccess(for: .video) { ok in
+            guard ok else {
+                DispatchQueue.main.async { self.message = "Lot Scanner needs the camera. Turn it on in Settings > Lot Scanner." }
+                return
+            }
+            self.queue.async { self.configure() }
+        }
+    }
+
+    func stop() {
+        fakeTimer?.invalidate()
+        fakeTimer = nil
+        queue.async { if self.session.isRunning { self.session.stopRunning() } }
+    }
+
+    private func configure() {
+        session.beginConfiguration()
+        if session.canSetSessionPreset(.hd4K3840x2160) {
+            session.sessionPreset = .hd4K3840x2160
+        } else {
+            session.sessionPreset = .hd1920x1080
+        }
+        guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back),
+              let input = try? AVCaptureDeviceInput(device: device), session.canAddInput(input) else {
+            session.commitConfiguration()
+            DispatchQueue.main.async { self.message = "The camera isn't available." }
+            return
+        }
+        session.addInput(input)
+        let output = AVCaptureVideoDataOutput()
+        output.alwaysDiscardsLateVideoFrames = true
+        output.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA]
+        output.setSampleBufferDelegate(self, queue: queue)
+        if session.canAddOutput(output) { session.addOutput(output) }
+        session.commitConfiguration()
+        if (try? device.lockForConfiguration()) != nil {
+            if device.isFocusModeSupported(.continuousAutoFocus) { device.focusMode = .continuousAutoFocus }
+            if device.isAutoFocusRangeRestrictionSupported { device.autoFocusRangeRestriction = .near }
+            device.unlockForConfiguration()
+        }
+        session.startRunning()
+    }
+
+    func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
+        guard let pixels = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
+        // the camera's pictures are sideways; turn them upright for a phone held straight
+        let ci = CIImage(cvPixelBuffer: pixels).oriented(.right)
+        let upright = ci.transformed(by: CGAffineTransform(translationX: -ci.extent.minX, y: -ci.extent.minY))
+        process(upright)
+    }
+
+    // MARK: Test iPhone: slide across a test photo like a hand-held camera
+
+    private func startFake(_ name: String) {
+        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        guard let photo = UIImage(contentsOfFile: docs.appendingPathComponent("TestLots").appendingPathComponent(name).path),
+              let cg = photo.cgImage else {
+            message = "No test photo"
+            return
+        }
+        let started = Date()
+        let W = CGFloat(cg.width), H = CGFloat(cg.height)
+        let winW = W * 0.62, winH = min(H, winW * 1.3)
+        fakeTimer = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
+            guard let self else { return }
+            let t = min(1, Date().timeIntervalSince(started) / 16)
+            let x = (W - winW) * t
+            let y = (H - winH) * 0.5
+            guard let piece = cg.cropping(to: CGRect(x: x, y: y, width: winW, height: winH)) else { return }
+            let frame = UIImage(cgImage: piece)
+            self.fakeFrame = frame
+            self.queue.async {
+                guard !self.busy else { return }
+                self.busy = true
+                self.process(CIImage(cgImage: piece))
+                self.busy = false
+            }
+        }
+    }
+
+    // MARK: Reading frames (on the live-scan queue)
+
+    private func process(_ ci: CIImage) {
+        let now = Date()
+        let size = ci.extent.size
+        var quads = CardReader.findRectangles(ci, minimumSize: mode == .stack ? 0.3 : 0.1)
+        if mode == .stack {
+            quads = Array(quads.sorted { $0.box.width * $0.box.height > $1.box.width * $1.box.height }.prefix(1))
+            processStack(ci, quads.first, now: now)
+        } else {
+            for q in quads { follow(ci, q, now: now) }
+            state.removeAll { now.timeIntervalSince($0.lastSeen) > 1.2 }
+        }
+        let snapshot = state.filter { now.timeIntervalSince($0.lastSeen) < 0.6 }
+        DispatchQueue.main.async {
+            self.frameSize = size
+            self.tracks = snapshot
+        }
+    }
+
+    private func corners(_ q: CardReader.Quad) -> [CGPoint] {
+        [q.topLeft, q.topRight, q.bottomRight, q.bottomLeft].map { CGPoint(x: $0.x, y: 1 - $0.y) }
+    }
+
+    /// Table mode: keep following each card, read new ones, and add each card once
+    private func follow(_ ci: CIImage, _ q: CardReader.Quad, now: Date) {
+        let box = q.screenBox
+        var i = state.firstIndex { now.timeIntervalSince($0.lastSeen) < 1.0 && CardReader.overlap($0.box, box) > 0.45 }
+        if i == nil {
+            state.append(LiveTrack(corners: corners(q), box: box))
+            i = state.count - 1
+        }
+        guard let k = i else { return }
+        state[k].corners = corners(q)
+        state[k].box = box
+        state[k].lastSeen = now
+        let needsRead = !state[k].added && now.timeIntervalSince(state[k].lastRead) > 0.35
+        guard needsRead, let found = CardReader.readCard(ci, q, index: index) else { return }
+        state[k].lastRead = now
+        state[k].found = found
+        state[k].card = found.match.card
+        state[k].confidence = found.match.confidence
+        if let id = found.match.card?.id { state[k].reads.append(id) }
+        // add when it's sure, or when two reads in a row agree
+        let reads = state[k].reads
+        let agreed = reads.count >= 2 && reads[reads.count - 1] == reads[reads.count - 2]
+        if found.match.card != nil && (found.match.confidence == .sure || agreed) {
+            state[k].added = true
+            add(found)
+        }
+    }
+
+    /// One-by-one mode: one card under the camera; add it when it's read the same twice,
+    /// unless it's the same card as last time and the camera never saw an empty table in between
+    private func processStack(_ ci: CIImage, _ q: CardReader.Quad?, now: Date) {
+        guard let q else {
+            if emptySince == nil { emptySince = now }
+            if let e = emptySince, now.timeIntervalSince(e) > 0.3 { stackSawEmpty = true }
+            state = []
+            return
+        }
+        emptySince = nil
+        var track = state.first ?? LiveTrack(corners: corners(q), box: q.screenBox)
+        track.corners = corners(q)
+        track.box = q.screenBox
+        track.lastSeen = now
+        if let found = CardReader.readCard(ci, q, index: index) {
+            track.found = found
+            track.card = found.match.card
+            track.confidence = found.match.confidence
+            let id = found.match.card?.id
+            let stable = id != nil && id == stackCandidate
+            stackCandidate = id
+            if stable, let id, id != stackLast || stackSawEmpty {
+                stackLast = id
+                stackSawEmpty = false
+                track.added = true
+                add(found)
+            } else if id != stackLast {
+                track.added = false
+            }
+        }
+        state = [track]
+    }
+
+    private func add(_ found: FoundCard) {
+        DispatchQueue.main.async {
+            AudioServicesPlaySystemSound(1057)
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+            self.onAdd?(found)
+        }
+    }
+}
+
+struct LiveScanView: View {
+    @EnvironmentObject var lot: LotStore
+    @ObservedObject private var prices = PriceList.shared
+    @StateObject private var engine = LiveEngine()
+    @Environment(\.dismiss) private var dismiss
+    @State private var session: UUID?
+    @State private var addedIDs: [UUID] = []
+    @State private var lastName: String?
+
+    private var addedValue: Double {
+        addedIDs.compactMap { id in lot.cards.first(where: { $0.id == id }) }.reduce(0) { $0 + lot.value($1) }
+    }
+
+    var body: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+            GeometryReader { geo in
+                let rect = fit(engine.frameSize, in: geo.size)
+                ZStack(alignment: .topLeading) {
+                    if let frame = engine.fakeFrame {
+                        Image(uiImage: frame).resizable().scaledToFit()
+                            .frame(width: geo.size.width, height: geo.size.height)
+                    } else {
+                        CameraPreview(session: engine.session)
+                    }
+                    ForEach(engine.tracks) { t in
+                        TrackOutline(track: t, rect: rect)
+                    }
+                }
+            }
+            .ignoresSafeArea()
+
+            VStack(spacing: 0) {
+                HStack {
+                    Button {
+                        close()
+                    } label: {
+                        Text("Done").font(.system(size: 17, weight: .bold))
+                            .padding(.horizontal, 16).padding(.vertical, 9)
+                            .background(Capsule().fill(Color.black.opacity(0.6)))
+                    }
+                    Spacer()
+                    Picker("Mode", selection: $engine.mode) {
+                        ForEach(LiveEngine.Mode.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                    .frame(width: 200)
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 8)
+                Spacer()
+                bottomPanel
+            }
+            .foregroundStyle(Color.white)
+
+            if let message = engine.message {
+                Text(message)
+                    .multilineTextAlignment(.center)
+                    .padding(20)
+                    .background(RoundedRectangle(cornerRadius: 16).fill(Theme.panel))
+                    .padding(30)
+            }
+        }
+        .preferredColorScheme(.dark)
+        .task {
+            var waited = 0
+            while !prices.ready && waited < 60 {
+                try? await Task.sleep(nanoseconds: 500_000_000)
+                waited += 1
+            }
+            session = lot.startLiveSession()
+            engine.onAdd = { found in
+                guard let session else { return }
+                let card = lot.keep(found, photo: session, append: true)
+                addedIDs.append(card.id)
+                lastName = found.match.card?.name
+            }
+            engine.start(index: prices.index)
+        }
+        .onDisappear { engine.stop() }
+    }
+
+    private var bottomPanel: some View {
+        VStack(spacing: 10) {
+            Text(engine.mode == .table
+                 ? "Move slowly over the cards. Each one is added once, with a beep."
+                 : "Hold still over one card at a time and swap cards. It beeps as each is added.")
+                .font(.system(size: 13))
+                .multilineTextAlignment(.center)
+                .foregroundStyle(Color.white.opacity(0.85))
+            HStack(alignment: .center) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("\(addedIDs.count) added · \(money(addedValue))")
+                        .font(.system(size: 20, weight: .heavy))
+                        .monospacedDigit()
+                    Text(lastName.map { "Last: \($0)" } ?? "Nothing added yet")
+                        .font(.system(size: 13))
+                        .foregroundStyle(Theme.soft)
+                        .lineLimit(1)
+                }
+                Spacer()
+                Button {
+                    if let last = addedIDs.popLast() {
+                        lot.remove(last)
+                        lastName = addedIDs.last.flatMap { id in lot.cards.first(where: { $0.id == id }) }.flatMap { lot.info($0)?.name }
+                    }
+                } label: {
+                    Label("Undo", systemImage: "arrow.uturn.backward")
+                        .font(.system(size: 15, weight: .bold))
+                        .padding(.horizontal, 14).padding(.vertical, 10)
+                        .background(Capsule().fill(Color.white.opacity(0.15)))
+                }
+                .disabled(addedIDs.isEmpty)
+            }
+        }
+        .padding(16)
+        .background(RoundedRectangle(cornerRadius: 20).fill(Color.black.opacity(0.7)))
+        .padding(.horizontal, 12)
+        .padding(.bottom, 8)
+    }
+
+    private func close() {
+        engine.stop()
+        if let session { lot.endLiveSession(session) }
+        dismiss()
+    }
+
+    /// Where the frame sits on screen when fitted (no cropping)
+    private func fit(_ frame: CGSize, in box: CGSize) -> CGRect {
+        guard frame.width > 0, frame.height > 0 else { return CGRect(origin: .zero, size: box) }
+        let scale = min(box.width / frame.width, box.height / frame.height)
+        let w = frame.width * scale, h = frame.height * scale
+        return CGRect(x: (box.width - w) / 2, y: (box.height - h) / 2, width: w, height: h)
+    }
+}
+
+private struct TrackOutline: View {
+    let track: LiveTrack
+    let rect: CGRect
+
+    private var color: Color {
+        if track.added { return Theme.value }
+        if track.card != nil { return Theme.warn }
+        return Color.white
+    }
+
+    var body: some View {
+        let pts = track.corners.map { CGPoint(x: rect.minX + $0.x * rect.width, y: rect.minY + $0.y * rect.height) }
+        let xs = pts.map(\.x), ys = pts.map(\.y)
+        ZStack(alignment: .topLeading) {
+            Path { p in
+                guard let first = pts.first else { return }
+                p.move(to: first)
+                for pt in pts.dropFirst() { p.addLine(to: pt) }
+                p.closeSubpath()
+            }
+            .stroke(color, lineWidth: 3)
+            VStack(spacing: 1) {
+                if let card = track.card {
+                    Text(card.name).font(.system(size: 11, weight: .bold)).lineLimit(1)
+                    Text(card.price(nil).map { money($0.price) } ?? "–").font(.system(size: 13, weight: .heavy))
+                } else {
+                    Text("Reading…").font(.system(size: 11, weight: .bold))
+                }
+            }
+            .padding(.horizontal, 6).padding(.vertical, 3)
+            .background(RoundedRectangle(cornerRadius: 6).fill(Color.black.opacity(0.75)))
+            .foregroundStyle(color)
+            .frame(maxWidth: max(60, (xs.max() ?? 0) - (xs.min() ?? 0)))
+            .position(x: ((xs.min() ?? 0) + (xs.max() ?? 0)) / 2, y: ((ys.min() ?? 0) + (ys.max() ?? 0)) / 2)
+        }
+    }
+}
+
+/// The live camera picture (fitted, not cropped, so the boxes line up)
+struct CameraPreview: UIViewRepresentable {
+    let session: AVCaptureSession
+
+    final class PreviewView: UIView {
+        override class var layerClass: AnyClass { AVCaptureVideoPreviewLayer.self }
+        var preview: AVCaptureVideoPreviewLayer { layer as! AVCaptureVideoPreviewLayer }
+    }
+
+    func makeUIView(context: Context) -> PreviewView {
+        let v = PreviewView()
+        v.preview.session = session
+        v.preview.videoGravity = .resizeAspect
+        v.backgroundColor = .black
+        return v
+    }
+
+    func updateUIView(_ view: PreviewView, context: Context) {}
+}

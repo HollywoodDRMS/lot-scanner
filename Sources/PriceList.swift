@@ -17,6 +17,10 @@ struct SetInfo: Hashable {
     let year: Int
     /// The code printed on newer cards, like "PAL"
     let code: String
+    /// "en" or "ja"
+    let lang: String
+
+    var japanese: Bool { lang == "ja" }
 }
 
 struct CardInfo: Identifiable, Hashable {
@@ -27,6 +31,9 @@ struct CardInfo: Identifiable, Hashable {
     let hp: Int
     let rarity: String
     let prices: [PricePoint]
+    /// How much the price moved: % over the last 7 and 30 days (from saved daily prices)
+    var trend7: Int?
+    var trend30: Int?
 
     var smallImage: URL? { URL(string: "https://tcgplayer-cdn.tcgplayer.com/product/\(id)_200w.jpg") }
     var bigImage: URL? { URL(string: "https://tcgplayer-cdn.tcgplayer.com/product/\(id)_in_1000x1000.jpg") }
@@ -64,7 +71,10 @@ final class PriceList: ObservableObject {
     @Published private(set) var updated = ""
     @Published private(set) var count = 0
 
-    private(set) var index = CardIndex(cards: [])
+    private(set) var index = CardIndex(cards: [], japaneseNames: [])
+
+    /// Japanese Pokémon names -> English, like ピカチュウ -> Pikachu
+    private(set) var japaneseNames: [(String, String)] = []
 
     private let remote = URL(string: "https://raw.githubusercontent.com/HollywoodDRMS/lot-scanner/data/cards.json")
     private var cacheFile: URL {
@@ -92,10 +102,11 @@ final class PriceList: ObservableObject {
         }
     }
 
-    private func install(_ parsed: (String, [CardInfo])) {
-        index = CardIndex(cards: parsed.1)
-        updated = parsed.0
-        count = parsed.1.count
+    private func install(_ parsed: Parsed) {
+        index = CardIndex(cards: parsed.cards, japaneseNames: parsed.japaneseNames)
+        japaneseNames = parsed.japaneseNames
+        updated = parsed.updated
+        count = parsed.cards.count
         ready = true
     }
 
@@ -121,7 +132,13 @@ final class PriceList: ObservableObject {
         return String(head[r]).components(separatedBy: "\"").dropLast().last ?? ""
     }
 
-    nonisolated static func parse(_ data: Data) -> (String, [CardInfo])? {
+    struct Parsed {
+        let updated: String
+        let cards: [CardInfo]
+        let japaneseNames: [(String, String)]
+    }
+
+    nonisolated static func parse(_ data: Data) -> Parsed? {
         guard let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let printings = root["printings"] as? [String],
               let rarities = root["rarities"] as? [String],
@@ -129,7 +146,7 @@ final class PriceList: ObservableObject {
               let rawCards = root["cards"] as? [[Any]] else { return nil }
         let sets: [SetInfo] = rawSets.map { s in
             SetInfo(id: s[0] as? Int ?? 0, name: s[1] as? String ?? "", abbreviation: s[2] as? String ?? "",
-                    year: s[3] as? Int ?? 0, code: s[4] as? String ?? "")
+                    year: s[3] as? Int ?? 0, code: s[4] as? String ?? "", lang: s.count > 5 ? (s[5] as? String ?? "en") : "en")
         }
         var cards: [CardInfo] = []
         cards.reserveCapacity(rawCards.count)
@@ -141,11 +158,15 @@ final class PriceList: ObservableObject {
                 return PricePoint(printing: printings[pi], price: value, estimate: (p[2] as? Int ?? 0) == 1)
             }
             let ri = c[5] as? Int ?? -1
+            let trend = c.count > 7 ? (c[7] as? [Any] ?? []) : []
             cards.append(CardInfo(id: id, name: c[1] as? String ?? "", number: c[2] as? String ?? "", set: sets[si],
                                   hp: c[4] as? Int ?? 0, rarity: ri >= 0 && ri < rarities.count ? rarities[ri] : "",
-                                  prices: prices))
+                                  prices: prices,
+                                  trend7: trend.count > 0 ? trend[0] as? Int : nil,
+                                  trend30: trend.count > 1 ? trend[1] as? Int : nil))
         }
-        return (root["updated"] as? String ?? "", cards)
+        let names: [(String, String)] = (root["jpNames"] as? [[String]] ?? []).compactMap { $0.count == 2 ? ($0[0], $0[1]) : nil }
+        return Parsed(updated: root["updated"] as? String ?? "", cards: cards, japaneseNames: names)
     }
 }
 
@@ -153,27 +174,39 @@ final class PriceList: ObservableObject {
 
 struct CardIndex {
     let cards: [CardInfo]
+    let japaneseNames: [(String, String)]
+    // keys start with the language, like "en|58/102", so English and Japanese cards don't mix
     private var byNumber: [String: [Int]] = [:]
     private var byTotal: [String: [Int]] = [:]
     private var byStart: [String: [Int]] = [:]
     private var byID: [Int: Int] = [:]
 
-    init(cards: [CardInfo]) {
+    init(cards: [CardInfo], japaneseNames: [(String, String)]) {
         self.cards = cards
+        self.japaneseNames = japaneseNames
         for (i, c) in cards.enumerated() {
+            let lang = c.set.lang
             let n = CardText.catalogNumber(c.number)
-            byNumber[n.number + "/" + n.total, default: []].append(i)
-            if !n.total.isEmpty { byTotal[n.total, default: []].append(i) }
+            byNumber[lang + "|" + n.number + "/" + n.total, default: []].append(i)
+            if !n.total.isEmpty { byTotal[lang + "|" + n.total, default: []].append(i) }
             let s = CardText.simple(c.name)
-            if s.count >= 3 { byStart[String(s.prefix(3)), default: []].append(i) }
+            if s.count >= 3 { byStart[lang + "|" + String(s.prefix(3)), default: []].append(i) }
             byID[c.id] = i
         }
+    }
+
+    /// The English name for a Japanese name read off a card (ピカチュウex -> Pikachu)
+    func englishName(_ japanese: String) -> String? {
+        japaneseNames.first(where: { japanese.contains($0.0) })?.1
     }
 
     func card(_ id: Int) -> CardInfo? { byID[id].map { cards[$0] } }
 
     /// Finds the card from its name, number, set code and HP as read off the photo
-    func match(_ read: CardText) -> MatchResult {
+    func match(_ input: CardText) -> MatchResult {
+        var read = input
+        let lang = read.japanese ? "ja" : "en"
+        if read.japanese, let english = englishName(read.name) { read.name = english }
         func score(_ c: CardInfo) -> Double {
             var s = CardText.nameScore(read.name, c.name)
             if read.hp > 0 && c.hp == read.hp { s += 0.15 }
@@ -184,7 +217,7 @@ struct CardIndex {
             return s
         }
         if let number = read.number {
-            var found = (byNumber[number.number + "/" + number.total] ?? []).map { cards[$0] }
+            var found = (byNumber[lang + "|" + number.number + "/" + number.total] ?? []).map { cards[$0] }
             if let code = read.setCode {
                 let same = found.filter { $0.set.code == code || $0.set.abbreviation == code }
                 if !same.isEmpty { found = same }
@@ -193,12 +226,14 @@ struct CardIndex {
                 let ranked = found.sorted { score($0) > score($1) }
                 let best = ranked[0]
                 let name = CardText.nameScore(read.name, best.name)
-                let sure = name >= 0.7 || (found.count == 1 && name >= 0.4)
+                var sure = name >= 0.7 || (found.count == 1 && name >= 0.4)
+                // Japanese cards: same number in many sets, so it needs the set code (or the picture) to be sure
+                if read.japanese { sure = found.count == 1 || (read.setCode != nil && name >= 0.6) }
                 return MatchResult(card: best, confidence: sure ? .sure : .check, alternatives: Array(ranked.dropFirst().prefix(12)))
             }
             // the number may be misread: same set size, and a name that matches well
             if !number.total.isEmpty {
-                let close = (byTotal[number.total] ?? []).map { cards[$0] }
+                let close = (byTotal[lang + "|" + number.total] ?? []).map { cards[$0] }
                     .filter { CardText.nameScore(read.name, $0.name) >= 0.8 }
                     .sorted { score($0) > score($1) }
                 if let best = close.first {
@@ -209,7 +244,7 @@ struct CardIndex {
         // no number: go by the name (and HP) alone
         let s = CardText.simple(read.name)
         if s.count >= 3 {
-            var close = (byStart[String(s.prefix(3))] ?? []).map { cards[$0] }
+            var close = (byStart[lang + "|" + String(s.prefix(3))] ?? []).map { cards[$0] }
                 .filter { CardText.nameScore(read.name, $0.name) >= 0.85 }
             if read.hp > 0 {
                 let sameHP = close.filter { $0.hp == read.hp }
@@ -255,6 +290,23 @@ struct CardText: Codable, Hashable {
     var setCode: String?
     var hp: Int = 0
     var lines: [String] = []
+    /// Japanese writing was found on the card
+    var japanese: Bool = false
+
+    static func hasJapanese(_ s: String) -> Bool {
+        s.unicodeScalars.contains { (0x3040...0x30FF).contains($0.value) || (0x4E00...0x9FFF).contains($0.value) }
+    }
+
+    /// The set code on Japanese cards, like "SV2a" or "M1L"
+    static func findJapaneseSetCode(in lines: [String]) -> String? {
+        for line in lines {
+            if let r = line.range(of: #"\b(SV|S|SM|M|XY|BW|DP|ADV|PCG|L)[0-9]{1,2}[a-zA-Z]{0,2}\b"#,
+                                  options: [.regularExpression, .caseInsensitive]) {
+                return String(line[r]).uppercased()
+            }
+        }
+        return nil
+    }
 
     struct CardNumber: Codable, Hashable {
         var number: String
