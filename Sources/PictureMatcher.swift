@@ -22,23 +22,27 @@ actor PictureMatcher {
         guard let cg = photo.cgImage else { return (nil, "no photo") }
         let mine = PictureMatcher.featurePrint(cg)
         let myHash = PictureMatcher.hash(cg)
-        var scored: [(CardInfo, Float)] = []
+        var byPrint: [(CardInfo, Float)] = []
+        var byHash: [(CardInfo, Float)] = []
         var loaded = 0
         for card in candidates.prefix(10) {
             guard let theirs = await picture(for: card) else { continue }
             loaded += 1
             if let mine, let fp = theirs.print {
                 var d: Float = 0
-                if (try? mine.computeDistance(&d, to: fp)) != nil { scored.append((card, d)); continue }
+                if (try? mine.computeDistance(&d, to: fp)) != nil { byPrint.append((card, d)) }
             }
-            if let myHash, let h = theirs.hash { scored.append((card, Float(PictureMatcher.difference(myHash, h)))) }
+            if let myHash, let h = theirs.hash { byHash.append((card, Float(PictureMatcher.difference(myHash, h)))) }
         }
+        // feature prints that all come out (nearly) the same are no use: use the picture hash instead
+        let printsWork = byPrint.count >= 2 && (byPrint.map(\.1).max() ?? 0) > 0.01
+        var scored = printsWork ? byPrint : byHash
         guard scored.count >= 2 else {
-            return (nil, "pictures loaded \(loaded)/\(min(candidates.count, 10)), feature print \(mine == nil ? "off" : "on")")
+            return (nil, "pictures loaded \(loaded)/\(min(candidates.count, 10))")
         }
         scored.sort { $0.1 < $1.1 }
-        let clear = scored[0].1 < scored[1].1 * 0.88
-        let note = String(format: "%@ best %.3f next %.3f", mine == nil ? "hash" : "print", scored[0].1, scored[1].1)
+        let clear = scored[0].1 < scored[1].1 * (printsWork ? 0.88 : 0.85)
+        let note = String(format: "%@ best %.3f next %.3f", printsWork ? "print" : "hash", scored[0].1, scored[1].1)
         return (Verdict(best: scored[0].0, clear: clear), note)
     }
 

@@ -201,7 +201,8 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
         // add when it's sure, or when two reads in a row agree
         let reads = state[k].reads
         let agreed = reads.count >= 2 && reads[reads.count - 1] == reads[reads.count - 2]
-        guard found.match.confidence == .sure || agreed else { return }
+        // never add on the name alone: many cards share a name, so wait until the number is in view
+        guard found.text.number != nil, found.match.confidence == .sure || agreed else { return }
         state[k].added = true
         // the camera lost a card for a moment and found it again: it's the same card, don't add it twice.
         // (Two copies side by side are both on screen at once, so they still count as two.)
@@ -232,7 +233,7 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
             track.found = found
             track.card = found.match.card
             track.confidence = found.match.confidence
-            let id = found.match.card?.id
+            let id = found.text.number == nil ? nil : found.match.card?.id
             let stable = id != nil && id == stackCandidate
             stackCandidate = id
             if stable, let id, id != stackLast || stackSawEmpty {

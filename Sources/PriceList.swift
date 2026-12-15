@@ -226,6 +226,12 @@ struct CardIndex {
                 let ranked = found.sorted { score($0) > score($1) }
                 let best = ranked[0]
                 let name = CardText.nameScore(read.name, best.name)
+                // the name was read clearly but doesn't fit any card with that number: the number was probably
+                // misread (glare). Look for that name with the closest number instead.
+                if name < 0.45, !read.japanese, CardText.simple(read.name).count >= 5,
+                   let closer = closestByName(read, number: number, lang: lang) {
+                    return closer
+                }
                 var sure = name >= 0.7 || (found.count == 1 && name >= 0.4)
                 // Japanese cards: same number in many sets, so it needs the set code (or the picture) to be sure
                 if read.japanese { sure = found.count == 1 || (read.setCode != nil && name >= 0.6) }
@@ -256,6 +262,21 @@ struct CardIndex {
             }
         }
         return MatchResult(card: nil, confidence: .none, alternatives: [])
+    }
+
+    /// Cards with this name, picking the one whose number looks most like what was read
+    private func closestByName(_ read: CardText, number: CardText.CardNumber, lang: String) -> MatchResult? {
+        let s = CardText.simple(read.name)
+        let named = (byStart[lang + "|" + String(s.prefix(3))] ?? []).map { cards[$0] }
+            .filter { CardText.nameScore(read.name, $0.name) >= 0.85 }
+        guard !named.isEmpty else { return nil }
+        let want = number.printed
+        let ranked = named.map { c -> (CardInfo, Double) in
+            let n = CardText.catalogNumber(c.number).printed
+            return (c, CardText.ratio(want, n))
+        }.sorted { $0.1 > $1.1 }
+        guard let best = ranked.first, best.1 >= 0.5 else { return nil }
+        return MatchResult(card: best.0, confidence: .check, alternatives: ranked.dropFirst().prefix(12).map { $0.0 })
     }
 
     /// Search by name and/or number, for fixing a card by hand

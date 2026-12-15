@@ -61,45 +61,46 @@ struct Centering: Codable, Hashable {
             let dr = a.0 - b.0, dg = a.1 - b.1, db = a.2 - b.2
             return (dr * dr + dg * dg + db * db).squareRoot()
         }
-        // The border colour: what the card looks like 3–5% in from each side (the middle of the border on most
-        // cards). Shadows and table showing at the very edge of the photo don't count.
-        func sideSample(_ count: Int, _ sample: (Int) -> (Double, Double, Double)) -> (Double, Double, Double) {
-            var r = 0.0, g = 0.0, b = 0.0, n = 0.0
-            for i in (count * 3 / 100)...(count * 5 / 100) { let p = sample(i); r += p.0; g += p.1; b += p.2; n += 1 }
-            return (r / n, g / n, b / n)
+        /// Places going inward from one side where the colour changes sharply (edges)
+        func peaks(_ count: Int, _ sample: (Int) -> (Double, Double, Double), reach: Double) -> [Int] {
+            let hi = Int(Double(count) * reach)
+            let profile = (0...(hi + 2)).map { sample($0) }
+            var g = [Double](repeating: 0, count: hi + 1)
+            for i in 2..<hi { g[i] = distance(profile[i + 2], profile[i - 2]) }
+            var out: [Int] = []
+            for i in 3..<(hi - 1) where g[i] >= 35 && g[i] >= g[i - 1] && g[i] > g[i + 1] { out.append(i) }
+            return out
         }
-        let samples = [sideSample(w) { column($0) }, sideSample(w) { column(w - 1 - $0) },
-                       sideSample(h) { row($0) }, sideSample(h) { row(h - 1 - $0) }]
-        func median(_ v: [Double]) -> Double { let s = v.sorted(); return (s[1] + s[2]) / 2 }
-        let borderColour = (median(samples.map { $0.0 }), median(samples.map { $0.1 }), median(samples.map { $0.2 }))
-        // all four sides should share that colour, or it isn't a plain border (full-art cards)
-        guard samples.allSatisfy({ distance($0, borderColour) < 45 }) else { return nil }
-
-        /// Border width on one side: from where the border colour starts (skipping shadow or table at the edge)
-        /// to where the card's picture frame starts
-        func border(count: Int, sample: (Int) -> (Double, Double, Double)) -> Int? {
-            let limit = count / 5
-            var outer: Int?
-            for i in 0..<limit where distance(sample(i), borderColour) < 40 {
-                outer = i
-                break
+        /// Possible border widths on one side: from the photo's edge, or from an edge just inside it
+        /// (table or shadow first, then the card) to the next edge (where the card's picture frame starts)
+        func widths(_ count: Int, _ sample: (Int) -> (Double, Double, Double), outerReach: Double, reach: Double) -> [(Int, Int)] {
+            let p = peaks(count, sample, reach: reach)
+            var out = p.map { ($0, 0) }
+            for o in p where Double(o) <= Double(count) * outerReach {
+                out += p.filter { $0 > o + 2 }.map { ($0 - o, 1) }
             }
-            guard let start = outer else { return nil }
-            for i in (start + 2)..<limit {
-                if distance(sample(i), borderColour) > 45 && distance(sample(i + 1), borderColour) > 45
-                    && distance(sample(i + 2), borderColour) > 45 {
-                    return i - start
+            return out
+        }
+        /// A Pokémon card's border is about 3 mm on every side: about 9.5% of its width left + right
+        /// and 6.8% of its height top + bottom. Pick the pair of edges that fits that best.
+        func pair(_ a: [(Int, Int)], _ b: [(Int, Int)], total: Double) -> (cost: Double, a: Int, b: Int)? {
+            var best: (cost: Double, a: Int, b: Int)?
+            for (x, ox) in a {
+                for (y, oy) in b {
+                    if Double(min(x, y)) < total * 0.18 || Double(max(x, y)) > total * 0.82 { continue }
+                    let cost = abs(Double(x + y) - total) + 0.5 * Double(ox + oy)
+                    if best == nil || cost < best!.cost { best = (cost, x, y) }
                 }
             }
-            return nil
+            return best
         }
-        guard let left = border(count: w, sample: { column($0) }),
-              let right = border(count: w, sample: { column(w - 1 - $0) }),
-              let top = border(count: h, sample: { row($0) }),      // the first row in memory is the top of the card
-              let bottom = border(count: h, sample: { row(h - 1 - $0) }) else { return nil }
-        // borders thinner than 2% or thicker than 15% of the card aren't real borders
-        let sides = [Double(left) / Double(w), Double(right) / Double(w), Double(top) / Double(h), Double(bottom) / Double(h)]
-        guard sides.allSatisfy({ $0 >= 0.02 && $0 <= 0.15 }) else { return nil }
+        let lr = pair(widths(w, { column($0) }, outerReach: 0.035, reach: 0.12),
+                      widths(w, { column(w - 1 - $0) }, outerReach: 0.035, reach: 0.12), total: 0.095 * Double(w))
+        let tb = pair(widths(h, { row($0) }, outerReach: 0.025, reach: 0.09),       // the first row in memory is the top
+                      widths(h, { row(h - 1 - $0) }, outerReach: 0.025, reach: 0.09), total: 0.068 * Double(h))
+        // no clear border (full-art cards, blurry photos): don't guess
+        guard let lr, let tb, lr.cost <= 0.03 * Double(w), tb.cost <= 0.025 * Double(h) else { return nil }
+        let left = lr.a, right = lr.b, top = tb.a, bottom = tb.b
         return Centering(leftRight: Double(left) / Double(left + right), topBottom: Double(top) / Double(top + bottom))
     }
 }

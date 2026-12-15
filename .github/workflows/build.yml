@@ -147,6 +147,8 @@ jobs:
           # 1) scan the test photos (cards on a table, scattered, binder page, Japanese cards)
           rec_run scan 200 -testLot 1 -testAsking 1
           cp "$docs/test-results.json" shots/test-results.json || true
+          mkdir -p shots/crops
+          ls "$docs/lots/pictures/" | grep '^card-' | head -40 | while read f; do cp "$docs/lots/pictures/$f" shots/crops/; done || true
           if [ -f shots/test-results.json ]; then
             python3 tools/check_test.py data/TestLots/expected.json shots/test-results.json | tee shots/check.txt
           fi
@@ -177,8 +179,8 @@ jobs:
           git config user.email "github-actions@users.noreply.github.com"
           git checkout --orphan screenshots
           git rm -rf --quiet . || true
-          cp /tmp/shots/* .
-          git add -- $(ls *.png *.txt *.json *.jpg 2>/dev/null)
+          cp -R /tmp/shots/. .
+          git add -- $(ls *.png *.txt *.json *.jpg 2>/dev/null) crops 2>/dev/null || git add -- $(ls *.png *.txt *.json *.jpg 2>/dev/null)
           git commit -m "Screenshots from build ${{ github.run_number }}"
           git push -f origin screenshots
           for v in $(ls *.mp4 2>/dev/null); do
