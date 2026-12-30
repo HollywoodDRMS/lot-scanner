@@ -25,6 +25,23 @@ struct LotCard: Identifiable, Codable {
     var centering: Centering?
     /// Picture matching picked or confirmed this version
     var pictureChecked = false
+
+    // Added in version 2. All optional, so lots saved by older versions still open.
+    /// How likely the match is right (0 to 1), and the same for each of `alternatives`
+    var chance: Double?
+    var chances: [Double]?
+    /// "en" or "ja": the language printed on the card itself
+    var language: String?
+    /// You picked the printing (or there's only one), so the price is for the right one
+    var printingPicked: Bool?
+    var grade: Grade?
+    /// What you paid, and when
+    var paid: Double?
+    var bought: Date?
+    /// You confirmed or corrected this card, for the accuracy count
+    var checkedByYou: Bool?
+    /// What the scanner said at first, when you corrected it
+    var firstGuess: Int?
 }
 
 /// One saved lot in the list of lots
@@ -56,8 +73,11 @@ final class LotStore: ObservableObject {
     @Published private(set) var working: String?
 
     private let prices = PriceList.shared
-    /// How picture matching went for each card (for the test report)
-    private var pictureNotes: [UUID: String] = [:]
+    private let quotes = QuoteStore.shared
+    /// What the scanner weighed up for each card (for the test report)
+    private var weighed: [UUID: [Candidate]] = [:]
+    /// The saved file couldn't be read: never write over it
+    private var unreadable = false
     /// True while a lot is being read from the phone (so it isn't saved half-loaded)
     private var loading = false
 
@@ -113,11 +133,16 @@ final class LotStore: ObservableObject {
         loading = true
         defer { loading = false }
         let file = LotStore.folder(current.id).appendingPathComponent("lot.json")
+        unreadable = false
         if let data = try? Data(contentsOf: file), let saved = try? JSONDecoder().decode(Saved.self, from: data) {
             photos = saved.photos
             cards = saved.cards
             asking = saved.asking
+            // keep the lot as version 1 left it, just in case
+            let backup = LotStore.folder(current.id).appendingPathComponent("lot-before-v2.json")
+            if !FileManager.default.fileExists(atPath: backup.path) { try? data.write(to: backup) }
         } else {
+            unreadable = FileManager.default.fileExists(atPath: file.path)
             photos = []
             cards = []
             asking = nil
@@ -126,6 +151,12 @@ final class LotStore: ObservableObject {
 
     private func save() {
         guard !loading else { return }
+        if unreadable {
+            // set the unreadable file aside instead of losing it
+            let old = LotStore.folder(current.id).appendingPathComponent("lot.json")
+            try? FileManager.default.moveItem(at: old, to: LotStore.folder(current.id).appendingPathComponent("lot-unreadable-\(Int(Date().timeIntervalSince1970)).json"))
+            unreadable = false
+        }
         let file = LotStore.folder(current.id).appendingPathComponent("lot.json")
         if let data = try? JSONEncoder().encode(Saved(photos: photos, cards: cards, asking: asking)) {
             try? data.write(to: file, options: .atomic)
@@ -187,16 +218,93 @@ final class LotStore: ObservableObject {
 
     func info(_ card: LotCard) -> CardInfo? { card.cardID.flatMap { prices.index.card($0) } }
 
-    /// Near Mint price for the chosen printing
-    func nearMint(_ card: LotCard) -> Double { info(card)?.price(card.printing)?.price ?? 0 }
+    /// "ja" or "en": what's printed on the card, or the list's language when it wasn't read
+    func language(_ card: LotCard) -> String { card.language ?? info(card)?.set.lang ?? "en" }
 
-    /// Price for its condition
-    func value(_ card: LotCard) -> Double { nearMint(card) * card.condition.share }
+    /// The list has this card in the same language, so its price is for this card
+    private func rightLanguage(_ card: LotCard, _ info: CardInfo) -> Bool { language(card) == info.set.lang }
+
+    /// Near Mint price for the chosen printing (0 when there isn't one for this card's language)
+    func nearMint(_ card: LotCard) -> Double {
+        guard let info = info(card) else { return 0 }
+        let words = language(card) == "ja" ? "Japanese" : "English"
+        if let q = quotes.raw(info.id, condition: .nm, printing: card.printing ?? info.defaultPrinting, language: words), q.status == .current {
+            return q.price
+        }
+        return rightLanguage(card, info) ? info.price(card.printing)?.price ?? 0 : 0
+    }
+
+    /// Everything "same version" means: card, printing, language, and condition or grade. Sales are kept by this.
+    func saleKey(_ card: LotCard) -> String {
+        [String(card.cardID ?? 0), card.printing ?? info(card)?.defaultPrinting ?? "", language(card), card.grade?.title ?? card.condition.rawValue]
+            .joined(separator: "|")
+    }
+
+    private static let mediumDay: DateFormatter = {
+        let f = DateFormatter()
+        f.dateStyle = .medium
+        return f
+    }()
+
+    /// What the card is worth, and where that number comes from
+    func valuation(_ card: LotCard) -> Valuation {
+        guard let info = info(card) else { return .unknown("Pick the right card first.") }
+        let lang = language(card), words = lang == "ja" ? "Japanese" : "English"
+        let printing = card.printing ?? info.defaultPrinting
+        func said(_ d: Date?) -> String { d.map { LotStore.mediumDay.string(from: $0) } ?? "" }
+        let mine = SaleStats(SalesStore.shared.sales[saleKey(card)] ?? [])
+
+        if let grade = card.grade {
+            if let q = quotes.graded(info.id, grade, printing: printing, language: words) {
+                let n = q.sales90.map { " from \($0) sale\($0 == 1 ? "" : "s") in 90 days" } ?? ""
+                return Valuation(price: q.price, basis: q.status == .current ? .market : .old, source: q.source, updated: said(q.updated),
+                                 words: q.status == .current ? "\(grade.title) sold price\(n)." : "The last known \(grade.title) price. It hasn't sold lately.")
+            }
+            if let mine {
+                return Valuation(price: mine.typical, basis: .yourSales, source: "Sales you added", updated: said(mine.latest.date),
+                                 words: "The middle of \(mine.count) \(grade.title) sale\(mine.count == 1 ? "" : "s") you added.")
+            }
+            return .unknown("No \(grade.title) price yet. Add sold prices below, or a JustTCG key in Settings.")
+        }
+        if let q = quotes.raw(info.id, condition: card.condition, printing: printing, language: words), q.status == .current {
+            return Valuation(price: q.price, basis: .market, source: q.source, updated: said(q.updated),
+                             words: "Market price for \(words) \(card.condition.title) copies.")
+        }
+        if let mine, mine.count >= 3 {
+            return Valuation(price: mine.typical, basis: .yourSales, source: "Sales you added", updated: said(mine.latest.date),
+                             words: "The middle of \(mine.count) sales you added.")
+        }
+        guard rightLanguage(card, info) else {
+            return .unknown("This is a \(words) card and there's no \(words) price for it. The \(info.set.japanese ? "Japanese" : "English") one isn't the same thing.")
+        }
+        guard let p = info.price(printing), p.price > 0 else { return .unknown("TCGplayer has no price for this card.") }
+        if card.condition == .nm {
+            return Valuation(price: p.price, basis: p.estimate ? .listing : .market, source: "TCGplayer", updated: prices.updated,
+                             words: p.estimate ? "The cheapest listing. There are no recent sales, so it could sell for much less." : "Market price for Near Mint copies.")
+        }
+        return Valuation(price: p.price * card.condition.share, basis: .estimate, source: "TCGplayer", updated: prices.updated,
+                         words: "An estimate: about \(Int(card.condition.share * 100))% of the Near Mint price, not a real \(card.condition.title) price.")
+    }
+
+    /// Price for its condition or grade (0 when unknown)
+    func value(_ card: LotCard) -> Double { valuation(card).price ?? 0 }
+
+    /// The printing changes the price and nobody has said which one it is
+    func printingOpen(_ card: LotCard) -> Bool {
+        guard card.printingPicked != true, let info = info(card), info.prices.count > 1 else { return false }
+        let p = info.prices.map(\.price)
+        guard let low = p.min(), let high = p.max() else { return false }
+        return high - low >= 0.5 && high > low * 1.1
+    }
+
+    /// Someone should look at this card: not sure which one it is, or which printing
+    func needsLook(_ card: LotCard) -> Bool { card.confidence != .sure || printingOpen(card) }
 
     /// About what you'd keep after selling it (or its bulk price)
     func net(_ card: LotCard) -> Double {
         guard card.cardID != nil else { return 0 }
-        return Sell.net(value(card), rarity: info(card)?.rarity ?? "")
+        let v = value(card)
+        return v > 0 ? Sell.net(v, rarity: info(card)?.rarity ?? "") : 0
     }
 
     var total: Double { cards.reduce(0) { $0 + value($1) } }
@@ -222,7 +330,7 @@ final class LotStore: ObservableObject {
         var order: [String] = []
         var groups: [String: [LotCard]] = [:]
         for c in list {
-            let key = c.cardID.map { "\($0)|\(c.printing ?? "")|\(c.condition.rawValue)" } ?? c.id.uuidString
+            let key = c.cardID.map { "\($0)|\(c.printing ?? "")|\(language(c))|\(c.grade?.title ?? c.condition.rawValue)|\(printingOpen(c))" } ?? c.id.uuidString
             if groups[key] == nil { order.append(key) }
             groups[key, default: []].append(c)
         }
@@ -244,7 +352,6 @@ final class LotStore: ObservableObject {
         guard working == nil, !images.isEmpty else { return }
         await waitForPrices()
         let index = prices.index
-        var added: [LotCard] = []
         for (n, image) in images.enumerated() {
             working = images.count == 1 ? "Finding cards…" : "Reading photo \(n + 1) of \(images.count)…"
             let photoID = UUID()
@@ -257,20 +364,34 @@ final class LotStore: ObservableObject {
             let cardsHere = found.map { keep($0, photo: photoID) }
             photos.append(LotPhoto(id: photoID, date: Date(), found: cardsHere.count))
             cards.append(contentsOf: cardsHere)
-            added.append(contentsOf: cardsHere)
             save()
         }
         working = nil
-        await checkPictures(added)
     }
 
     /// Saves a card found by the camera or in a photo
     @discardableResult
     func keep(_ found: FoundCard, photo: UUID, append: Bool = false) -> LotCard {
-        let card = LotCard(id: UUID(), photo: photo, cardID: found.match.card?.id,
-                           printing: found.match.card?.defaultPrinting, confidence: found.match.confidence,
-                           alternatives: found.match.alternatives.map(\.id), read: found.text,
+        let match = found.match
+        // not enough to go on: offer the likeliest cards, but don't pick one
+        let picked = match.confidence == .none ? nil : match.card
+        var options = match.alternatives, chances = match.alternativeChances
+        if picked == nil, let c = match.card {
+            options.insert(c, at: 0)
+            chances.insert(match.chance, at: 0)
+        }
+        var card = LotCard(id: UUID(), photo: photo, cardID: picked?.id, printing: picked?.defaultPrinting, confidence: match.confidence,
+                           alternatives: options.map(\.id), read: found.text,
                            corners: found.corners, date: Date(), condition: .nm, centering: found.centering)
+        card.chance = match.chance
+        card.chances = chances
+        // One Piece cards look the same in both languages, so go by the writing on the card
+        if found.text.japanese { card.language = "ja" } else if let picked { card.language = picked.set.lang }
+        if found.text.firstEdition == true, let first = picked?.prices.first(where: { $0.printing.hasPrefix("1st Edition") }) {
+            card.printing = first.printing
+        }
+        card.printingPicked = (picked?.prices.count ?? 0) <= 1
+        weighed[card.id] = match.candidates
         if let small = LotStore.shrink(found.crop, maxSide: 520), let data = small.jpegData(compressionQuality: 0.8) {
             try? data.write(to: LotStore.cropURL(card.id))
         }
@@ -297,8 +418,6 @@ final class LotStore: ObservableObject {
             photos[i].found = count
         }
         save()
-        let fresh = cards.filter { $0.photo == id }
-        Task { await checkPictures(fresh) }
     }
 
     nonisolated static func shrink(_ image: UIImage, maxSide: CGFloat) -> UIImage? {
@@ -306,46 +425,40 @@ final class LotStore: ObservableObject {
         return UIImage(cgImage: cg)
     }
 
-    /// Picture matching: for cards with look-alike versions, compare the artwork to pick the right one
-    func checkPictures(_ list: [LotCard]) async {
-        let todo = list.filter { !$0.alternatives.isEmpty && $0.cardID != nil }
-        guard !todo.isEmpty else { return }
-        for (n, card) in todo.enumerated() {
-            working = "Comparing pictures \(n + 1) of \(todo.count)…"
-            guard let current = info(card), let photo = UIImage(contentsOfFile: LotStore.cropURL(card.id).path) else { continue }
-            let options = [current] + card.alternatives.compactMap { prices.index.card($0) }
-            let (result, note) = await PictureMatcher.shared.pick(photo: photo, from: options)
-            pictureNotes[card.id] = note
-            guard let verdict = result, let i = cards.firstIndex(where: { $0.id == card.id }) else { continue }
-            if verdict.best.id != current.id && verdict.clear {
-                cards[i].cardID = verdict.best.id
-                cards[i].printing = verdict.best.defaultPrinting
-                cards[i].alternatives = options.filter { $0.id != verdict.best.id }.map(\.id)
-            }
-            if verdict.clear {
-                cards[i].pictureChecked = true
-                if cards[i].confidence == .check { cards[i].confidence = .sure }
-            }
-        }
-        working = nil
-        save()
-    }
-
     // MARK: Fixing cards by hand (each change applies to every copy in the stack)
 
     func setCard(_ ids: [UUID], to info: CardInfo) {
         for id in ids {
             guard let i = cards.firstIndex(where: { $0.id == id }) else { continue }
+            if cards[i].checkedByYou != true, cards[i].cardID != info.id { cards[i].firstGuess = cards[i].cardID ?? 0 }
+            // the old match becomes one of the other choices
+            if let old = cards[i].cardID, old != info.id, !cards[i].alternatives.contains(old) {
+                cards[i].alternatives.insert(old, at: 0)
+                cards[i].chances?.insert(cards[i].chance ?? 0, at: 0)
+            }
+            if let k = cards[i].alternatives.firstIndex(of: info.id) {
+                cards[i].alternatives.remove(at: k)
+                if let n = cards[i].chances?.count, k < n { cards[i].chances?.remove(at: k) }
+            }
             cards[i].cardID = info.id
             cards[i].printing = info.defaultPrinting
+            cards[i].printingPicked = info.prices.count <= 1
             cards[i].confidence = .sure
+            cards[i].chance = nil
+            cards[i].checkedByYou = true
+            if info.set.game == .pokemon { cards[i].language = info.set.lang }
         }
         save()
     }
 
-    func setPrinting(_ ids: [UUID], _ printing: String) {
-        for id in ids { if let i = cards.firstIndex(where: { $0.id == id }) { cards[i].printing = printing } }
+    /// Changes something about every copy in the stack
+    func change(_ ids: [UUID], _ edit: (inout LotCard) -> Void) {
+        for id in ids { if let i = cards.firstIndex(where: { $0.id == id }) { edit(&cards[i]) } }
         save()
+    }
+
+    func setPrinting(_ ids: [UUID], _ printing: String) {
+        change(ids) { $0.printing = printing; $0.printingPicked = true }
     }
 
     func setCondition(_ ids: [UUID], _ condition: Condition) {
@@ -360,8 +473,7 @@ final class LotStore: ObservableObject {
     }
 
     func markRight(_ ids: [UUID]) {
-        for id in ids { if let i = cards.firstIndex(where: { $0.id == id }) { cards[i].confidence = .sure } }
-        save()
+        change(ids) { $0.confidence = .sure; $0.checkedByYou = true }
     }
 
     func remove(_ id: UUID) {
@@ -386,6 +498,65 @@ final class LotStore: ObservableObject {
         save()
     }
 
+    // MARK: Everything, in every lot
+
+    /// Every card in every lot, with the lot's name
+    func everything() -> [(lot: String, card: LotCard)] {
+        lots.flatMap { l -> [(lot: String, card: LotCard)] in
+            if l.id == current.id { return cards.map { (l.name, $0) } }
+            let file = LotStore.folder(l.id).appendingPathComponent("lot.json")
+            guard let data = try? Data(contentsOf: file), let saved = try? JSONDecoder().decode(Saved.self, from: data) else { return [] }
+            return saved.cards.map { (l.name, $0) }
+        }
+    }
+
+    nonisolated private static var historyFile: URL { root.appendingPathComponent("value-history.json") }
+
+    /// What all your lots were worth each day you opened the app
+    var valueHistory: [PriceDay] {
+        guard let data = try? Data(contentsOf: LotStore.historyFile), let days = try? JSONDecoder().decode([PriceDay].self, from: data) else { return [] }
+        return days
+    }
+
+    /// Notes today's total (once prices are loaded)
+    func noteValue() {
+        guard prices.ready else { return }
+        let total = everything().reduce(0) { $0 + value($1.card) }
+        guard total > 0 else { return }
+        var days = valueHistory
+        let today = Calendar.current.startOfDay(for: Date())
+        days.removeAll { Calendar.current.isDate($0.day, inSameDayAs: today) }
+        days.append(PriceDay(day: today, price: total))
+        if let data = try? JSONEncoder().encode(days) { try? data.write(to: LotStore.historyFile, options: .atomic) }
+    }
+
+    /// A spreadsheet file with every card
+    func exportCSV() -> URL? {
+        func cell(_ s: String) -> String {
+            // a leading = + - @ could be read as a formula by a spreadsheet
+            let safe = s.first.map { "=+-@".contains($0) } == true ? "'" + s : s
+            return safe.contains(where: { ",\"\n".contains($0) }) ? "\"" + safe.replacingOccurrences(of: "\"", with: "\"\"") + "\"" : safe
+        }
+        func amount(_ v: Double?) -> String { v.map { String(format: "%.2f", $0) } ?? "" }
+        let day = DateFormatter()
+        day.dateFormat = "yyyy-MM-dd"
+        var rows = ["Lot,Game,Card,Set,Number,Language,Printing,Condition or grade,Value (USD),Where the value comes from,Paid (USD),Bought,Profit or loss (USD),Scanner sure?,TCGplayer id"]
+        for (name, c) in everything() {
+            let i = info(c), v = valuation(c)
+            rows.append([
+                cell(name), cell(i?.set.game.title ?? ""), cell(i?.name ?? "Unknown: \(c.read.name)"), cell(i?.set.name ?? ""), cell(i?.number ?? ""),
+                language(c) == "ja" ? "Japanese" : "English", cell(printingOpen(c) ? "Not picked yet" : c.printing ?? ""),
+                cell(c.grade?.title ?? c.condition.title), amount(v.price), cell("\(v.source) - \(v.words)"), amount(c.paid),
+                c.bought.map { day.string(from: $0) } ?? "", amount(v.price.flatMap { p in c.paid.map { p - $0 } }),
+                needsLook(c) ? "No" : "Yes", i.map { String($0.id) } ?? "",
+            ].joined(separator: ","))
+        }
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Lot Scanner \(day.string(from: Date())).csv")
+        // the mark at the start makes Excel read é and Japanese letters properly
+        guard (try? ("\u{FEFF}" + rows.joined(separator: "\r\n")).write(to: url, atomically: true, encoding: .utf8)) != nil else { return nil }
+        return url
+    }
+
     // MARK: Screenshot step
 
     /// "-testLot 1": scans the test photos put in Documents/TestLots, then writes what it found to test-results.json
@@ -400,16 +571,24 @@ final class LotStore: ObservableObject {
         var report: [[String: Any]] = []
         for name in names {
             guard let image = UIImage(contentsOfFile: folder.appendingPathComponent(name).path) else { continue }
+            try? "\(report.count) cards, now \(name)\n".write(to: docs.appendingPathComponent("test-progress.txt"), atomically: true, encoding: .utf8)
             let started = Date()
             let before = cards.count
             await add([image])
             for c in cards[before...] {
                 let i = info(c)
+                // what every likely card scored, for fitting the weights (tools/vision/fit.py)
+                let options: [[String: Any]] = (weighed[c.id] ?? []).map { w in
+                    ["id": w.card.id, "score": w.score, "chance": w.chance, "picture": w.signals.picture, "likeness": w.signals.likeness,
+                     "hasPicture": w.signals.hasPicture, "number": w.signals.number, "name": w.signals.name, "hp": w.signals.hp,
+                     "set": w.signals.set, "language": w.signals.language, "year": w.signals.year, "special": w.signals.special]
+                }
                 report.append([
+                    "options": options, "chance": c.chance ?? 0, "language": language(c), "printingOpen": printingOpen(c),
+                    "readNumbers": (c.read.numbers ?? []).map(\.printed), "year": c.read.year ?? 0,
                     "photo": name, "seconds": Date().timeIntervalSince(started),
                     "readName": c.read.name, "readNumber": c.read.number?.printed ?? "", "readCode": c.read.setCode ?? "",
                     "readHP": c.read.hp, "japanese": c.read.japanese, "confidence": c.confidence.rawValue,
-                    "picture": c.pictureChecked, "pictureNote": pictureNotes[c.id] ?? "",
                     "centering": c.centering.map { "\($0.leftRightWords) \($0.topBottomWords)" } ?? "",
                     "name": i?.name ?? "", "number": i?.number ?? "", "set": i?.set.name ?? "", "id": i?.id ?? 0,
                     "price": value(c), "lines": c.read.lines,

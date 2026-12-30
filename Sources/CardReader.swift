@@ -14,7 +14,8 @@ struct FoundCard {
     let centering: Centering?
 }
 
-/// Finds every card in a picture and reads its name and number (all on the phone, with Apple's Vision)
+/// Finds every card in a picture and works out which one it is, all on the phone:
+/// 1) find the card and flatten it  2) compare its picture with every card  3) read its text  4) weigh both together
 enum CardReader {
     static let context = CIContext(options: [.useSoftwareRenderer: false])
 
@@ -23,12 +24,15 @@ enum CardReader {
         guard let cg = upright(photo, maxSide: 4032) else { return [] }
         let ci = CIImage(cgImage: cg)
         var quads = findRectangles(ci)
-        // nothing card-shaped found: treat the whole photo as one card
+        // look again with more contrast: finds light cards on light tables and cards in shadow
+        if let strong = contrast(ci) { quads = tidy(quads + findRectangles(strong), aspectFix: ci.extent.width / max(ci.extent.height, 1)) }
+        // nothing card-shaped found: try the document finder, then treat the whole photo as one card
+        if quads.isEmpty, let q = findDocument(ci) { quads = [q] }
         if quads.isEmpty { quads = [Quad.whole] }
         var found: [FoundCard] = quads.compactMap { q in
             guard let card = readCard(ci, q, index: index) else { return nil }
-            // a "card" with no readable text at all is probably not a card
-            if card.text.name.isEmpty && card.text.number == nil && quads.count > 1 { return nil }
+            // looks like no card at all and has no readable text: probably not a card
+            if card.text.name.isEmpty && card.text.number == nil && quads.count > 1 && card.match.card == nil { return nil }
             return card
         }
         if quads.count >= 2 { found += recoverMissed(ci, cards: quads, index: index) }
@@ -40,28 +44,141 @@ enum CardReader {
         }
     }
 
-    /// One card at one spot in the picture: straighten it, read it, find it, measure its centering
+    /// One card at one spot in the picture: straighten it, compare its picture, read it, and decide which card it is
     static func readCard(_ ci: CIImage, _ q: Quad, index: CardIndex) -> FoundCard? {
         guard let flat = flatten(ci, q) else { return nil }
+        let corners = [q.topLeft, q.topRight, q.bottomRight, q.bottomLeft].map { CGPoint(x: $0.x, y: 1 - $0.y) }
+        let vision = CardVision.shared
+        guard vision.ready, let pictures = vision.index, let look = bestLook(ci, q, flat, pictures) else {
+            return readTextOnly(flat, corners: corners, index: index)
+        }
+        var (text, _) = readText(look.image, languages: ["en-US"], anyTurn: true)
+        sharpenNumber(&text, look.image)
+        // which language? Only worth the time when the picture could be either, or nothing English was read
+        let close = look.likeness.indices.sorted { look.likeness[$0] > look.likeness[$1] }.prefix(8)
+            .compactMap { index.card(pictures.ids[$0]) }
+        let couldBeJapanese = close.contains { $0.set.japanese || $0.set.game == .onepiece } || text.name.isEmpty
+        var languageKnown = !text.name.isEmpty && text.number != nil && !couldBeJapanese
+        if couldBeJapanese {
+            let (jp, _) = readText(look.image, languages: ["ja-JP", "en-US"], anyTurn: true)
+            languageKnown = !jp.lines.isEmpty
+            if CardText.japaneseLetters(jp.lines) >= 6 {
+                let english = text
+                text = jp
+                text.japanese = true
+                text.setCode = CardText.findJapaneseSetCode(in: jp.lines)
+                // digits are often read better by the English reader
+                if text.number == nil { text.number = english.number }
+                text.numbers = CardText.unique((text.number.map { [$0] } ?? []) + (english.numbers ?? []))
+                if text.hp == 0 { text.hp = english.hp }
+                if text.year == nil { text.year = english.year }
+            }
+        }
+        let match = Identifier.identify(text, likeness: look.likeness, pictures: pictures, index: index, languageKnown: languageKnown)
+        return FoundCard(corners: corners, crop: UIImage(cgImage: look.image), text: text, match: match,
+                         centering: Centering.measure(look.image))
+    }
+
+    /// Without picture matching (it should always be there), go by the text alone
+    private static func readTextOnly(_ flat: CIImage, corners: [CGPoint], index: CardIndex) -> FoundCard? {
         guard var best = readBestWay(flat, languages: ["en-US"]) else { return nil }
-        var match = index.match(best.text)
-        // not sure, or no English name: try reading it as a Japanese card
-        if match.confidence != .sure || best.text.name.isEmpty {
-            if let cg = best.image.cgImage {
-                var (jp, _) = readText(cg, languages: ["ja-JP", "en-US"])
-                if jp.japanese {
-                    jp.setCode = jp.setCode ?? CardText.findJapaneseSetCode(in: jp.lines)
-                    let jpMatch = index.match(jp)
-                    if jpMatch.card != nil, rank(jpMatch.confidence) >= rank(match.confidence) {
-                        best = Reading(image: best.image, text: jp, score: best.score)
-                        match = jpMatch
-                    }
+        var match = Identifier.identify(best.text, likeness: nil, pictures: nil, index: index, languageKnown: false)
+        if match.confidence != .sure, let cg = best.image.cgImage {
+            let (jp, _) = readText(cg, languages: ["ja-JP", "en-US"])
+            if jp.japanese {
+                let jpMatch = Identifier.identify(jp, likeness: nil, pictures: nil, index: index, languageKnown: true)
+                if jpMatch.chance > match.chance {
+                    best = Reading(image: best.image, text: jp, score: best.score)
+                    match = jpMatch
                 }
             }
         }
-        let corners = [q.topLeft, q.topRight, q.bottomRight, q.bottomLeft].map { CGPoint(x: $0.x, y: 1 - $0.y) }
-        let centering = best.image.cgImage.flatMap { Centering.measure($0) }
-        return FoundCard(corners: corners, crop: best.image, text: best.text, match: match, centering: centering)
+        return FoundCard(corners: corners, crop: best.image, text: best.text, match: match,
+                         centering: best.image.cgImage.flatMap { Centering.measure($0) })
+    }
+
+    private struct Look {
+        let image: CGImage
+        let likeness: [Float]
+        let top: Float
+    }
+
+    /// Tries the card each way up (and, when nothing fits well, cropped a little tighter or wider: sleeves, toploaders
+    /// and cut-off edges) and keeps the one that looks most like a real card
+    private static func bestLook(_ ci: CIImage, _ q: Quad, _ flat: CIImage, _ pictures: CardVision.Index) -> Look? {
+        func look(_ image: CIImage, _ turns: [CGImagePropertyOrientation]) -> (Look, CGImagePropertyOrientation)? {
+            var best: (Look, CGImagePropertyOrientation)?
+            for turn in turns {
+                let turned = image.oriented(turn)
+                let moved = turned.transformed(by: CGAffineTransform(translationX: -turned.extent.minX, y: -turned.extent.minY))
+                guard let cg = context.createCGImage(moved, from: moved.extent),
+                      let print = CardVision.shared.fingerprint(cg) else { continue }
+                let likeness = pictures.compare(print)
+                let top = likeness.max() ?? 0
+                if best == nil || top > best!.0.top { best = (Look(image: cg, likeness: likeness, top: top), turn) }
+            }
+            return best
+        }
+        let landscape = flat.extent.width > flat.extent.height
+        guard var best = look(flat, landscape ? [.right, .left] : [.up, .down]) else { return nil }
+        if best.0.top < 0.8 {
+            for change in [-0.03, -0.06, 0.03] {
+                guard let other = flatten(ci, q.resized(by: change)), let l = look(other, [best.1]) else { continue }
+                if l.0.top > best.0.top + 0.01 { best = l }
+            }
+        }
+        return best.0
+    }
+
+    /// Reads the bottom of the card again, bigger and with more contrast, where the number is
+    private static func sharpenNumber(_ text: inout CardText, _ cg: CGImage) {
+        var found = text.number.map { [$0] } ?? []
+        let h = CGFloat(cg.height), w = CGFloat(cg.width)
+        if let strip = cg.cropping(to: CGRect(x: 0, y: h * 0.9, width: w, height: h * 0.1).integral) {
+            var image = CIImage(cgImage: strip)
+            let scale = CIFilter.lanczosScaleTransform()
+            scale.inputImage = image
+            scale.scale = 2
+            scale.aspectRatio = 1
+            image = scale.outputImage ?? image
+            image = contrast(image) ?? image
+            if let big = context.createCGImage(image, from: image.extent) {
+                let request = VNRecognizeTextRequest()
+                request.recognitionLevel = .accurate
+                request.usesLanguageCorrection = false
+                try? VNImageRequestHandler(cgImage: big, options: [:]).perform([request])
+                let lines = (request.results ?? []).flatMap { $0.topCandidates(2).map(\.string) }
+                for line in lines { if let n = CardText.findNumber(in: [line]) { found.append(n) } }
+                if text.setCode == nil { text.setCode = CardText.findSetCode(in: lines) }
+                if text.year == nil { text.year = CardText.findYear(in: lines) }
+                text.lines += lines
+            }
+        }
+        text.numbers = CardText.unique(found)
+        if text.number == nil { text.number = found.first }
+    }
+
+    private static func contrast(_ image: CIImage) -> CIImage? {
+        let f = CIFilter.colorControls()
+        f.inputImage = image
+        f.contrast = 1.35
+        f.saturation = 0.6
+        let sharp = CIFilter.unsharpMask()
+        sharp.inputImage = f.outputImage
+        sharp.radius = 2
+        sharp.intensity = 0.6
+        return sharp.outputImage?.cropped(to: image.extent)
+    }
+
+    /// The outline of one card or document filling most of the photo
+    private static func findDocument(_ ci: CIImage) -> Quad? {
+        let request = VNDetectDocumentSegmentationRequest()
+        try? VNImageRequestHandler(ciImage: ci, options: [:]).perform([request])
+        guard let r = request.results?.first, r.confidence > 0.5 else { return nil }
+        let q = Quad(topLeft: r.topLeft, topRight: r.topRight, bottomRight: r.bottomRight, bottomLeft: r.bottomLeft)
+        let w = q.box.width * ci.extent.width, h = q.box.height * ci.extent.height
+        let shape = min(w, h) / max(w, h, 1)
+        return shape > 0.55 && shape < 0.9 ? q : nil
     }
 
     private static func rank(_ c: MatchConfidence) -> Int {
@@ -123,6 +240,15 @@ enum CardReader {
             return CGRect(x: xs.min()!, y: ys.min()!, width: xs.max()! - xs.min()!, height: ys.max()! - ys.min()!)
         }
         var center: CGPoint { CGPoint(x: box.midX, y: box.midY) }
+        /// Every corner moved away from (or towards) the middle
+        func resized(by change: CGFloat) -> Quad {
+            let c = CGPoint(x: (topLeft.x + topRight.x + bottomRight.x + bottomLeft.x) / 4,
+                            y: (topLeft.y + topRight.y + bottomRight.y + bottomLeft.y) / 4)
+            func move(_ p: CGPoint) -> CGPoint {
+                CGPoint(x: min(1, max(0, c.x + (p.x - c.x) * (1 + change * 2))), y: min(1, max(0, c.y + (p.y - c.y) * (1 + change * 2))))
+            }
+            return Quad(topLeft: move(topLeft), topRight: move(topRight), bottomRight: move(bottomRight), bottomLeft: move(bottomLeft))
+        }
         /// The box with a top-left origin (like the screen)
         var screenBox: CGRect { CGRect(x: box.minX, y: 1 - box.maxY, width: box.width, height: box.height) }
     }
@@ -136,10 +262,15 @@ enum CardReader {
         request.quadratureTolerance = 25
         request.minimumConfidence = 0.4
         try? VNImageRequestHandler(ciImage: ci, options: [:]).perform([request])
-        let aspectFix = ci.extent.width / max(ci.extent.height, 1)
-        var quads = (request.results ?? []).map {
+        let quads = (request.results ?? []).map {
             Quad(topLeft: $0.topLeft, topRight: $0.topRight, bottomRight: $0.bottomRight, bottomLeft: $0.bottomLeft)
         }
+        return tidy(quads, aspectFix: ci.extent.width / max(ci.extent.height, 1))
+    }
+
+    /// Drops boxes around groups of cards, and boxes found twice
+    private static func tidy(_ list: [Quad], aspectFix: CGFloat = 1) -> [Quad] {
+        var quads = list
         // how card-shaped a box is in real pixels (a card is 63 x 88 mm)
         func cardLike(_ q: Quad) -> CGFloat {
             let w = q.box.width * aspectFix, h = q.box.height
@@ -150,7 +281,10 @@ enum CardReader {
         if quads.count > 1 {
             let all = quads
             quads.removeAll { outer in
-                all.filter { $0.box != outer.box && outer.box.contains($0.center) }.count >= 2
+                // (a box found twice counts once)
+                let inside = all.filter { $0.box != outer.box && outer.box.contains($0.center) && overlap($0.box, outer.box) > 0
+                    && $0.box.width * $0.box.height < outer.box.width * outer.box.height * 0.6 }
+                return inside.contains { a in inside.contains { b in overlap(a.box, b.box) < 0.3 } }
             }
         }
         // one box inside another (a card in a sleeve or a pocket): keep the more card-shaped one
@@ -235,7 +369,8 @@ enum CardReader {
                                     "pokemon tool", "pokémon tool", "energy", "put ", "level-up", "restored", "tera",
                                     "たね", "進化", "1進化", "2進化", "サポート", "グッズ", "スタジアム", "ポケモンのどうぐ"]
 
-    static func readText(_ cg: CGImage, languages: [String]) -> (CardText, Double) {
+    /// - Parameter anyTurn: the picture is known to be the right way up (so a number near the top is fine to ignore)
+    static func readText(_ cg: CGImage, languages: [String], anyTurn: Bool = false) -> (CardText, Double) {
         let request = VNRecognizeTextRequest()
         request.recognitionLevel = .accurate
         request.usesLanguageCorrection = false
@@ -254,14 +389,27 @@ enum CardReader {
         text.number = CardText.findNumber(in: bottomFirst)
         // Vision can read upside-down text too: if the number is in the top half, the card is the wrong way up
         var upsideDown = false
-        if text.number != nil,
+        if !anyTurn, text.number != nil,
            let numberLine = lines.sorted(by: { $0.box.midY < $1.box.midY }).first(where: { CardText.findNumber(in: [$0.text]) != nil }),
            numberLine.box.midY > 0.5 {
             upsideDown = true
         }
         text.setCode = text.japanese ? CardText.findJapaneseSetCode(in: bottomFirst) : CardText.findSetCode(in: bottomFirst)
         text.hp = CardText.findHP(in: topLines.map(\.text))
-        text.name = name(from: topLines, japanese: text.japanese) ?? name(from: lines, japanese: text.japanese) ?? ""
+        // One Piece: power is at the top right, the name near the bottom, above the number
+        let onePiece = text.number?.number.contains("-") == true
+        if onePiece, text.hp == 0 { text.hp = CardText.findPower(in: topLines.map(\.text)) }
+        text.year = CardText.findYear(in: lines.map(\.text))
+        if lines.contains(where: { $0.text.range(of: #"(?i)1st edition|edition 1|^edition$"#, options: .regularExpression) != nil }) {
+            text.firstEdition = true
+        }
+        if onePiece {
+            let low = lines.filter { $0.box.midY > 0.05 && $0.box.midY < 0.2 }
+            text.name = name(from: low.map { Line(text: $0.text, confidence: $0.confidence, box: $0.box.offsetBy(dx: 0, dy: 0.8)) },
+                             japanese: text.japanese) ?? ""
+        } else {
+            text.name = name(from: topLines, japanese: text.japanese) ?? name(from: lines, japanese: text.japanese) ?? ""
+        }
         let letters = lines.filter { $0.confidence > 0.4 }.reduce(0) { $0 + $1.text.count }
         var score = Double(letters) + (text.number != nil ? 60 : 0) + (text.name.isEmpty ? 0 : 20)
         if upsideDown {

@@ -24,9 +24,10 @@ jobs:
           else
             echo "Price site failed, using the last good list"
             curl -sfL -o out/cards.json "https://raw.githubusercontent.com/${{ github.repository }}/data/cards.json" || exit 1
+            curl -sfL -o out/catalog.json "https://raw.githubusercontent.com/${{ github.repository }}/data/catalog.json" || exit 1
           fi
           python3 -c "
-          import json; d=json.load(open('out/cards.json'))
+          import json; d=json.load(open('out/catalog.json'))
           print(len(d['cards']), 'cards, updated', d['updated']); print('printings:', d['printings'])
           print('sets with a code:', sum(1 for s in d['sets'] if s[4]), 'of', len(d['sets']))
           "
@@ -42,7 +43,7 @@ jobs:
         with:
           name: data
           path: |
-            out/cards.json
+            out/catalog.json
             out/TestLots
 
       - name: Publish the price list for the app
@@ -52,9 +53,25 @@ jobs:
           git init -q -b data
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add cards.json
+          git add cards.json catalog.json
           git commit -qm "Card prices $(date +%F)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" data
+
+      - name: Fingerprints for new cards
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: |
+          git clone -q --depth 1 -b vision "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" vision || exit 0
+          python3 tools/vision/pictures.py out/catalog.json pictures 4000 vision/pictures.bin
+          if [ "$(find pictures -name '*.jpg' | wc -l)" -gt 0 ]; then
+            pip install -q "numpy<2.3" opencv-python-headless timm torch --extra-index-url https://download.pytorch.org/whl/cpu
+            python3 tools/vision/vision.py update out/catalog.json pictures vision
+            cd vision
+            git config user.name "github-actions" && git config user.email "github-actions@users.noreply.github.com"
+            # one commit only, so the branch stays small
+            git checkout -q --orphan fresh && git add -A && git commit -qm "Card fingerprints $(date +%F)"
+            git push -qf origin fresh:vision
+          fi
 
   build:
     name: iPhone app
@@ -71,7 +88,12 @@ jobs:
 
       - name: Put the price list inside the app
         run: |
-          cp data/cards.json Resources/cards.json
+          cp data/catalog.json Resources/catalog.json
+          # the picture network and every card's fingerprint
+          git clone -q --depth 1 -b vision "https://github.com/${{ github.repository }}" /tmp/vision && {
+            cp /tmp/vision/pictures.bin Resources/
+            unzip -q /tmp/vision/CardVision.mlpackage.zip -d Resources/
+          } || echo "::warning::no fingerprints yet"
           ls -la Resources data/TestLots || true
 
       - name: Install XcodeGen
@@ -154,7 +176,10 @@ jobs:
           fi
           # 2) the same lot: a photo with boxes, the top card up close (top and bottom), lots, sharing
           rec_run photo 12 -autoPhoto 1
-          rec_run detail 12 -autoDetail 1
+          rec_run detail 12 -autoDetail 1 -testDeal 3
+          rec_run unsure 12 -autoDetail 1 -detailUnsure 1
+          rec_run collection 10 -autoCollection 1
+          rec_run settings 10 -autoSettings 1
           rec_run grading 14 -autoDetail 1 -detailBottom 1
           rec_run lots 10 -autoLots 1
           rec_run share 12 -autoShare 1

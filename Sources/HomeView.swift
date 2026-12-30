@@ -15,6 +15,10 @@ struct HomeView: View {
     @State private var showPhotos = false
     @State private var showLots = false
     @State private var showSelling = false
+    @State private var showCollection = false
+    @State private var showWatch = false
+    @ObservedObject private var watch = WatchStore.shared
+    @ObservedObject private var quotes = QuoteStore.shared
     @State private var sharing: SharedPicture?
 
     enum Filter: String, CaseIterable {
@@ -26,11 +30,11 @@ struct HomeView: View {
     static let flagChoices: [Double] = [1, 2, 3, 5, 10, 20, 50, 100]
 
     private var sorted: [LotCard] {
-        let list = lot.cards.sorted { lot.value($0) > lot.value($1) }
+        let list = lot.cards.map { ($0, lot.value($0)) }.sorted { $0.1 > $1.1 }.map { $0.0 }
         switch filter {
         case .all: return list
         case .flagged: return list.filter { lot.value($0) >= flagAt }
-        case .check: return list.filter { $0.confidence != .sure }
+        case .check: return list.filter { lot.needsLook($0) }
         }
     }
 
@@ -39,13 +43,21 @@ struct HomeView: View {
     }
 
     private var flagged: [LotCard] { lot.cards.filter { lot.value($0) >= flagAt } }
-    private var toCheck: Int { lot.cards.filter { $0.confidence != .sure }.count }
+    private var toCheck: Int { lot.cards.filter { lot.needsLook($0) }.count }
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     lotHeader
+                    if watch.hits > 0 {
+                        Button { showWatch = true } label: {
+                            Label("\(watch.hits) price alert\(watch.hits == 1 ? "" : "s") on your watchlist", systemImage: "bell.fill")
+                                .font(.system(size: 14, weight: .bold)).foregroundStyle(Theme.gold)
+                                .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+                                .background(RoundedRectangle(cornerRadius: 12).fill(Theme.gold.opacity(0.12)))
+                        }
+                    }
                     summary
                     scanButtons
                     if let working = lot.working {
@@ -91,6 +103,8 @@ struct HomeView: View {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Menu {
                         Button { showLots = true } label: { Label("All lots (\(lot.lots.count))", systemImage: "tray.full") }
+                        Button { showCollection = true } label: { Label("My collection", systemImage: "chart.line.uptrend.xyaxis") }
+                        Button { showWatch = true } label: { Label(watch.hits > 0 ? "Watchlist (\(watch.hits) alert\(watch.hits == 1 ? "" : "s"))" : "Watchlist", systemImage: "eye") }
                         Button { showPhotos = true } label: { Label("Photos in this lot (\(lot.photos.count))", systemImage: "photo.stack") }
                         Button { shareLot() } label: { Label("Share a lot picture", systemImage: "square.and.arrow.up") }
                             .disabled(lot.cards.isEmpty)
@@ -100,7 +114,7 @@ struct HomeView: View {
                                 Button(c.title) { lot.setConditionForAll(c) }
                             }
                         } label: { Label("Set every card's condition", systemImage: "sparkles") }
-                        Button { showSelling = true } label: { Label("Selling & grading settings", systemImage: "gearshape") }
+                        Button { showSelling = true } label: { Label("Selling & price settings", systemImage: "gearshape") }
                     } label: {
                         Image(systemName: "ellipsis.circle")
                     }
@@ -109,6 +123,9 @@ struct HomeView: View {
             .navigationDestination(isPresented: $showPhotos) { PhotoListView() }
             .navigationDestination(isPresented: $showLots) { LotsView() }
             .navigationDestination(isPresented: $showSelling) { SellSettingsView() }
+            .navigationDestination(isPresented: $showCollection) { CollectionView() }
+            .navigationDestination(isPresented: $showWatch) { WatchlistView() }
+            .task(id: prices.updated) { lot.noteValue() }
             .sheet(item: $picked) { stack in
                 CardDetailView(ids: stack.cards.map(\.id))
                     .environmentObject(lot)
@@ -257,7 +274,7 @@ struct HomeView: View {
             } else {
                 Text("Loading prices…")
             }
-            Text("Market prices are for Near Mint cards. Set a card's condition to adjust it.")
+            Text("Set each card's condition on its page. Other conditions are estimates unless you add a JustTCG key.")
         }
         .font(.system(size: 11))
         .foregroundStyle(Theme.soft.opacity(0.8))
@@ -274,7 +291,12 @@ struct HomeView: View {
         guard lot.working == nil, !lot.cards.isEmpty else { return }
         let d = UserDefaults.standard
         if d.bool(forKey: "autoDetail"), picked == nil {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { picked = rows.first }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                // "-detailCard OP18-060" opens that card, "-detailUnsure 1" one the scanner isn't sure about
+                let want = d.string(forKey: "detailCard")
+                picked = d.bool(forKey: "detailUnsure") ? rows.first { $0.first.confidence != .sure }
+                    : rows.first { s in want == nil || lot.info(s.first)?.number == want } ?? rows.first
+            }
         } else if d.bool(forKey: "autoPhoto"), !showPhotos {
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) { showPhotos = true }
         } else if d.bool(forKey: "autoShare") {
@@ -285,6 +307,10 @@ struct HomeView: View {
                     sharing = SharedPicture(image: img)
                 }
             }
+        } else if d.bool(forKey: "autoCollection"), !showCollection {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { showCollection = true }
+        } else if d.bool(forKey: "autoSettings"), !showSelling {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { showSelling = true }
         } else if d.bool(forKey: "autoLots"), !showLots {
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) { showLots = true }
         }
@@ -459,9 +485,11 @@ struct LotRow: View {
                         .lineLimit(1)
                 }
                 HStack(spacing: 6) {
-                    if let p = card.printing, info?.prices.count ?? 0 > 1 { Tag(text: p, color: Theme.accent) }
-                    if card.condition != .nm { Tag(text: card.condition.short, color: Theme.soft) }
-                    if info?.set.japanese == true { Tag(text: "JP", color: Color(hex: 0xff7a9a)) }
+                    if lot.printingOpen(card) { Tag(text: "Which printing?", color: Theme.warn) }
+                    else if let p = card.printing, info?.prices.count ?? 0 > 1 { Tag(text: p, color: Theme.accent) }
+                    if let g = card.grade { Tag(text: g.title, color: Theme.gold) }
+                    else if card.condition != .nm { Tag(text: card.condition.short, color: Theme.soft) }
+                    if info != nil, lot.language(card) == "ja" { Tag(text: "JP", color: Color(hex: 0xff7a9a)) }
                     if card.confidence == .check { Tag(text: "Check", color: Theme.warn) }
                     if card.confidence == .none { Tag(text: "Tap to fix", color: Theme.bad) }
                     if flag { Tag(text: "Pull", color: Theme.gold) }
@@ -470,7 +498,7 @@ struct LotRow: View {
             }
             Spacer(minLength: 4)
             VStack(alignment: .trailing, spacing: 2) {
-                Text(info == nil ? "–" : money(value * Double(stack.count)))
+                Text(lot.valuation(card).price == nil ? "–" : money(value * Double(stack.count)))
                     .font(.system(size: 17, weight: .bold))
                     .monospacedDigit()
                     .foregroundStyle(flag ? Theme.gold : Color.white)

@@ -6,6 +6,8 @@ struct CardDetailView: View {
     let ids: [UUID]
     @EnvironmentObject var lot: LotStore
     @ObservedObject private var prices = PriceList.shared
+    @ObservedObject private var quotes = QuoteStore.shared
+    @ObservedObject private var sales = SalesStore.shared
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
 
@@ -54,7 +56,7 @@ struct CardDetailView: View {
                                 .aspectRatio(63.0 / 88.0, contentMode: .fit)
                                 .overlay(Image(systemName: "questionmark").font(.largeTitle).foregroundStyle(Theme.soft))
                         }
-                        Text(card.pictureChecked ? "Match (picture checked)" : "Match")
+                        Text(info == nil ? "No match yet" : "Match")
                             .font(.system(size: 12)).foregroundStyle(Theme.soft)
                     }
                 }
@@ -65,31 +67,7 @@ struct CardDetailView: View {
                         .foregroundStyle(Theme.accent)
                 }
 
-                if card.confidence != .sure {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Label(info == nil ? "Couldn't tell which card this is" : "Not 100% sure about this one",
-                              systemImage: "exclamationmark.triangle.fill")
-                            .font(.system(size: 15, weight: .bold))
-                            .foregroundStyle(info == nil ? Theme.bad : Theme.warn)
-                        Text("It read \(card.read.name.isEmpty ? "no name" : "\"\(card.read.name)\"") and \(card.read.number.map { "number \($0.printed)" } ?? "no number"). Compare the two pictures.")
-                            .font(.system(size: 14))
-                            .foregroundStyle(Theme.soft)
-                        if info != nil {
-                            Button {
-                                lot.markRight(liveIDs)
-                            } label: {
-                                Label("It's the right card", systemImage: "checkmark")
-                                    .font(.system(size: 15, weight: .bold))
-                                    .padding(.horizontal, 14).padding(.vertical, 8)
-                                    .background(Capsule().fill(Theme.value.opacity(0.2)))
-                                    .foregroundStyle(Theme.value)
-                            }
-                        }
-                    }
-                    .padding(12)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(RoundedRectangle(cornerRadius: 12).fill(Theme.panel))
-                }
+                if card.confidence != .sure { likelyMatches(card, info, ids: liveIDs) }
 
                 if let info {
                     VStack(alignment: .leading, spacing: 4) {
@@ -98,19 +76,35 @@ struct CardDetailView: View {
                             .font(.system(size: 14)).foregroundStyle(Theme.soft)
                         HStack(spacing: 6) {
                             if !info.rarity.isEmpty { Text(info.rarity).font(.system(size: 13)).foregroundStyle(Theme.soft) }
-                            if info.set.japanese { Tag(text: "Japanese", color: Color(hex: 0xff7a9a)) }
+                            Tag(text: info.set.game.title, color: Theme.accent)
+                            Tag(text: lot.language(card) == "ja" ? "Japanese" : "English", color: lot.language(card) == "ja" ? Color(hex: 0xff7a9a) : Theme.soft)
+                            if card.confidence == .sure {
+                                Tag(text: card.checkedByYou == true ? "You checked it" : card.chance.map { "\(min(99, Int($0 * 100)))% sure" } ?? "Matched", color: Theme.value)
+                            }
+                        }
+                        if info.set.game == .onepiece {
+                            Picker("Language", selection: Binding(get: { lot.language(card) }, set: { new in lot.change(liveIDs) { $0.language = new } })) {
+                                Text("English card").tag("en")
+                                Text("Japanese card").tag("ja")
+                            }
+                            .pickerStyle(.segmented)
+                            .padding(.top, 4)
                         }
                     }
 
                     priceBox(card, info)
                     printingBox(card, info, ids: liveIDs)
-                    conditionBox(card, ids: liveIDs)
+                    conditionBox(card, info, ids: liveIDs)
+                    DealBox(card: card)
+                    SalesBox(card: card, info: info)
+                    HistoryBox(card: card, info: info)
+                    OwnedBox(card: card, ids: liveIDs)
                     centeringBox(card)
-                    gradingBox(card, info).id("grading")
+                    if card.grade == nil { gradingBox(card, info).id("grading") }
                 }
 
                 let others = card.alternatives.compactMap { prices.index.card($0) }
-                if !others.isEmpty {
+                if !others.isEmpty && card.confidence == .sure {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Other versions it could be").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.soft)
                         ScrollView(.horizontal, showsIndicators: false) {
@@ -158,6 +152,7 @@ struct CardDetailView: View {
             }
             .padding(16)
         }
+        .task(id: info?.id) { if let id = info?.id { await quotes.load(id, graded: card.grade != nil) } }
         .onAppear {
             // screenshot step only: show the lower half of this screen
             if UserDefaults.standard.bool(forKey: "detailBottom") {
@@ -169,51 +164,121 @@ struct CardDetailView: View {
 
     // MARK: Boxes
 
+    /// The likeliest cards with their pictures, to tap the right one
+    private func likelyMatches(_ card: LotCard, _ info: CardInfo?, ids: [UUID]) -> some View {
+        let all: [(CardInfo, Double?)] = (info.map { [($0, card.chance)] } ?? [])
+            + card.alternatives.enumerated().compactMap { i, id in
+                prices.index.card(id).map { ($0, card.chances.flatMap { i < $0.count ? $0[i] : nil }) }
+            }
+        return VStack(alignment: .leading, spacing: 10) {
+            Label(info == nil ? "Which one is it?" : "Not sure about this one", systemImage: "exclamationmark.triangle.fill")
+                .font(.system(size: 16, weight: .bold))
+                .foregroundStyle(Theme.warn)
+            Text(all.isEmpty ? "Nothing looked close enough. Try a sharper photo with less glare, or search for the card below."
+                 : "Tap the card that matches yours. The % is how likely the scanner thinks each one is.")
+                .font(.system(size: 14)).foregroundStyle(Theme.soft)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(alignment: .top, spacing: 10) {
+                ForEach(all.prefix(3), id: \.0.id) { option, chance in
+                    Button {
+                        if option.id == info?.id { lot.markRight(ids) } else { lot.setCard(ids, to: option) }
+                    } label: {
+                        VStack(alignment: .leading, spacing: 4) {
+                            WebImage(urls: [option.smallImage].compactMap { $0 })
+                                .aspectRatio(63.0 / 88.0, contentMode: .fit)
+                                .clipShape(RoundedRectangle(cornerRadius: 6))
+                            Text(option.name).font(.system(size: 12, weight: .semibold)).lineLimit(2)
+                            Text("\(option.set.name) · \(option.number)").font(.system(size: 10)).foregroundStyle(Theme.soft).lineLimit(2)
+                            HStack(spacing: 4) {
+                                if let chance { Text(chance < 0.01 ? "<1%" : "\(min(99, Int((chance * 100).rounded())))%").foregroundStyle(Theme.warn) }
+                                Spacer(minLength: 0)
+                                Text(option.price(nil).map { money($0.price) } ?? "–").foregroundStyle(Theme.value)
+                            }
+                            .font(.system(size: 12, weight: .bold))
+                        }
+                        .padding(6)
+                        .frame(maxWidth: .infinity, alignment: .topLeading)
+                        .background(RoundedRectangle(cornerRadius: 10).fill(Theme.bg.opacity(0.6)))
+                        .overlay(RoundedRectangle(cornerRadius: 10).stroke(option.id == info?.id ? Theme.accent : Theme.line, lineWidth: 1))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 12).fill(Theme.panel))
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.warn.opacity(0.5), lineWidth: 1))
+    }
+
     private func priceBox(_ card: LotCard, _ info: CardInfo) -> some View {
-        let value = lot.value(card)
+        let v = lot.valuation(card)
         let net = lot.net(card)
         return VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
-                Text(money(value)).font(.system(size: 32, weight: .heavy)).foregroundStyle(Theme.value).monospacedDigit()
-                if copies.count > 1 {
-                    Text("each · \(money(value * Double(copies.count))) for \(copies.count)")
+                Text(v.price.map { money($0) } ?? "No price").font(.system(size: 32, weight: .heavy))
+                    .foregroundStyle(v.price == nil ? Theme.soft : v.solid ? Theme.value : Theme.warn).monospacedDigit()
+                if copies.count > 1, let p = v.price {
+                    Text("each · \(money(p * Double(copies.count))) for \(copies.count)")
                         .font(.system(size: 13)).foregroundStyle(Theme.soft)
                 }
                 Spacer()
+                if v.basis == .estimate { Tag(text: "Estimate", color: Theme.warn) }
+                if v.basis == .listing { Tag(text: "Listing, not a sale", color: Theme.warn) }
+                if v.basis == .old { Tag(text: "Old price", color: Theme.warn) }
             }
-            HStack(spacing: 8) {
-                if let t = info.trend7 { TrendTag(change: nil, percent: t, label: "7 days") }
-                if let t = info.trend30 { TrendTag(change: nil, percent: t, label: "30 days") }
-                if info.trend7 == nil && info.trend30 == nil {
-                    Text("No price trend yet for this card").font(.system(size: 12)).foregroundStyle(Theme.soft)
+            Text(v.words).font(.system(size: 13)).fixedSize(horizontal: false, vertical: true)
+            if !v.source.isEmpty {
+                Text("\(v.source)\(v.updated.isEmpty ? "" : " · updated \(v.updated)")").font(.system(size: 12)).foregroundStyle(Theme.soft)
+            }
+            if card.grade == nil, lot.language(card) == info.set.lang {
+                HStack(spacing: 8) {
+                    if let t = info.trend7 { TrendTag(change: nil, percent: t, label: "7 days") }
+                    if let t = info.trend30 { TrendTag(change: nil, percent: t, label: "30 days") }
                 }
             }
-            Text(Sell.isBulk(value)
-                 ? "Under \(money(Sell.bulkUnder)): this usually sells as bulk, about \(money(net)) each."
-                 : "Selling on \(Sell.place.title) you'd keep about \(money(net)) after fees and mailing.")
-                .font(.system(size: 13))
-                .foregroundStyle(Theme.soft)
-                .fixedSize(horizontal: false, vertical: true)
+            if let value = v.price {
+                Text(Sell.isBulk(value)
+                     ? "Under \(money(Sell.bulkUnder)): this usually sells as bulk, about \(money(net)) each."
+                     : "Selling on \(Sell.place.title) you'd keep about \(money(net)) after fees and mailing.")
+                    .font(.system(size: 13))
+                    .foregroundStyle(Theme.soft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background(RoundedRectangle(cornerRadius: 12).fill(Theme.panel))
     }
 
     private func printingBox(_ card: LotCard, _ info: CardInfo, ids: [UUID]) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Printing (Near Mint price)").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.soft)
+            if lot.printingOpen(card) {
+                Label("Which printing is it?", systemImage: "hand.tap.fill")
+                    .font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.warn)
+                Text("The camera can't tell these apart for certain, and the prices are different. Tap yours.")
+                    .font(.system(size: 13)).foregroundStyle(Theme.soft).fixedSize(horizontal: false, vertical: true)
+            } else {
+                Text("Printing (Near Mint price)").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.soft)
+            }
             if info.prices.isEmpty {
                 Text("No price on TCGplayer for this card yet.").foregroundStyle(Theme.soft)
             }
             ForEach(info.prices, id: \.printing) { p in
-                let on = (card.printing ?? info.defaultPrinting) == p.printing
+                let on = (card.printing ?? info.defaultPrinting) == p.printing && !lot.printingOpen(card)
                 Button {
                     lot.setPrinting(ids, p.printing)
                 } label: {
                     HStack {
                         Image(systemName: on ? "largecircle.fill.circle" : "circle")
                             .foregroundStyle(on ? Theme.accent : Theme.soft)
-                        Text(p.printing).foregroundStyle(Color.white)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(p.printing).foregroundStyle(Color.white)
+                            if info.prices.count > 1, let tip = Printing.tip(p.printing, set: info.set) {
+                                Text(tip).font(.system(size: 12)).foregroundStyle(Theme.soft).multilineTextAlignment(.leading)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
                         if p.estimate { Tag(text: "no recent sales", color: Theme.soft) }
                         Spacer()
                         Text(money(p.price))
@@ -226,34 +291,55 @@ struct CardDetailView: View {
                     .overlay(RoundedRectangle(cornerRadius: 12).stroke(on ? Theme.accent.opacity(0.6) : Theme.line, lineWidth: 1))
                 }
             }
-            if info.prices.count > 1 {
-                Text("Reverse holos and 1st Editions look alike to the camera, so pick the right printing here.")
-                    .font(.system(size: 12)).foregroundStyle(Theme.soft)
-            }
         }
     }
 
-    private func conditionBox(_ card: LotCard, ids: [UUID]) -> some View {
+    private func conditionBox(_ card: LotCard, _ info: CardInfo, ids: [UUID]) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Condition").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.soft)
-            HStack(spacing: 6) {
-                ForEach(Condition.allCases) { c in
-                    let on = card.condition == c
-                    Button {
-                        lot.setCondition(ids, c)
-                    } label: {
-                        VStack(spacing: 2) {
-                            Text(c.short).font(.system(size: 15, weight: .bold))
-                            Text("\(Int(c.share * 100))%").font(.system(size: 10))
+            HStack {
+                Text(card.grade == nil ? "Condition" : "Graded").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.soft)
+                Spacer()
+                Menu {
+                    Button("Not graded (raw)") { lot.change(ids) { $0.grade = nil } }
+                    ForEach(Grade.Company.allCases) { company in
+                        Menu(company.rawValue) {
+                            ForEach(company.grades, id: \.self) { g in
+                                Button("\(company.rawValue) \(g)") {
+                                    lot.change(ids) { $0.grade = Grade(company: company, grade: g) }
+                                    Task { await quotes.load(info.id, graded: true) }
+                                }
+                            }
                         }
-                        .frame(maxWidth: .infinity, minHeight: 46)
-                        .foregroundStyle(on ? Color.black : Color.white)
-                        .background(RoundedRectangle(cornerRadius: 10).fill(on ? Theme.accent : Theme.panel))
                     }
+                } label: {
+                    Label(card.grade?.title ?? "Graded?", systemImage: "seal").font(.system(size: 13, weight: .bold))
                 }
             }
-            Text("\(card.condition.title). Played cards sell for less than Near Mint; the % is a rough guide.")
-                .font(.system(size: 12)).foregroundStyle(Theme.soft)
+            if card.grade == nil {
+                HStack(spacing: 6) {
+                    ForEach(Condition.allCases) { c in
+                        let on = card.condition == c
+                        Button {
+                            lot.setCondition(ids, c)
+                        } label: {
+                            Text(c.short).font(.system(size: 15, weight: .bold))
+                                .frame(maxWidth: .infinity, minHeight: 46)
+                                .foregroundStyle(on ? Color.black : Color.white)
+                                .background(RoundedRectangle(cornerRadius: 10).fill(on ? Theme.accent : Theme.panel))
+                        }
+                    }
+                }
+                Text("\(card.condition.title): \(card.condition.looks)")
+                    .font(.system(size: 12)).foregroundStyle(Theme.soft).fixedSize(horizontal: false, vertical: true)
+            }
+            if quotes.loading.contains(info.id) {
+                Text("Getting prices for each condition…").font(.system(size: 12)).foregroundStyle(Theme.soft)
+            } else if let problem = quotes.problems[info.id] {
+                Text(problem).font(.system(size: 12)).foregroundStyle(Theme.warn)
+            } else if !quotes.hasKey {
+                Text("For real prices in each condition, add a free JustTCG key: menu > Selling & price settings.")
+                    .font(.system(size: 12)).foregroundStyle(Theme.soft).fixedSize(horizontal: false, vertical: true)
+            }
         }
     }
 
@@ -293,7 +379,7 @@ struct CardDetailView: View {
             Text("A PSA 10 would need to sell for at least \(money(breakEven)) to beat selling it raw.")
                 .font(.system(size: 15, weight: .semibold))
                 .fixedSize(horizontal: false, vertical: true)
-            Text("That covers the card (\(money(raw))), grading (\(money(Sell.gradingCost))), fees and mailing. Check what PSA 10s really sell for:")
+            Text("That covers the Near Mint card (\(money(raw))), grading (\(money(Sell.gradingCost))), fees and mailing. Check what PSA 10s really sell for:")
                 .font(.system(size: 12)).foregroundStyle(Theme.soft)
                 .fixedSize(horizontal: false, vertical: true)
             if let c = card.centering, !c.goodForTen {
@@ -312,6 +398,13 @@ struct CardDetailView: View {
     private func query(_ info: CardInfo) -> String {
         let number = info.number.split(separator: "/").first.map(String.init) ?? info.number
         return "\(info.name) \(number) \(info.set.japanese ? "japanese " : "")"
+    }
+
+    static func ebaySold(_ words: String) -> URL? {
+        var c = URLComponents(string: "https://www.ebay.com/sch/i.html")
+        c?.queryItems = [URLQueryItem(name: "_nkw", value: words),
+                         URLQueryItem(name: "LH_Sold", value: "1"), URLQueryItem(name: "LH_Complete", value: "1")]
+        return c?.url
     }
 
     private func ebaySold(_ info: CardInfo) -> URL? {
@@ -397,7 +490,7 @@ struct FixSearchView: View {
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
             } footer: {
-                Text("Type the English name, and the number before the slash if you can see it. Japanese cards use their English names here.")
+                Text("Type the English name, and the number if you can see it (58, or OP18-060). Japanese cards use their English names here.")
             }
             ForEach(results) { info in
                 Button {
