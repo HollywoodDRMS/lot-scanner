@@ -116,6 +116,13 @@ jobs:
             build 2>&1 | grep -E "error:|warning: unre|BUILD" | head -n 80
           test -d build/Build/Products/Release-iphoneos/LotScanner.app
 
+      - name: Run the tests
+        run: |
+          udid=$(xcrun simctl list devices available | grep -E "iPhone 1[5-7]( Pro)? \(" | head -1 | grep -oE "[0-9A-F-]{36}")
+          set -o pipefail
+          xcodebuild test -project LotScanner.xcodeproj -scheme LotScanner -destination "id=$udid" \
+            -derivedDataPath build-sim CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|failed|passed|TEST" | head -n 80
+
       - name: Pack the IPA
         run: |
           mkdir Payload

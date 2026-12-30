@@ -26,3 +26,24 @@ targets:
         CURRENT_PROJECT_VERSION: "1"
         SWIFT_VERSION: "5.0"
         CODE_SIGNING_ALLOWED: NO
+  LotScannerTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+    dependencies:
+      - target: LotScanner
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.hollywooddrms.lotscanner.tests
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: NO
+schemes:
+  LotScanner:
+    build:
+      targets:
+        LotScanner: all
+        LotScannerTests: [test]
+    test:
+      targets: [LotScannerTests]

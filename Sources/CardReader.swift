@@ -79,6 +79,15 @@ enum CardReader {
                          centering: Centering.measure(look.image))
     }
 
+    /// The biggest card in a photo, flattened and upright (any side of it)
+    static func flatCard(_ photo: UIImage) -> CGImage? {
+        guard let cg = upright(photo, maxSide: 4032) else { return nil }
+        let ci = CIImage(cgImage: cg)
+        guard let q = findRectangles(ci, minimumSize: 0.3).first ?? findDocument(ci), let flat = flatten(ci, q) else { return nil }
+        let up = flat.extent.width > flat.extent.height ? flat.oriented(.right) : flat
+        return context.createCGImage(up, from: up.extent)
+    }
+
     /// Without picture matching (it should always be there), go by the text alone
     private static func readTextOnly(_ flat: CIImage, corners: [CGPoint], index: CardIndex) -> FoundCard? {
         guard var best = readBestWay(flat, languages: ["en-US"]) else { return nil }

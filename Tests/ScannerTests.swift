@@ -1,0 +1,206 @@
+import XCTest
+import UIKit
+@testable import LotScanner
+
+final class ReadingTests: XCTestCase {
+    private func number(_ s: String) -> String? { CardText.findNumber(in: [s])?.printed }
+
+    func testPokemonNumbers() {
+        XCTAssertEqual(number("20/95"), "20/95")
+        XCTAssertEqual(number("058/102 ★"), "58/102")
+        XCTAssertEqual(number("TG05/TG30"), "TG5/TG30")
+        XCTAssertEqual(number("XY106"), "XY106")
+        XCTAssertEqual(number("©2016 Pokémon XY106"), "XY106")
+        XCTAssertNil(number("weakness x2"))
+    }
+
+    func testOnePieceNumbers() {
+        XCTAssertEqual(number("OP18-060"), "OP18-060")
+        XCTAssertEqual(number("0P18-06O L"), "OP18-060")   // letters and digits mixed up by the reader
+        XCTAssertEqual(number("ST01-012"), "ST01-012")
+        XCTAssertEqual(number("P-034"), "P-034")
+        XCTAssertEqual(number("EB05-003"), "EB05-003")
+        XCTAssertEqual(CardText.catalogNumber("OP18-060").number, "OP18-060")
+        XCTAssertEqual(CardText.catalogNumber("058/102").printed, "58/102")
+    }
+
+    func testYear() {
+        XCTAssertEqual(CardText.findYear(in: ["©1995, 96, 98 Nintendo, Creatures, GAMEFREAK. ©1999 Wizards."]), 1999)
+        XCTAssertNil(CardText.findYear(in: ["2005 damage"]))
+    }
+}
+
+final class IdentifyTests: XCTestCase {
+    private func card(_ id: Int, _ name: String, _ number: String, game: Game = .pokemon, lang: String = "en", hp: Int = 0,
+                      set: String = "Set", prices: [PricePoint] = [PricePoint(printing: "Normal", price: 1, estimate: false)]) -> CardInfo {
+        CardInfo(id: id, name: name, number: number,
+                 set: SetInfo(id: 1, name: set, abbreviation: "", year: 2011, code: "", lang: lang, game: game),
+                 hp: hp, rarity: "", prices: prices)
+    }
+
+    /// Fingerprints made by hand, so each test says exactly how alike the pictures are
+    private func pictures(_ ids: [Int]) -> CardVision.Index {
+        var d = Data("LSV1".utf8)
+        func add(_ n: Int) { withUnsafeBytes(of: UInt32(n).littleEndian) { d.append(contentsOf: $0) } }
+        add(ids.count); add(4); add(1)
+        ids.forEach(add)
+        for i in ids.indices { d.append(contentsOf: (0..<4).map { UInt8(bitPattern: Int8($0 == i % 4 ? 100 : 5)) }) }
+        return CardVision.Index(d)!
+    }
+
+    private func identify(_ text: CardText, _ cards: [CardInfo], _ likeness: [Float], languageKnown: Bool = true) -> MatchResult {
+        Identifier.identify(text, likeness: likeness, pictures: pictures(cards.map(\.id)),
+                            index: CardIndex(cards: cards, japaneseNames: []), languageKnown: languageKnown)
+    }
+
+    func testArtworkPicksBetweenCardsWithTheSameNumber() {
+        // the three Gunko leaders all say OP18-060
+        let cards = [card(1, "Saint Gunko", "OP18-060", game: .onepiece), card(2, "Saint Gunko (Alternate Art)", "OP18-060", game: .onepiece),
+                     card(3, "Saint Gunko (Super Alternate Art)", "OP18-060", game: .onepiece)]
+        var t = CardText()
+        t.name = "Saint Gunko"
+        t.number = CardText.CardNumber(number: "OP18-060", total: "")
+        XCTAssertEqual(identify(t, cards, [0.5, 0.92, 0.6]).card?.id, 2)
+        XCTAssertEqual(identify(t, cards, [0.5, 0.6, 0.92]).card?.id, 3)
+    }
+
+    func testMisreadNumberDoesNotBeatThePicture() {
+        let cards = [card(1, "Rayquaza", "20/95"), card(2, "Snorlax", "33/95")]
+        var t = CardText()
+        t.name = "Rayquaza"
+        t.number = CardText.CardNumber(number: "33", total: "95")
+        XCTAssertEqual(identify(t, cards, [0.9, 0.3]).card?.id, 1)
+    }
+
+    func testNothingLikeItIsNotCalledSure() {
+        let cards = [card(1, "Rayquaza", "20/95"), card(2, "Snorlax", "33/95")]
+        XCTAssertNotEqual(identify(CardText(), cards, [0.31, 0.3]).confidence, .sure)
+    }
+
+    func testTwinsAreNotCalledSure() {
+        // same picture, same number: a reprint. Without anything to tell them apart it has to ask.
+        let cards = [card(1, "Pikachu", "58/102"), card(2, "Pikachu", "58/102")]
+        XCTAssertNotEqual(identify(CardText(), cards, [0.9, 0.9]).confidence, .sure)
+    }
+
+    func testLanguageDecidesBetweenTheSamePicture() {
+        let cards = [card(1, "Pikachu", "25/100"), card(2, "Pikachu", "25/100", lang: "ja")]
+        var t = CardText()
+        t.japanese = true
+        XCTAssertEqual(identify(t, cards, [0.9, 0.89]).card?.id, 2)
+        t.japanese = false
+        XCTAssertEqual(identify(t, cards, [0.89, 0.9]).card?.id, 1)
+    }
+}
+
+final class MoneyTests: XCTestCase {
+    private func sale(_ price: Double, _ daysAgo: Double, shipping: Double = 0) -> Sale {
+        Sale(price: price, shipping: shipping, date: Date().addingTimeInterval(-daysAgo * 86_400))
+    }
+
+    func testSaleStats() {
+        let s = SaleStats([sale(10, 1), sale(12, 5), sale(11, 20), sale(13, 60), sale(10, 80), sale(200, 85)])!
+        XCTAssertEqual(s.latest.price, 10)
+        XCTAssertEqual(s.median7!, 11, accuracy: 0.001)
+        XCTAssertEqual(s.median30!, 11, accuracy: 0.001)
+        XCTAssertEqual(s.odd.count, 1)
+        XCTAssertEqual(s.typical, 11, accuracy: 0.001)
+        XCTAssertEqual(s.count, 6, "odd sales are marked, not removed")
+        XCTAssertEqual(SaleStats([sale(10, 1, shipping: 5)], delivered: true)!.typical, 15)
+        XCTAssertNil(SaleStats([]))
+    }
+
+    func testFewSalesAreNeverOdd() { XCTAssertTrue(SaleStats([sale(1, 1), sale(100, 2), sale(1, 3)])!.odd.isEmpty) }
+
+    func testDeals() {
+        let market = Valuation(price: 100, basis: .market, source: "", updated: "", words: "")
+        func rate(_ asking: Double, _ v: Valuation, sure: Bool = true) -> Deal.Rating {
+            Deal.judge(asking: asking, value: v, net: 85, margin: 0.2, sure: sure).rating
+        }
+        XCTAssertEqual(rate(60, market), .excellent)
+        XCTAssertEqual(rate(80, market), .good)
+        XCTAssertEqual(rate(100, market), .fair)
+        XCTAssertEqual(rate(120, market), .over)
+        XCTAssertEqual(rate(60, market, sure: false), .unknown)
+        XCTAssertEqual(rate(60, .unknown("")), .unknown)
+        XCTAssertEqual(rate(60, Valuation(price: 100, basis: .old, source: "", updated: "", words: "")), .unknown)
+        XCTAssertEqual(Deal.judge(asking: 60, value: market, net: 85, margin: 0.2, sure: true).maxPrice!, 65, accuracy: 0.001)
+    }
+
+    func testJustTCGAnswer() throws {
+        let json = """
+        {"data":[{"variants":[
+          {"type":"raw","condition":"Near Mint","printing":"Holofoil","language":"English","grading":null,"markets":[{"currency":"USD","price":10.5,"price_status":"current","updated_at":1790000000,"periods":{"90d":{"min":8,"max":12,"sales_count":14}},"price_history":[]}]},
+          {"type":"raw","condition":"Damaged","printing":"Holofoil","language":null,"grading":null,"markets":[{"currency":"USD","price":null,"last_price":2.5,"price_status":"expired","updated_at":1780000000,"periods":{},"price_history":[]}]},
+          {"type":"raw","condition":"Heavily Played","printing":"Holofoil","language":null,"grading":null,"markets":[{"currency":"USD","price":null,"last_price":null,"price_status":"unpriced","periods":{},"price_history":[]}]},
+          {"type":"graded","condition":null,"printing":"Holofoil","language":"Japanese","grading":{"company":"PSA","grade":10,"grade_label":null,"qualifier":null,"canonical":"PSA 10"},"markets":[{"currency":"USD","price":99,"price_status":"current","periods":{},"price_history":[]}]},
+          {"type":"graded","condition":null,"printing":"Holofoil","language":"English","grading":{"company":"PSA","grade":9,"grade_label":null,"qualifier":"OC","canonical":"PSA 9 OC"},"markets":[{"currency":"USD","price":20,"price_status":"current","periods":{},"price_history":[]}]}
+        ]}]}
+        """
+        let q = try JustTCG.parse(Data(json.utf8)).quotes
+        XCTAssertEqual(q.count, 3, "no price and off-center grades are left out")
+        XCTAssertEqual(q[0].price, 10.5)
+        XCTAssertEqual(q[0].sales90, 14)
+        XCTAssertEqual(q[1].status, .expired)
+        XCTAssertEqual(q[1].language, "English")
+        XCTAssertEqual(q[2].company, "PSA")
+        XCTAssertEqual(q[2].grade, "10")
+        XCTAssertEqual(q[2].language, "Japanese")
+    }
+}
+
+final class SavedDataTests: XCTestCase {
+    /// A card exactly as version 1 saved it. If this stops opening, people lose their lots.
+    func testOldCardsStillOpen() throws {
+        let old = """
+        {"id":"0C1D2E3F-0000-4000-8000-000000000001","photo":"0C1D2E3F-0000-4000-8000-000000000002","cardID":88628,"printing":"Holofoil",
+         "confidence":"check","alternatives":[1,2],"read":{"name":"Rayquaza","number":{"number":"20","total":"95"},"hp":100,"lines":["a"],"japanese":false},
+         "corners":[[0.1,0.1],[0.2,0.1],[0.2,0.3],[0.1,0.3]],"date":787000000,"condition":"lp","centering":{"leftRight":0.5,"topBottom":0.52},"pictureChecked":true}
+        """
+        let card = try JSONDecoder().decode(LotCard.self, from: Data(old.utf8))
+        XCTAssertEqual(card.cardID, 88628)
+        XCTAssertEqual(card.condition, .lp)
+        XCTAssertNil(card.paid)
+        let again = try JSONDecoder().decode(LotCard.self, from: JSONEncoder().encode(card))
+        XCTAssertEqual(again.printing, "Holofoil")
+    }
+}
+
+final class WearTests: XCTestCase {
+    private func back(whiteCorner: Bool, whiteEdge: Bool) -> CGImage {
+        let f = UIGraphicsImageRendererFormat()
+        f.scale = 1
+        return UIGraphicsImageRenderer(size: CGSize(width: 630, height: 880), format: f).image { c in
+            UIColor(red: 0.12, green: 0.22, blue: 0.55, alpha: 1).setFill()
+            c.fill(CGRect(x: 0, y: 0, width: 630, height: 880))
+            UIColor(white: 0.93, alpha: 1).setFill()
+            if whiteCorner { c.fill(CGRect(x: 0, y: 0, width: 30, height: 30)) }
+            if whiteEdge { c.fill(CGRect(x: 100, y: 870, width: 400, height: 10)) }
+        }.cgImage!
+    }
+
+    func testClean() {
+        let w = Wear.measure(back(whiteCorner: false, whiteEdge: false))!
+        XCTAssertEqual(w.average, 0, accuracy: 0.001)
+        XCTAssertEqual(w.range.1, .nm)
+    }
+
+    func testFindsWhereItIsWhite() {
+        let w = Wear.measure(back(whiteCorner: true, whiteEdge: true))!
+        XCTAssertGreaterThan(w.corners[0], 0.5, "top left corner")
+        XCTAssertEqual(w.corners[2], 0, accuracy: 0.01)
+        XCTAssertGreaterThan(w.edges[2], 0.3, "bottom edge")
+        XCTAssertEqual(w.edges[0], 0, accuracy: 0.01)
+        XCTAssertNotEqual(w.range.1, .nm)
+    }
+
+    func testLightBackIsNotGuessed() {
+        let f = UIGraphicsImageRendererFormat()
+        f.scale = 1
+        let img = UIGraphicsImageRenderer(size: CGSize(width: 630, height: 880), format: f).image { c in
+            UIColor(white: 0.9, alpha: 1).setFill()
+            c.fill(CGRect(x: 0, y: 0, width: 630, height: 880))
+        }
+        XCTAssertNil(Wear.measure(img.cgImage!))
+    }
+}

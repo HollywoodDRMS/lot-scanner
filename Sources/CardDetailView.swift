@@ -11,6 +11,8 @@ struct CardDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
 
+    @State private var checkingWear = false
+
     private var copies: [LotCard] { ids.compactMap { id in lot.cards.first(where: { $0.id == id }) } }
 
     var body: some View {
@@ -30,6 +32,7 @@ struct CardDetailView: View {
             }
         }
         .preferredColorScheme(.dark)
+        .sheet(isPresented: $checkingWear) { WearCheckView(ids: ids).environmentObject(lot) }
     }
 
     @ViewBuilder
@@ -331,6 +334,14 @@ struct CardDetailView: View {
                 }
                 Text("\(card.condition.title): \(card.condition.looks)")
                     .font(.system(size: 12)).foregroundStyle(Theme.soft).fixedSize(horizontal: false, vertical: true)
+            }
+            if card.grade == nil {
+                Button { checkingWear = true } label: {
+                    Label("Check the wear with a photo", systemImage: "camera.macro")
+                        .font(.system(size: 14, weight: .semibold))
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .background(RoundedRectangle(cornerRadius: 10).fill(Theme.accent.opacity(0.15)))
+                }
             }
             if quotes.loading.contains(info.id) {
                 Text("Getting prices for each condition…").font(.system(size: 12)).foregroundStyle(Theme.soft)
