@@ -1,9 +1,11 @@
-"""Builds cards.json: every English and Japanese Pokémon card with its card number, set and TCGplayer market prices
-(one price per printing: Normal, Holofoil, Reverse Holofoil, 1st Edition...).
+"""Builds the card lists: every English and Japanese Pokémon card and every English One Piece card, with its card
+number, set and TCGplayer market prices (one price per printing: Normal, Holofoil, Reverse Holofoil, 1st Edition...).
+  catalog.json  Pokémon and One Piece, for app version 2 and newer
+  cards.json    Pokémon only, in the old format, so older copies of the app keep working
 Prices come from TCGCSV (tcgcsv.com), a free daily copy of TCGplayer's catalog and prices.
 Set codes printed on newer cards (like "PAL" or "SVI") come from the free Pokémon TCG data on GitHub.
 Runs once a day on GitHub; the app only reads our copy.
-Usage: python3 tools/make_cards.py out/cards.json
+Usage: python3 tools/make_cards.py out/cards.json   (catalog.json is written next to it)
 """
 import csv
 import datetime
@@ -17,7 +19,8 @@ import unicodedata
 import urllib.request
 
 TCGCSV = "https://tcgcsv.com/tcgplayer"
-CATEGORIES = [(3, "en"), (85, "ja")]   # 3 = Pokémon (English), 85 = Pokémon Japan
+# TCGplayer has no Japanese One Piece cards, so those can be recognised but not priced
+CATEGORIES = [(3, "en", "pokemon"), (85, "ja", "pokemon"), (68, "en", "onepiece")]
 POKEAPI_NAMES = "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv"
 # Slab Roller's saved daily prices (cards worth $1+), used for the price trends
 HISTORY = "https://raw.githubusercontent.com/HollywoodDRMS/slab-roller/pool/history/{}.json"
@@ -142,7 +145,7 @@ def main(out_path):
         return index[value]
 
     sets, cards = [], []
-    for category, lang in CATEGORIES:
+    for category, lang, game in CATEGORIES:
         groups = get(f"{TCGCSV}/{category}/groups")["results"]
         groups.sort(key=lambda g: g.get("publishedOn") or "")
         for g in groups:
@@ -160,14 +163,15 @@ def main(out_path):
                     sub = p.get("subTypeName") or "Normal"
                     by_product.setdefault(p["productId"], []).append([idx(printings, p_index, sub), value, est])
             code = ""
-            if lang == "en":
+            if lang == "en" and game == "pokemon":
                 key = group_key(name)
                 code = codes.get(key) or next((c for k, c in codes.items() if key and k.startswith(key + " ")), "")
             set_index = len(sets)
             sets.append([g["groupId"], name, (g.get("abbreviation") or "").upper(),
-                         int((g.get("publishedOn") or "0")[:4] or 0), code, lang])
+                         int((g.get("publishedOn") or "0")[:4] or 0), code, lang, game])
             for p in singles:
-                hp = field(p, "HP")
+                # One Piece cards have power (or life, on leaders) where Pokémon have HP
+                hp = field(p, "HP") if game == "pokemon" else field(p, "Power")
                 cards.append([
                     p["productId"],
                     clean_name(p.get("name", "")),
@@ -189,8 +193,14 @@ def main(out_path):
     out = {"updated": time.strftime("%Y-%m-%d"), "printings": printings, "rarities": rarities,
            "sets": sets, "cards": cards, "jpNames": japanese_names()}
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+
+    def write(path, data):
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+    write(os.path.join(os.path.dirname(out_path), "catalog.json"), out)
+    # the old list: Pokémon only (One Piece sets come last, so the set numbers stay the same)
+    write(out_path, {**out, "sets": [s[:6] for s in sets if s[6] == "pokemon"],
+                     "cards": [c for c in cards if sets[c[3]][6] == "pokemon"]})
     priced = sum(1 for c in cards if c[6])
     print(f"{len(cards)} cards ({priced} with a price) in {len(sets)} sets, "
           f"{os.path.getsize(out_path) // 1024} KB, {time.time() - started:.0f}s")

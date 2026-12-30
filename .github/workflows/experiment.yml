@@ -1,0 +1,36 @@
+name: Fingerprint experiment
+# Run by hand: compares ways to recognise cards by their picture. Report goes to the "diagnostics" branch.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy opencv-python-headless pillow timm torch torchvision --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: Card list
+        run: mkdir -p out && python3 tools/make_cards.py out/cards.json | tail -5 && ls -la out
+      - name: Card pictures we already have
+        uses: actions/cache/restore@v4
+        with:
+          path: pictures
+          key: pictures-${{ github.run_id }}
+          restore-keys: pictures-
+      - run: python3 tools/vision/pictures.py out/catalog.json pictures
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: pictures
+          key: pictures-${{ github.run_id }}
+      - run: python3 tools/vision/queries.py out/catalog.json queries
+      - run: mkdir -p report && python3 tools/vision/experiment.py out/catalog.json pictures queries report/experiment.txt
+      - name: Save the report
+        if: always()
+        run: |
+          mkdir -p report && cp queries/queries.json report/ || true
+          cd report && git init -q -b diagnostics
+          git config user.name "github-actions" && git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -qm "Fingerprint experiment"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" diagnostics
