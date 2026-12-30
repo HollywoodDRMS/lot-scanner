@@ -1,9 +1,10 @@
 """Downloads TCGplayer's small picture of each card once and keeps it, so the fingerprints can be made from it.
 Only pictures we don't have yet are fetched, slowly (about 20 a second). The pictures themselves are never published.
-Usage: python3 pictures.py catalog.json pictures_dir [max_new]"""
+Usage: python3 pictures.py catalog.json pictures_dir [max_new] [pictures.bin]   (cards already in pictures.bin are skipped)"""
 import concurrent.futures as cf
 import json
 import os
+import struct
 import sys
 import threading
 import time
@@ -30,8 +31,14 @@ class Pace:
         time.sleep(max(0, at - now))
 
 
-def main(catalog, root, max_new):
+def main(catalog, root, max_new, index=None):
     ids = [c[0] for c in json.load(open(catalog, encoding="utf-8"))["cards"]]
+    if index and os.path.exists(index):
+        data = open(index, "rb").read()
+        n = struct.unpack("<I", data[4:8])[0]
+        done = set(struct.unpack(f"<{n}i", data[16:16 + 4 * n]))
+        # newest cards first
+        ids = sorted((i for i in ids if i not in done), reverse=True)
     missing_file = os.path.join(root, "missing.json")
     os.makedirs(root, exist_ok=True)
     missing = json.load(open(missing_file)) if os.path.exists(missing_file) else {}
@@ -81,4 +88,4 @@ def main(catalog, root, max_new):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 10 ** 9)
+    main(sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 10 ** 9, *sys.argv[4:5])

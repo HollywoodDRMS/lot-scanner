@@ -1,0 +1,40 @@
+name: Card fingerprints
+# Run by hand after changing the network: makes the fingerprint of every card and the app's model.
+# New cards are added every day by the "Build IPA" workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Network version (one higher than the last)"
+        required: true
+permissions:
+  contents: write
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q "numpy<2.3" opencv-python-headless pillow timm "torch==2.7.0" "torchvision==0.22.0" coremltools scikit-learn --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: mkdir -p out && python3 tools/make_cards.py out/cards.json | tail -3
+      - uses: actions/cache/restore@v4
+        with:
+          path: pictures
+          key: pictures-${{ github.run_id }}
+          restore-keys: pictures-
+      - run: python3 tools/vision/pictures.py out/catalog.json pictures
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: pictures
+          key: pictures-${{ github.run_id }}
+      - run: python3 tools/vision/vision.py train out/catalog.json pictures vision ${{ inputs.version }}
+      - name: Publish
+        run: |
+          cd vision && ls -la
+          git init -q -b vision
+          git config user.name "github-actions" && git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -qm "Card fingerprints, network version ${{ inputs.version }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" vision
