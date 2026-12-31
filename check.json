@@ -1,0 +1,14 @@
+{
+ "glare": {
+  "spots found": 0.869,
+  "found spots that are real": 0.965,
+  "photos with it that were noticed": 0.982,
+  "photos without it, wrongly flagged": 0.018
+ },
+ "covered": {
+  "spots found": 0.947,
+  "found spots that are real": 0.986,
+  "photos with it that were noticed": 0.993,
+  "photos without it, wrongly flagged": 0.012
+ }
+}
