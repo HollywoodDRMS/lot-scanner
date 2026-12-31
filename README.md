@@ -6,6 +6,8 @@ photos runs on the iPhone.
 - **Live scan**: point the camera at a table of cards; boxes and prices pop up on each card and it adds each one once.
   **One by one** mode: swap cards under the camera and it beeps as each is added.
 - **Photos**: take a photo of many cards at once (table or binder page) or pick photos you already took.
+- **Glare, blur, fingers**: says what's in the way and which part it hides, works around it, and marks what it filled in
+  from the matching card.
 - **Not sure? It says so**: shows the 3 likeliest cards with pictures and a chance, and you tap the right one.
 - **Printing**: a photo can't tell holo from reverse holo reliably, so when the prices differ the app asks you.
 - **Money**: price per condition (NM to damaged), PSA/BGS/CGC/TAG kept apart, sales you add yourself, price history,
@@ -31,13 +33,39 @@ The key is kept in the iPhone's Keychain and only ever sent to JustTCG. The free
 
 ## How it recognises a card
 
-1. Finds the card in the photo and straightens it.
+1. Finds the card in the photo and straightens it, with Apple's rectangle finder and one of its own
+   (`Sources/CardFinder.swift`), and spots glare and fingers (`Sources/PhotoCheck.swift`).
 2. Turns the picture into a fingerprint (256 numbers) with a small neural network and compares it with every card's
    real picture (`Sources/CardVision.swift`).
 3. Reads the name, number, HP or power, set code, year and language (`Sources/CardReader.swift`).
 4. Weighs all of it together and works out a chance for every likely card (`Sources/Identifier.swift`).
 
-<!-- accuracy -->
+## How accurate is it
+
+Measured with the app itself on a virtual iPhone, on 420 photos of single cards from the Pokémon and One Piece lists
+(December 31, 2026). "Right" means the exact card, set and version (for example the Release Event print, not the normal one).
+
+| Photos | Exactly right | Right one in the top 3 |
+|---|---|---|
+| Clear (145) | 99.3% | 100% |
+| Normal (143) | 94.4% | 100% |
+| Hard: strong glare, blur, fingers (132) | 85.6% | 97.0% |
+| All (420) | 93.3% | 99.0% |
+
+When it said "sure" (298 photos) it was right every time. In photos of whole tables and binder pages it got 40 of 40 cards.
+
+Please read these with care:
+
+- **The photos are simulated**: real card pictures with glare, blur, sleeves, fingers and tilt added by a program, on plain
+  tables. Real photos can be harder. The app counts how often it's right on your own cards (My collection).
+- The same photos were used to find and fix mistakes, so cards it has never been tried on may do a little worse.
+- Two Base Set test pictures turned out to be Shadowless cards, so the answer key was corrected. Counted the old way, clear
+  photos score 97.9%.
+- Holo or reverse holo isn't part of the score: a photo can't tell them apart reliably, so the app asks.
+- Glare was spotted in 109 of 115 photos that had it (13 false alarms in 267 without). Fingers on a corner were spotted in only
+  21 of 48 (15 false alarms in 372).
+
+Run it again with the **Accuracy test** workflow; the results and the photos it got wrong go to the `accuracy` branch.
 
 ## Data
 
