@@ -62,11 +62,12 @@ def report(expected, results):
         print(f"when marked sure it was right {sure_right} of {sure} times ({100 * sure_right / sure:.1f}%)")
     # did it notice what was wrong with the photo?
     for name, key, real in (("glare", "glareOn", lambda t: t["glare"] > 0.03), ("finger", "coveredOn", lambda t: t["finger"])):
-        seen = [(real(e["truth"]), e["truth"][name] == 0 if name == "glare" else not e["truth"]["finger"], bool(r.get(key)))
+        seen = [(real(e["truth"]), e["truth"][name] == 0 if name == "glare" else not e["truth"]["finger"], bool(r.get(key)), name in r.get("spots", []))
                 for e in expected if e.get("truth") for r in [max(got.get(e["photo"], []), key=lambda x: x["chance"], default=None)] if r]
-        yes, no = [s for a, _, s in seen if a], [s for _, b, s in seen if b]
+        yes, no = [s[2:] for s in seen if s[0]], [s[2:] for s in seen if s[1]]
         if yes and no:
-            print(f"{name}: noticed in {sum(yes)} of {len(yes)} photos that have it, wrongly in {sum(no)} of {len(no)} that don't")
+            print(f"{name}: spotted in {sum(s for _, s in yes)} of {len(yes)} photos that have it, wrongly in {sum(s for _, s in no)} of {len(no)} that don't; "
+                  f"warned that it hides something in {sum(w for w, _ in yes)} and wrongly in {sum(w for w, _ in no)}")
     print("\nwrong:")
     print("\n".join(lines))
 

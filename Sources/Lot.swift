@@ -590,7 +590,7 @@ final class LotStore: ObservableObject {
                     "options": options, "chance": c.chance ?? 0, "language": language(c), "printingOpen": printingOpen(c),
                     "readNumbers": (c.read.numbers ?? []).map(\.printed), "year": c.read.year ?? 0,
                     "glareOn": (c.problems?.glareOn ?? []).map(\.rawValue), "coveredOn": (c.problems?.coveredOn ?? []).map(\.rawValue),
-                    "blurry": c.problems?.blurry ?? false, "dark": c.problems?.dark ?? false, "cutOff": c.problems?.cutOff ?? false,
+                    "spots": c.problems?.spots ?? [], "blurry": c.problems?.blurry ?? false, "dark": c.problems?.dark ?? false, "cutOff": c.problems?.cutOff ?? false,
                     "corners": c.corners.map { [Double($0.x), Double($0.y)] },
                     "photo": name, "seconds": Date().timeIntervalSince(started),
                     "readName": c.read.name, "readNumber": c.read.number?.printed ?? "", "readCode": c.read.setCode ?? "",

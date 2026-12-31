@@ -295,7 +295,7 @@ struct HomeView: View {
                 // "-detailCard OP18-060" opens that card, "-detailUnsure 1" one the scanner isn't sure about
                 let want = d.string(forKey: "detailCard")
                 // "-detailProblem 1" one with glare or something else in the way
-                let hidden = rows.first { $0.first.problems?.filledIn.isEmpty == false } ?? rows.first { $0.first.problems != nil }
+                let hidden = rows.first { $0.first.problems?.filledIn.isEmpty == false } ?? rows.first { $0.first.problems?.any == true }
                 picked = d.bool(forKey: "detailProblem") ? hidden : d.bool(forKey: "detailUnsure") ? rows.first { $0.first.confidence != .sure }
                     : rows.first { s in want == nil || lot.info(s.first)?.number == want } ?? rows.first
             }

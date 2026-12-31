@@ -33,7 +33,8 @@ struct Candidate {
 }
 
 /// Decides which card it is from the picture and the text together, and how likely that is.
-/// The weights were fitted on simulated photos (tools/vision/fit.py); see README "How accurate is it".
+/// The weights were set by hand and checked on simulated photos (tools/vision/fit.py finds no clearly better ones);
+/// see README "How accurate is it".
 enum Identifier {
     enum Weight {
         static let picture = 30.0
@@ -173,6 +174,8 @@ enum Identifier {
                 guard s.hasPicture, CardText.simple(o.card.name) == name else { return false }
                 // the number that was read belongs to the other one
                 if mine.number < 0, s.number == 1 { return true }
+                // an event version of it exists, looks just as close, and no gold stamp could be read: it may have been missed
+                if s.stamp == -0.5, mine.stamp == 0, s.number >= mine.number, mine.likeness - s.likeness < 0.02 { return true }
                 return s.number >= mine.number && s.stamp >= mine.stamp && mine.likeness - s.likeness < (mine.number == 1 ? 0.06 : 0.12)
             }
             if twin { confidence = .check }

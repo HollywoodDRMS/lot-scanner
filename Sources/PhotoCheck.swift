@@ -12,6 +12,8 @@ struct PhotoProblems: Codable, Hashable {
     var tooFar = false
     /// Parts nothing could be read from, so what the app shows for them comes from the matched card
     var filledIn: [Part] = []
+    /// Something is on the card, even if only on a corner where nothing is printed (for the test report)
+    var spots: [String]?
 
     var any: Bool { !glareOn.isEmpty || !coveredOn.isEmpty || blurry || dark || cutOff || tooFar }
     var hidden: Set<Part> { Set(glareOn + coveredOn) }
@@ -223,6 +225,8 @@ enum PhotoCheck {
         if let map {
             p.glareOn = map.parts(map.glare, game: game, year: year)
             p.coveredOn = map.parts(map.covered, game: game, year: year)
+            if map.glare.filter({ $0 > 0.5 }).count >= 2 { p.spots = ["glare"] }
+            if map.covered.filter({ $0 > 0.5 }).count >= 2 { p.spots = (p.spots ?? []) + ["finger"] }
         }
         let unread = text.name.isEmpty || text.number == nil
         if let m = measure(cg) {

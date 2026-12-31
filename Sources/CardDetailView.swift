@@ -72,7 +72,7 @@ struct CardDetailView: View {
                 }
 
                 if card.confidence != .sure { likelyMatches(card, info, ids: liveIDs) }
-                if let p = card.problems, card.checkedByYou != true { photoBox(p, info) }
+                if let p = card.problems, p.any, card.checkedByYou != true { photoBox(p, info) }
 
                 if let info {
                     VStack(alignment: .leading, spacing: 4) {

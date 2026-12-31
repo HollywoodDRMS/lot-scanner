@@ -185,6 +185,8 @@ final class IdentifyTests: XCTestCase {
         XCTAssertEqual(identify(text, [plain, event], [0.82, 0.81]).card?.id, 2)
         text.stamp = ""
         XCTAssertEqual(identify(text, [plain, event], [0.82, 0.83]).card?.id, 1)
+        // no stamp was read, but the event card looks just as close: ask
+        XCTAssertEqual(identify(text, [plain, event], [0.82, 0.82]).confidence, .check)
     }
 
     func testPartOfANumber() {

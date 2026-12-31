@@ -188,7 +188,7 @@ enum CardReader {
         // the borders can only be measured when all of them show
         let bordersShow = !problems.cutOff && (hidden?.covered.contains { $0 > 0.5 } ?? false) == false
         return FoundCard(corners: corners, crop: UIImage(cgImage: look.image), text: text, match: match,
-                         centering: bordersShow ? Centering.measure(look.image) : nil, problems: problems.any ? problems : nil)
+                         centering: bordersShow ? Centering.measure(look.image) : nil, problems: problems.any || problems.spots != nil ? problems : nil)
     }
 
     /// The biggest card in a photo, flattened and upright (any side of it)
