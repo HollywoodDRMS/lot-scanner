@@ -1,0 +1,76 @@
+420 of 420 photos gave a result, 9.9 seconds each (on a virtual iPhone)
+cards / exact version right / right one in the top 3 / marked sure / sure but wrong / language right
+  ALL   all      420   93.3%   99.0%   71.0%    0   99.5%
+  ALL   clear    145   99.3%  100.0%   80.7%    0  100.0%
+  ALL   hard     132   85.6%   97.0%   48.5%    0   98.5%
+  ALL   normal   143   94.4%  100.0%   81.8%    0  100.0%
+  en    clear     51  100.0%  100.0%   80.4%    0  100.0%
+  en    hard      61   88.5%   96.7%   42.6%    0  100.0%
+  en    normal    55  100.0%  100.0%   90.9%    0  100.0%
+  ja    clear     29  100.0%  100.0%   96.6%    0  100.0%
+  ja    hard      24   83.3%  100.0%   45.8%    0   91.7%
+  ja    normal    16   93.8%  100.0%   81.2%    0  100.0%
+  must  clear     17  100.0%  100.0%  100.0%    0  100.0%
+  must  hard      15  100.0%  100.0%  100.0%    0  100.0%
+  must  normal    16  100.0%  100.0%  100.0%    0  100.0%
+  op    clear     48   97.9%  100.0%   64.6%    0  100.0%
+  op    hard      32   75.0%   93.8%   37.5%    0  100.0%
+  op    normal    56   87.5%  100.0%   67.9%    0  100.0%
+when it says a chance, how often it was right: 0-20%: 2/8  20-40%: 4/9  40-60%: 5/9  60-80%: 22/26  80-100%: 359/368
+when marked sure it was right 298 of 298 times (100.0%)
+glare: spotted in 109 of 115 photos that have it, wrongly in 13 of 267 that don't; warned that it hides something in 77 and wrongly in 5
+finger: spotted in 21 of 48 photos that have it, wrongly in 15 of 372 that don't; warned that it hides something in 9 and wrongly in 4
+
+wrong:
+  p0058.jpg normal ja Morgan OP11-094 [OP11: A Fist of Divine Speed Release Event Cards] 634505 -> Morgan OP11-094 [OP11: A Fist of Divine Speed] 632469 check 0.93 read '聖なる軍子' ['OP11-094', '0/5']
+  p0061.jpg clear  ja Charlotte Brulee OP17-108 [OP17: The World's Strongest Warriors Release Event Cards] 712736 -> Charlotte Brulee OP17-108 [OP17: The World's Strongest Warriors] 712656 check 0.94 read '特' ['OP17-108', '0/5']
+  p0064.jpg normal ja Basil Hawkins (CS 2023 Top Players Pack) ST02-010 [One Piece Promotion Cards] 525683 -> Basil Hawkins (CS 2023 Top Players Pack) [Finalist] ST02-010 [One Piece Promotion Cards] 525684 check 0.36 read 'り' ['7/17', '0/5']
+  p0069.jpg normal ja Basic Water Energy (Mewtwo Stamped) (#11) WAT [smL: Sun & Moon Family Pokemon Card Game] 708253 -> no pick  [] 708256 none 0.18 read '基本のエネルギー' []
+  p0081.jpg normal en Charlotte Brulee OP17-108 [OP17: The World's Strongest Warriors Release Event Cards] 712736 -> Charlotte Brulee OP17-108 [OP17: The World's Strongest Warriors] 712656 check 0.94 read 'kankurou' ['OP17-108', '0/5']
+  p0088.jpg hard   en Clefable (1) 01/64 [Jungle] 45120 -> Clefable (Prerelease) 01/64 [WoTC Promo] 154997 check 0.44 read 'Clefable' []
+  p0096.jpg normal en Koby (Reprint) P-014 [PRB01: Premium Booster -The Best-] 594236 -> Koby (Jolly Roger Foil) P-014 [PRB01: Premium Booster -The Best-] 586195 check 0.52 read 'Koby' ['0/5']
+  p0115.jpg hard   en Basic Lightning Energy - 004 004 [SVE: Scarlet & Violet Energies] 475428 -> no pick  [] 556905 none 0.09 read 'Basle Cnergy' []
+  p0121.jpg hard   en Ama no Murakumo Sword (Reprint) OP06-056 [PRB02: Premium Booster -The Best- Vol. 2] 656125 -> Ama no Murakumo Sword OP06-056 [OP06: Wings of the Captain] 541618 check 0.61 read 'Ama no Murakumo Sword' []
+  p0124.jpg hard   en Hina (Pirate Foil) ST06-008 [PRB02: Premium Booster -The Best- Vol. 2] 656186 -> Hina ST06-008 [ST-06: Starter Deck 6 Absolute Justice] 486323 check 0.69 read 'Hina' []
+  p0178.jpg hard   en Flaaffy 007/017 [POP Series 7] 85480 -> no pick  [] 578546 none 0.33 read 'Electromagnetic Kick' []
+  p0181.jpg hard   en Happiny 52/123 [Mysterious Treasures] 86006 -> Happiny 052/123 [Countdown Calendar Promos] 153095 check 0.45 read 'Baby Evolution' ['32/723', '52/723']
+  p0190.jpg hard   ja Korrina's Focus 066/070 [S5R: Rapid Strike Master] 569107 -> no pick  [] 571405 none 0.28 read 'コルニの気合い' ['86/879']
+  p0196.jpg hard   en Hiking Bear OP08-010 [OP08: Two Legends Release Event Cards] 576453 -> Hiking Bear OP08-010 [OP08: Two Legends] 558033 check 0.93 read 'Hiking Bear' []
+  p0199.jpg hard   en Pikachu 58/102 [ME: 30th Celebration Classic Collection] 716194 -> Pikachu 058/102 [Base Set] 42402 check 0.83 read 'Pikachu' ['58/102']
+  p0214.jpg hard   ja Arrokuda (Pikachu Stamped) 017/053 [sH: Sword & Shield Family Pokemon Card Game] 596196 -> Arrokuda 082/264 [SWSH08: Fusion Strike] 253236 check 0.99 read '' []
+  p0229.jpg hard   en Urouge (Reprint) OP07-021 [ST-24: Starter Deck 24 GREEN Jewelry Bonney] 634600 -> Urouge OP07-021 [OP07: 500 Years in the Future] 545802 check 0.74 read 'Urouge' ['OP07-021']
+  p0235.jpg hard   en Ikoku Sovereignty OP03-118 [OP03: Pillars of Strength Release Event Cards] 501726 -> Ikoku Sovereignty OP03-118 [OP03: Pillars of Strength] 500105 check 0.92 read 'Ikoku Sovereignty' []
+  p0237.jpg normal en Kuroobi (Online Regional 2023) [Finalist] OP03-026 [One Piece Promotion Cards] 514037 -> Kuroobi (Offline Regional 2023) [Finalist] OP03-026 [One Piece Promotion Cards] 514183 check 0.62 read 'Kuroobi' ['OP03-026']
+  p0241.jpg hard   en Hau 120/149 [SM Base Set] 126992 -> no pick  [] 219076 none 0.13 read 'Hau' []
+  p0283.jpg hard   en Merry OP03-052 [OP03: Pillars of Strength Release Event Cards] 501663 -> Merry OP03-052 [OP03: Pillars of Strength] 499981 check 0.91 read 'Merry' []
+  p0292.jpg hard   ja Sandshrew 052/100 [Pt3: Beat of the Frontier] 607391 -> Sandshrew 124 [Supreme Victors] 88925 check 0.97 read '' []
+  p0352.jpg hard   ja Murkrow 035/049 [SM2+: Facing a New Trial] 573816 -> no pick  [] 574306 none 0.04 read 'ヤミカラス' []
+  p0357.jpg normal en Hack (Regional Participation Pack 2026 Vol.1) OP12-089 [One Piece Promotion Cards] 686284 -> Hack (Regionals Champion Card Set 26-27) OP12-089 [One Piece Promotion Cards] 686288 check 0.37 read 'Hack' ['OP12-089', '5/33']
+  p0360.jpg normal en Lucky.Roux OP09-015 [OP09: Emperors in the New World] 596939 -> Lucky.Roux (Reprint) OP09-015 [ST-23: Starter Deck 23 RED Shanks] 634277 check 0.55 read 'Lucky.Roux' []
+  p0370.jpg hard   en Jinbe - P-063 (Reprint) P-063 [PRB02: Premium Booster -The Best- Vol. 2] 656177 -> no pick  [] 656172 none 0.33 read 'Jinbe' []
+  p0394.jpg hard   en Kalifa OP07-081 [OP07: 500 Years in the Future Release Event Cards] 552085 -> no pick  [] 649640 none 0.07 read '' []
+  p0406.jpg hard   en Basic Fire Energy - 010 010 [SVE: Scarlet & Violet Energies] 578863 -> no pick  [] 557015 none 0.07 read 'sic Energy' []
+
+weights now: (392, 419)
+fitted on half 0: that half (178, 193), the other half (214, 226) (before (215, 226))
+fitted on half 1: that half (216, 226), the other half (177, 193) (before (177, 193))
+fitted on all: (394, 419)
+        static let picture = 36.07
+        static let noPicture = -5.08
+        static let numberSame = 5.40
+        static let numberClose = 0.34
+        static let numberOtherSet = -0.91
+        static let numberDifferent = -3.08
+        static let name = 4.04
+        static let hpSame = 0.63
+        static let hpDifferent = -1.33
+        static let setSame = 2.18
+        static let setDifferent = -1.51
+        static let languageSame = 0.85
+        static let languageDifferent = -2.11
+        static let yearFits = 0.59
+        static let yearWrong = -1.50
+        static let special = -0.93
+        static let stampFits = 2.64
+        static let stampWrong = -5.13
+        static let stampMissing = -0.63

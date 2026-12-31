@@ -1,0 +1,8408 @@
+[
+{
+"photo": "p0000.jpg",
+"id": 88628,
+"same": [
+88628
+],
+"kind": "must",
+"level": "clear",
+"language": "en",
+"name": "Rayquaza",
+"number": "20/95",
+"set": "Call of Legends",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.2
+}
+},
+{
+"photo": "p0001.jpg",
+"id": 88628,
+"same": [
+88628
+],
+"kind": "must",
+"level": "clear",
+"language": "en",
+"name": "Rayquaza",
+"number": "20/95",
+"set": "Call of Legends",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.15
+}
+},
+{
+"photo": "p0002.jpg",
+"id": 88628,
+"same": [
+88628
+],
+"kind": "must",
+"level": "clear",
+"language": "en",
+"name": "Rayquaza",
+"number": "20/95",
+"set": "Call of Legends",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.44
+}
+},
+{
+"photo": "p0003.jpg",
+"id": 88628,
+"same": [
+88628
+],
+"kind": "must",
+"level": "normal",
+"language": "en",
+"name": "Rayquaza",
+"number": "20/95",
+"set": "Call of Legends",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0744,
+"finger": false,
+"blur": 0.31
+}
+},
+{
+"photo": "p0004.jpg",
+"id": 88628,
+"same": [
+88628
+],
+"kind": "must",
+"level": "normal",
+"language": "en",
+"name": "Rayquaza",
+"number": "20/95",
+"set": "Call of Legends",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.45
+}
+},
+{
+"photo": "p0005.jpg",
+"id": 88628,
+"same": [
+88628
+],
+"kind": "must",
+"level": "normal",
+"language": "en",
+"name": "Rayquaza",
+"number": "20/95",
+"set": "Call of Legends",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0339,
+"finger": false,
+"blur": 0.91
+}
+},
+{
+"photo": "p0006.jpg",
+"id": 88628,
+"same": [
+88628
+],
+"kind": "must",
+"level": "hard",
+"language": "en",
+"name": "Rayquaza",
+"number": "20/95",
+"set": "Call of Legends",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.56
+}
+},
+{
+"photo": "p0007.jpg",
+"id": 88628,
+"same": [
+88628
+],
+"kind": "must",
+"level": "hard",
+"language": "en",
+"name": "Rayquaza",
+"number": "20/95",
+"set": "Call of Legends",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0498,
+"finger": true,
+"blur": 1.18
+}
+},
+{
+"photo": "p0008.jpg",
+"id": 88628,
+"same": [
+88628
+],
+"kind": "must",
+"level": "hard",
+"language": "en",
+"name": "Rayquaza",
+"number": "20/95",
+"set": "Call of Legends",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.93
+}
+},
+{
+"photo": "p0009.jpg",
+"id": 731750,
+"same": [
+731750
+],
+"kind": "must",
+"level": "clear",
+"language": "en",
+"name": "Saint Gunko (060) (Super Leader Alternate Art)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.38
+}
+},
+{
+"photo": "p0010.jpg",
+"id": 731750,
+"same": [
+731750
+],
+"kind": "must",
+"level": "clear",
+"language": "en",
+"name": "Saint Gunko (060) (Super Leader Alternate Art)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.35
+}
+},
+{
+"photo": "p0011.jpg",
+"id": 731750,
+"same": [
+731750
+],
+"kind": "must",
+"level": "clear",
+"language": "en",
+"name": "Saint Gunko (060) (Super Leader Alternate Art)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.22
+}
+},
+{
+"photo": "p0012.jpg",
+"id": 731750,
+"same": [
+731750
+],
+"kind": "must",
+"level": "normal",
+"language": "en",
+"name": "Saint Gunko (060) (Super Leader Alternate Art)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.93
+}
+},
+{
+"photo": "p0013.jpg",
+"id": 731750,
+"same": [
+731750
+],
+"kind": "must",
+"level": "normal",
+"language": "en",
+"name": "Saint Gunko (060) (Super Leader Alternate Art)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.61
+}
+},
+{
+"photo": "p0014.jpg",
+"id": 731750,
+"same": [
+731750
+],
+"kind": "must",
+"level": "normal",
+"language": "en",
+"name": "Saint Gunko (060) (Super Leader Alternate Art)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.87
+}
+},
+{
+"photo": "p0015.jpg",
+"id": 731750,
+"same": [
+731750
+],
+"kind": "must",
+"level": "hard",
+"language": "en",
+"name": "Saint Gunko (060) (Super Leader Alternate Art)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": true,
+"blur": 0.74
+}
+},
+{
+"photo": "p0016.jpg",
+"id": 731750,
+"same": [
+731750
+],
+"kind": "must",
+"level": "hard",
+"language": "en",
+"name": "Saint Gunko (060) (Super Leader Alternate Art)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": true,
+"blur": 1.44
+}
+},
+{
+"photo": "p0017.jpg",
+"id": 731750,
+"same": [
+731750
+],
+"kind": "must",
+"level": "hard",
+"language": "en",
+"name": "Saint Gunko (060) (Super Leader Alternate Art)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0395,
+"finger": true,
+"blur": 1.76
+}
+},
+{
+"photo": "p0018.jpg",
+"id": 718690,
+"same": [
+718690
+],
+"kind": "must",
+"level": "clear",
+"language": "en",
+"name": "Saint Gunko (060)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.14
+}
+},
+{
+"photo": "p0019.jpg",
+"id": 718690,
+"same": [
+718690
+],
+"kind": "must",
+"level": "clear",
+"language": "en",
+"name": "Saint Gunko (060)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.18
+}
+},
+{
+"photo": "p0020.jpg",
+"id": 718690,
+"same": [
+718690
+],
+"kind": "must",
+"level": "clear",
+"language": "en",
+"name": "Saint Gunko (060)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.39
+}
+},
+{
+"photo": "p0021.jpg",
+"id": 718690,
+"same": [
+718690
+],
+"kind": "must",
+"level": "normal",
+"language": "en",
+"name": "Saint Gunko (060)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0451,
+"finger": false,
+"blur": 0.71
+}
+},
+{
+"photo": "p0022.jpg",
+"id": 718690,
+"same": [
+718690
+],
+"kind": "must",
+"level": "normal",
+"language": "en",
+"name": "Saint Gunko (060)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.95
+}
+},
+{
+"photo": "p0023.jpg",
+"id": 718690,
+"same": [
+718690
+],
+"kind": "must",
+"level": "normal",
+"language": "en",
+"name": "Saint Gunko (060)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0514,
+"finger": false,
+"blur": 0.97
+}
+},
+{
+"photo": "p0024.jpg",
+"id": 718690,
+"same": [
+718690
+],
+"kind": "must",
+"level": "hard",
+"language": "en",
+"name": "Saint Gunko (060)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.1026,
+"finger": false,
+"blur": 1.49
+}
+},
+{
+"photo": "p0025.jpg",
+"id": 718690,
+"same": [
+718690
+],
+"kind": "must",
+"level": "hard",
+"language": "en",
+"name": "Saint Gunko (060)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.96
+}
+},
+{
+"photo": "p0026.jpg",
+"id": 718690,
+"same": [
+718690
+],
+"kind": "must",
+"level": "hard",
+"language": "en",
+"name": "Saint Gunko (060)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.055,
+"finger": true,
+"blur": 0.53
+}
+},
+{
+"photo": "p0027.jpg",
+"id": 117701,
+"same": [
+117701
+],
+"kind": "must",
+"level": "clear",
+"language": "en",
+"name": "Gyarados EX",
+"number": "XY106",
+"set": "XY Promos",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.4
+}
+},
+{
+"photo": "p0028.jpg",
+"id": 117701,
+"same": [
+117701
+],
+"kind": "must",
+"level": "clear",
+"language": "en",
+"name": "Gyarados EX",
+"number": "XY106",
+"set": "XY Promos",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.16
+}
+},
+{
+"photo": "p0029.jpg",
+"id": 117701,
+"same": [
+117701
+],
+"kind": "must",
+"level": "clear",
+"language": "en",
+"name": "Gyarados EX",
+"number": "XY106",
+"set": "XY Promos",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.21
+}
+},
+{
+"photo": "p0030.jpg",
+"id": 117701,
+"same": [
+117701
+],
+"kind": "must",
+"level": "normal",
+"language": "en",
+"name": "Gyarados EX",
+"number": "XY106",
+"set": "XY Promos",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.39
+}
+},
+{
+"photo": "p0031.jpg",
+"id": 117701,
+"same": [
+117701
+],
+"kind": "must",
+"level": "normal",
+"language": "en",
+"name": "Gyarados EX",
+"number": "XY106",
+"set": "XY Promos",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0061,
+"finger": false,
+"blur": 0.37
+}
+},
+{
+"photo": "p0032.jpg",
+"id": 117701,
+"same": [
+117701
+],
+"kind": "must",
+"level": "normal",
+"language": "en",
+"name": "Gyarados EX",
+"number": "XY106",
+"set": "XY Promos",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.87
+}
+},
+{
+"photo": "p0033.jpg",
+"id": 117701,
+"same": [
+117701
+],
+"kind": "must",
+"level": "hard",
+"language": "en",
+"name": "Gyarados EX",
+"number": "XY106",
+"set": "XY Promos",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": true,
+"blur": 1.55
+}
+},
+{
+"photo": "p0034.jpg",
+"id": 117701,
+"same": [
+117701
+],
+"kind": "must",
+"level": "hard",
+"language": "en",
+"name": "Gyarados EX",
+"number": "XY106",
+"set": "XY Promos",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.77
+}
+},
+{
+"photo": "p0035.jpg",
+"id": 117701,
+"same": [
+117701
+],
+"kind": "must",
+"level": "hard",
+"language": "en",
+"name": "Gyarados EX",
+"number": "XY106",
+"set": "XY Promos",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.53
+}
+},
+{
+"photo": "p0036.jpg",
+"id": 731746,
+"same": [
+731746
+],
+"kind": "must",
+"level": "clear",
+"language": "en",
+"name": "Saint Gunko (060) (Alternate Art)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.33
+}
+},
+{
+"photo": "p0037.jpg",
+"id": 731746,
+"same": [
+731746
+],
+"kind": "must",
+"level": "clear",
+"language": "en",
+"name": "Saint Gunko (060) (Alternate Art)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.44
+}
+},
+{
+"photo": "p0038.jpg",
+"id": 731746,
+"same": [
+731746
+],
+"kind": "must",
+"level": "clear",
+"language": "en",
+"name": "Saint Gunko (060) (Alternate Art)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.41
+}
+},
+{
+"photo": "p0039.jpg",
+"id": 731746,
+"same": [
+731746
+],
+"kind": "must",
+"level": "normal",
+"language": "en",
+"name": "Saint Gunko (060) (Alternate Art)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.94
+}
+},
+{
+"photo": "p0040.jpg",
+"id": 731746,
+"same": [
+731746
+],
+"kind": "must",
+"level": "normal",
+"language": "en",
+"name": "Saint Gunko (060) (Alternate Art)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.51
+}
+},
+{
+"photo": "p0041.jpg",
+"id": 731746,
+"same": [
+731746
+],
+"kind": "must",
+"level": "normal",
+"language": "en",
+"name": "Saint Gunko (060) (Alternate Art)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0051,
+"finger": false,
+"blur": 0.7
+}
+},
+{
+"photo": "p0042.jpg",
+"id": 731746,
+"same": [
+731746
+],
+"kind": "must",
+"level": "hard",
+"language": "en",
+"name": "Saint Gunko (060) (Alternate Art)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.1791,
+"finger": false,
+"blur": 1.35
+}
+},
+{
+"photo": "p0043.jpg",
+"id": 731746,
+"same": [
+731746
+],
+"kind": "must",
+"level": "hard",
+"language": "en",
+"name": "Saint Gunko (060) (Alternate Art)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.1423,
+"finger": false,
+"blur": 1.46
+}
+},
+{
+"photo": "p0044.jpg",
+"id": 731746,
+"same": [
+731746
+],
+"kind": "must",
+"level": "hard",
+"language": "en",
+"name": "Saint Gunko (060) (Alternate Art)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.2198,
+"finger": true,
+"blur": 0.75
+}
+},
+{
+"photo": "p0045.jpg",
+"id": 731750,
+"same": [
+731750
+],
+"kind": "must",
+"level": "clear",
+"language": "ja",
+"name": "Saint Gunko (060) (Super Leader Alternate Art)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.24
+}
+},
+{
+"photo": "p0046.jpg",
+"id": 718690,
+"same": [
+718690
+],
+"kind": "must",
+"level": "normal",
+"language": "ja",
+"name": "Saint Gunko (060)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0264,
+"finger": false,
+"blur": 0.42
+}
+},
+{
+"photo": "p0047.jpg",
+"id": 731746,
+"same": [
+731746
+],
+"kind": "must",
+"level": "clear",
+"language": "ja",
+"name": "Saint Gunko (060) (Alternate Art)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.12
+}
+},
+{
+"photo": "p0048.jpg",
+"id": 686353,
+"same": [
+686353
+],
+"kind": "op",
+"level": "normal",
+"language": "ja",
+"name": "Pacifista",
+"number": "EB04-056",
+"set": "OP15-EB04: Adventure on Kami's Island Release Event Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.76
+}
+},
+{
+"photo": "p0049.jpg",
+"id": 516770,
+"same": [
+516770
+],
+"kind": "op",
+"level": "clear",
+"language": "ja",
+"name": "Rokki",
+"number": "OP04-054",
+"set": "OP04: Kingdoms of Intrigue",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.1
+}
+},
+{
+"photo": "p0050.jpg",
+"id": 516741,
+"same": [
+516741
+],
+"kind": "op",
+"level": "normal",
+"language": "ja",
+"name": "Roronoa Zoro",
+"number": "OP04-015",
+"set": "OP04: Kingdoms of Intrigue",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.044,
+"finger": false,
+"blur": 0.45
+}
+},
+{
+"photo": "p0051.jpg",
+"id": 657386,
+"same": [
+657386
+],
+"kind": "op",
+"level": "clear",
+"language": "ja",
+"name": "Jewelry Bonney (108)",
+"number": "OP13-108",
+"set": "OP13: Carrying On His Will",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.24
+}
+},
+{
+"photo": "p0052.jpg",
+"id": 617105,
+"same": [
+617105
+],
+"kind": "op",
+"level": "normal",
+"language": "ja",
+"name": "Violet",
+"number": "OP10-062",
+"set": "OP10: Royal Blood",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0418,
+"finger": false,
+"blur": 0.63
+}
+},
+{
+"photo": "p0053.jpg",
+"id": 671336,
+"same": [
+671336
+],
+"kind": "op",
+"level": "clear",
+"language": "ja",
+"name": "Issho - EB04-022",
+"number": "EB04-022",
+"set": "OP14-EB04: The Azure Sea's Seven",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.43
+}
+},
+{
+"photo": "p0054.jpg",
+"id": 685384,
+"same": [
+685384
+],
+"kind": "op",
+"level": "normal",
+"language": "ja",
+"name": "Viola",
+"number": "OP15-040",
+"set": "OP15-EB04: Adventure on Kami's Island",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.33
+}
+},
+{
+"photo": "p0055.jpg",
+"id": 685321,
+"same": [
+685321
+],
+"kind": "op",
+"level": "clear",
+"language": "ja",
+"name": "Emet",
+"number": "EB04-051",
+"set": "OP15-EB04: Adventure on Kami's Island",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.2
+}
+},
+{
+"photo": "p0056.jpg",
+"id": 672764,
+"same": [
+672764
+],
+"kind": "op",
+"level": "normal",
+"language": "ja",
+"name": "Alvida",
+"number": "EB03-021",
+"set": "EB03: Extra Booster One Piece Heroines Edition",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.86
+}
+},
+{
+"photo": "p0057.jpg",
+"id": 545860,
+"same": [
+545860
+],
+"kind": "op",
+"level": "clear",
+"language": "ja",
+"name": "Hamburg",
+"number": "OP07-068",
+"set": "OP07: 500 Years in the Future",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.24
+}
+},
+{
+"photo": "p0058.jpg",
+"id": 634505,
+"same": [
+634505
+],
+"kind": "op",
+"level": "normal",
+"language": "ja",
+"name": "Morgan",
+"number": "OP11-094",
+"set": "OP11: A Fist of Divine Speed Release Event Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.45
+}
+},
+{
+"photo": "p0059.jpg",
+"id": 503019,
+"same": [
+503019
+],
+"kind": "op",
+"level": "clear",
+"language": "ja",
+"name": "Hitokiri Kamazo (Store Championship 2023 Participation Pack Vol.1)",
+"number": "OP01-108",
+"set": "One Piece Promotion Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.33
+}
+},
+{
+"photo": "p0060.jpg",
+"id": 454617,
+"same": [
+454617
+],
+"kind": "op",
+"level": "normal",
+"language": "ja",
+"name": "Overheat",
+"number": "OP01-086",
+"set": "OP01: Romance Dawn",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0226,
+"finger": false,
+"blur": 0.52
+}
+},
+{
+"photo": "p0061.jpg",
+"id": 712736,
+"same": [
+712736
+],
+"kind": "op",
+"level": "clear",
+"language": "ja",
+"name": "Charlotte Brulee",
+"number": "OP17-108",
+"set": "OP17: The World's Strongest Warriors Release Event Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.43
+}
+},
+{
+"photo": "p0062.jpg",
+"id": 686293,
+"same": [
+686293
+],
+"kind": "op",
+"level": "normal",
+"language": "ja",
+"name": "Kyros (Dash Pack)",
+"number": "OP15-042",
+"set": "OP15-EB04: Adventure on Kami's Island",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.58
+}
+},
+{
+"photo": "p0063.jpg",
+"id": 629123,
+"same": [
+629123
+],
+"kind": "op",
+"level": "clear",
+"language": "ja",
+"name": "Vista",
+"number": "EB02-027",
+"set": "EB02: Extra Booster Anime 25th Collection",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.35
+}
+},
+{
+"photo": "p0064.jpg",
+"id": 525683,
+"same": [
+525683
+],
+"kind": "op",
+"level": "normal",
+"language": "ja",
+"name": "Basil Hawkins (CS 2023 Top Players Pack)",
+"number": "ST02-010",
+"set": "One Piece Promotion Cards",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.29
+}
+},
+{
+"photo": "p0065.jpg",
+"id": 671418,
+"same": [
+671418
+],
+"kind": "op",
+"level": "clear",
+"language": "ja",
+"name": "Miss Doublefinger(Zala)",
+"number": "OP14-086",
+"set": "OP14-EB04: The Azure Sea's Seven",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.43
+}
+},
+{
+"photo": "p0066.jpg",
+"id": 503020,
+"same": [
+503020
+],
+"kind": "op",
+"level": "normal",
+"language": "ja",
+"name": "Nico Robin (Store Championship 2023 Participation Pack Vol.1)",
+"number": "OP01-017",
+"set": "One Piece Promotion Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.41
+}
+},
+{
+"photo": "p0067.jpg",
+"id": 712087,
+"same": [
+712087
+],
+"kind": "op",
+"level": "clear",
+"language": "ja",
+"name": "Shiki (048) (Alternate Art)",
+"number": "OP17-048",
+"set": "OP17: The World's Strongest Warriors",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.26
+}
+},
+{
+"photo": "p0068.jpg",
+"id": 542113,
+"same": [
+542113
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Yosaku & Johnny",
+"number": "ST12-006",
+"set": "ST-12: Starter Deck 12 Zoro and Sanji",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.29
+}
+},
+{
+"photo": "p0069.jpg",
+"id": 708253,
+"same": [
+708253
+],
+"kind": "ja",
+"level": "normal",
+"language": "ja",
+"name": "Basic Water Energy (Mewtwo Stamped) (#11)",
+"number": "WAT",
+"set": "smL: Sun & Moon Family Pokemon Card Game",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.7
+}
+},
+{
+"photo": "p0070.jpg",
+"id": 85123,
+"same": [
+85123
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Electivire",
+"number": "20/102",
+"set": "Triumphant",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": true,
+"blur": 0.8
+}
+},
+{
+"photo": "p0071.jpg",
+"id": 685448,
+"same": [
+685448
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Roronoa Zoro (OP15-094)",
+"number": "OP15-094",
+"set": "OP15-EB04: Adventure on Kami's Island",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.44
+}
+},
+{
+"photo": "p0072.jpg",
+"id": 84990,
+"same": [
+84990
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Ducklett",
+"number": "36/114",
+"set": "Black and White",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.32
+}
+},
+{
+"photo": "p0073.jpg",
+"id": 83714,
+"same": [
+83714
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Baltoy",
+"number": "59/110",
+"set": "EX Holon Phantoms",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.64
+}
+},
+{
+"photo": "p0074.jpg",
+"id": 597005,
+"same": [
+597005
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Jinbe",
+"number": "OP09-067",
+"set": "OP09: Emperors in the New World",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.34
+}
+},
+{
+"photo": "p0075.jpg",
+"id": 643734,
+"same": [
+643734
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Jinbe",
+"number": "OP12-009",
+"set": "OP12: Legacy of the Master",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.58
+}
+},
+{
+"photo": "p0076.jpg",
+"id": 545860,
+"same": [
+545860
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Hamburg",
+"number": "OP07-068",
+"set": "OP07: 500 Years in the Future",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.1197,
+"finger": true,
+"blur": 1.75
+}
+},
+{
+"photo": "p0077.jpg",
+"id": 88630,
+"same": [
+88630
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Rayquaza",
+"number": "128/124",
+"set": "Dragons Exalted",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.16
+}
+},
+{
+"photo": "p0078.jpg",
+"id": 601945,
+"same": [
+601945
+],
+"kind": "ja",
+"level": "normal",
+"language": "ja",
+"name": "Spheal - 040/XY-P",
+"number": "040/XY-P",
+"set": "XY-P: XY Promos",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.8
+}
+},
+{
+"photo": "p0079.jpg",
+"id": 83631,
+"same": [
+83631
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Aron",
+"number": "56/100",
+"set": "EX Sandstorm",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.39
+}
+},
+{
+"photo": "p0080.jpg",
+"id": 479846,
+"same": [
+479846
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Gordon",
+"number": "ST05-007",
+"set": "ST-05: Starter Deck 5 Film Edition",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.38
+}
+},
+{
+"photo": "p0081.jpg",
+"id": 712736,
+"same": [
+712736
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Charlotte Brulee",
+"number": "OP17-108",
+"set": "OP17: The World's Strongest Warriors Release Event Cards",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0653,
+"finger": false,
+"blur": 0.33
+}
+},
+{
+"photo": "p0082.jpg",
+"id": 165687,
+"same": [
+165687
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Magnezone",
+"number": "36/131",
+"set": "SM - Forbidden Light",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 1.54
+}
+},
+{
+"photo": "p0083.jpg",
+"id": 84100,
+"same": [
+84100
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Carnivine",
+"number": "007/017",
+"set": "POP Series 8",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.34
+}
+},
+{
+"photo": "p0084.jpg",
+"id": 87493,
+"same": [
+87493
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Minun",
+"number": "40/108",
+"set": "Dark Explorers",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.014,
+"finger": false,
+"blur": 0.96
+}
+},
+{
+"photo": "p0085.jpg",
+"id": 111549,
+"same": [
+111549
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Electabuzz",
+"number": "42/122",
+"set": "XY - BREAKpoint",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.64
+}
+},
+{
+"photo": "p0086.jpg",
+"id": 509836,
+"same": [
+509836
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Diggersby",
+"number": "113/197",
+"set": "SV03: Obsidian Flames",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.26
+}
+},
+{
+"photo": "p0087.jpg",
+"id": 89622,
+"same": [
+89622
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Sunkern",
+"number": "85/123",
+"set": "HeartGold SoulSilver",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.64
+}
+},
+{
+"photo": "p0088.jpg",
+"id": 45120,
+"same": [
+45120
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Clefable (1)",
+"number": "01/64",
+"set": "Jungle",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": true,
+"blur": 0.97
+}
+},
+{
+"photo": "p0089.jpg",
+"id": 46482,
+"same": [
+46482
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Jigglypuff",
+"number": "08/18",
+"set": "Southern Islands",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.23
+}
+},
+{
+"photo": "p0090.jpg",
+"id": 86636,
+"same": [
+86636
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Larvitar",
+"number": "011/017",
+"set": "POP Series 1",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0024,
+"finger": false,
+"blur": 0.39
+}
+},
+{
+"photo": "p0091.jpg",
+"id": 90266,
+"same": [
+90266
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Vanillish",
+"number": "36/135",
+"set": "Plasma Storm",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.1191,
+"finger": true,
+"blur": 1.03
+}
+},
+{
+"photo": "p0092.jpg",
+"id": 241844,
+"same": [
+241844
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Klara",
+"number": "145/198",
+"set": "SWSH06: Chilling Reign",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.21
+}
+},
+{
+"photo": "p0093.jpg",
+"id": 544554,
+"same": [
+544554
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Hamlet",
+"number": "EB01-024",
+"set": "EB01: Extra Booster Memorial Collection",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.87
+}
+},
+{
+"photo": "p0094.jpg",
+"id": 86428,
+"same": [
+86428
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Kecleon",
+"number": "18/100",
+"set": "EX Sandstorm",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.2076,
+"finger": false,
+"blur": 1.14
+}
+},
+{
+"photo": "p0095.jpg",
+"id": 734011,
+"same": [
+734011
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Monkey.D.Luffy (118) (Alternate Art)",
+"number": "OP18-118",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.15
+}
+},
+{
+"photo": "p0096.jpg",
+"id": 594236,
+"same": [
+594236
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Koby (Reprint)",
+"number": "P-014",
+"set": "PRB01: Premium Booster -The Best-",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0733,
+"finger": false,
+"blur": 0.83
+}
+},
+{
+"photo": "p0097.jpg",
+"id": 486480,
+"same": [
+486480
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Strawberry",
+"number": "OP02-101",
+"set": "OP02: Paramount War",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0473,
+"finger": false,
+"blur": 1.72
+}
+},
+{
+"photo": "p0098.jpg",
+"id": 46480,
+"same": [
+46480
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Raticate",
+"number": "06/18",
+"set": "Southern Islands",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.25
+}
+},
+{
+"photo": "p0099.jpg",
+"id": 86096,
+"same": [
+86096
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Hitmonchan",
+"number": "57/95",
+"set": "Call of Legends",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.021,
+"finger": false,
+"blur": 0.39
+}
+},
+{
+"photo": "p0100.jpg",
+"id": 497491,
+"same": [
+497491
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Wattrel",
+"number": "080/193",
+"set": "SV02: Paldea Evolved",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.0541,
+"finger": false,
+"blur": 1.18
+}
+},
+{
+"photo": "p0101.jpg",
+"id": 241872,
+"same": [
+241872
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Galarian Rapidash V (Alternate Full Art)",
+"number": "168/198",
+"set": "SWSH06: Chilling Reign",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.14
+}
+},
+{
+"photo": "p0102.jpg",
+"id": 671418,
+"same": [
+671418
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Miss Doublefinger(Zala)",
+"number": "OP14-086",
+"set": "OP14-EB04: The Azure Sea's Seven",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.47
+}
+},
+{
+"photo": "p0103.jpg",
+"id": 617105,
+"same": [
+617105
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Violet",
+"number": "OP10-062",
+"set": "OP10: Royal Blood",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0999,
+"finger": false,
+"blur": 0.5
+}
+},
+{
+"photo": "p0104.jpg",
+"id": 574799,
+"same": [
+574799
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Sudowoodo",
+"number": "180/150",
+"set": "SM8b: GX Ultra Shiny",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.36
+}
+},
+{
+"photo": "p0105.jpg",
+"id": 85184,
+"same": [
+85184
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Emboar",
+"number": "100/99",
+"set": "Next Destinies",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0209,
+"finger": false,
+"blur": 0.71
+}
+},
+{
+"photo": "p0106.jpg",
+"id": 591911,
+"same": [
+591911
+],
+"kind": "ja",
+"level": "hard",
+"language": "ja",
+"name": "Charizard",
+"number": "003/032",
+"set": "Pokemon TCG Classic: Charizard",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.128,
+"finger": false,
+"blur": 0.99
+}
+},
+{
+"photo": "p0107.jpg",
+"id": 90145,
+"same": [
+90145
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Umbreon",
+"number": "10/90",
+"set": "Undaunted",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.09
+}
+},
+{
+"photo": "p0108.jpg",
+"id": 165701,
+"same": [
+165701
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Malamar",
+"number": "51/131",
+"set": "SM - Forbidden Light",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0506,
+"finger": false,
+"blur": 0.6
+}
+},
+{
+"photo": "p0109.jpg",
+"id": 566386,
+"same": [
+566386
+],
+"kind": "ja",
+"level": "hard",
+"language": "ja",
+"name": "Zubat",
+"number": "041/165",
+"set": "SV2a: Pokemon Card 151",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.47
+}
+},
+{
+"photo": "p0110.jpg",
+"id": 642502,
+"same": [
+642502,
+642671,
+642744
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Throh",
+"number": "050/086",
+"set": "SV: Black Bolt",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.19
+}
+},
+{
+"photo": "p0111.jpg",
+"id": 542922,
+"same": [
+542922
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Morty's Conviction",
+"number": "201/162",
+"set": "SV05: Temporal Forces",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.99
+}
+},
+{
+"photo": "p0112.jpg",
+"id": 726517,
+"same": [
+726517
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Arcanine",
+"number": "019/103",
+"set": "ME06: Delta Reign",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.2146,
+"finger": false,
+"blur": 1.51
+}
+},
+{
+"photo": "p0113.jpg",
+"id": 87762,
+"same": [
+87762
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Nincada",
+"number": "10/124",
+"set": "Dragons Exalted",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.44
+}
+},
+{
+"photo": "p0114.jpg",
+"id": 475429,
+"same": [
+475429,
+517181
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Basic Psychic Energy - 005",
+"number": "005",
+"set": "SVE: Scarlet & Violet Energies",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0541,
+"finger": false,
+"blur": 0.82
+}
+},
+{
+"photo": "p0115.jpg",
+"id": 475428,
+"same": [
+475428,
+517180
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Basic Lightning Energy - 004",
+"number": "004",
+"set": "SVE: Scarlet & Violet Energies",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": true,
+"blur": 0.41
+}
+},
+{
+"photo": "p0116.jpg",
+"id": 669914,
+"same": [
+669914
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Mantine",
+"number": "173/742",
+"set": "MC: Start Deck 100 Battle Collection",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.32
+}
+},
+{
+"photo": "p0117.jpg",
+"id": 509744,
+"same": [
+509744
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Heatmor",
+"number": "039/197",
+"set": "SV03: Obsidian Flames",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.81
+}
+},
+{
+"photo": "p0118.jpg",
+"id": 85592,
+"same": [
+85592
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Furret",
+"number": "33/92",
+"set": "EX Legend Maker",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.85
+}
+},
+{
+"photo": "p0119.jpg",
+"id": 716313,
+"same": [
+716313
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Pikachu",
+"number": "035/128",
+"set": "ME: 30th Celebration",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.25
+}
+},
+{
+"photo": "p0120.jpg",
+"id": 531486,
+"same": [
+531486
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Monkey.D.Luffy (041)",
+"number": "P-041",
+"set": "One Piece Promotion Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0142,
+"finger": false,
+"blur": 0.54
+}
+},
+{
+"photo": "p0121.jpg",
+"id": 656125,
+"same": [
+656125
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Ama no Murakumo Sword (Reprint)",
+"number": "OP06-056",
+"set": "PRB02: Premium Booster -The Best- Vol. 2",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0457,
+"finger": true,
+"blur": 1.56
+}
+},
+{
+"photo": "p0122.jpg",
+"id": 570230,
+"same": [
+570230
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Falinks",
+"number": "047/070",
+"set": "S1a: VMAX Rising",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.16
+}
+},
+{
+"photo": "p0123.jpg",
+"id": 454617,
+"same": [
+454617
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Overheat",
+"number": "OP01-086",
+"set": "OP01: Romance Dawn",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.23
+}
+},
+{
+"photo": "p0124.jpg",
+"id": 656186,
+"same": [
+656186
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Hina (Pirate Foil)",
+"number": "ST06-008",
+"set": "PRB02: Premium Booster -The Best- Vol. 2",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.1118,
+"finger": true,
+"blur": 0.92
+}
+},
+{
+"photo": "p0125.jpg",
+"id": 88454,
+"same": [
+88454
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Pupitar (39)",
+"number": "39/95",
+"set": "Unleashed",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.11
+}
+},
+{
+"photo": "p0126.jpg",
+"id": 606105,
+"same": [
+606105
+],
+"kind": "ja",
+"level": "normal",
+"language": "ja",
+"name": "Farfetch'd",
+"number": "066/087",
+"set": "CP6: Expansion Pack 20th Anniversary",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0609,
+"finger": false,
+"blur": 0.43
+}
+},
+{
+"photo": "p0127.jpg",
+"id": 685436,
+"same": [
+685436
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Dr. Hogback",
+"number": "OP15-084",
+"set": "OP15-EB04: Adventure on Kami's Island",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 1.38
+}
+},
+{
+"photo": "p0128.jpg",
+"id": 450305,
+"same": [
+450305
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Kaido (Promotion Pack 2022)",
+"number": "P-005",
+"set": "One Piece Promotion Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.4
+}
+},
+{
+"photo": "p0129.jpg",
+"id": 157707,
+"same": [
+157707
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Dusk Mane Necrozma GX",
+"number": "90/156",
+"set": "SM - Ultra Prism",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0301,
+"finger": false,
+"blur": 0.41
+}
+},
+{
+"photo": "p0130.jpg",
+"id": 201643,
+"same": [
+201643
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Wishiwashi GX",
+"number": "63/236",
+"set": "SM - Cosmic Eclipse",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0808,
+"finger": false,
+"blur": 1.53
+}
+},
+{
+"photo": "p0131.jpg",
+"id": 707257,
+"same": [
+707257
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Jinbe (Round 1 Promo)",
+"number": "ST29-005",
+"set": "One Piece Promotion Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.15
+}
+},
+{
+"photo": "p0132.jpg",
+"id": 552082,
+"same": [
+552082
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Monda",
+"number": "OP07-074",
+"set": "OP07: 500 Years in the Future Release Event Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.81
+}
+},
+{
+"photo": "p0133.jpg",
+"id": 571289,
+"same": [
+571289
+],
+"kind": "ja",
+"level": "hard",
+"language": "ja",
+"name": "Sobble",
+"number": "036/184",
+"set": "S8b: VMAX Climax",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 1.47
+}
+},
+{
+"photo": "p0134.jpg",
+"id": 277020,
+"same": [
+277020
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Spark (Secret)",
+"number": "085/078",
+"set": "Pokemon GO",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.15
+}
+},
+{
+"photo": "p0135.jpg",
+"id": 569365,
+"same": [
+569365
+],
+"kind": "ja",
+"level": "normal",
+"language": "ja",
+"name": "Deino",
+"number": "042/067",
+"set": "S7D: Skyscraping Perfection",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0448,
+"finger": false,
+"blur": 0.5
+}
+},
+{
+"photo": "p0136.jpg",
+"id": 88081,
+"same": [
+88081
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Pikachu",
+"number": "016/017",
+"set": "POP Series 2",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0582,
+"finger": false,
+"blur": 1.78
+}
+},
+{
+"photo": "p0137.jpg",
+"id": 501690,
+"same": [
+501690
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Charlotte Chiffon",
+"number": "OP03-109",
+"set": "OP03: Pillars of Strength Release Event Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.21
+}
+},
+{
+"photo": "p0138.jpg",
+"id": 90271,
+"same": [
+90271
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Vanillite",
+"number": "35/135",
+"set": "Plasma Storm",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0113,
+"finger": false,
+"blur": 0.86
+}
+},
+{
+"photo": "p0139.jpg",
+"id": 658339,
+"same": [
+658339
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Kid & Killer (CS 25-26 Regionals Textured Chase Promo)",
+"number": "EB01-003",
+"set": "One Piece Promotion Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.2587,
+"finger": false,
+"blur": 1.04
+}
+},
+{
+"photo": "p0140.jpg",
+"id": 88327,
+"same": [
+88327
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Porygon2",
+"number": "49/102",
+"set": "Triumphant",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.15
+}
+},
+{
+"photo": "p0141.jpg",
+"id": 634511,
+"same": [
+634511
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Long-Jaw Neptunian",
+"number": "OP11-103",
+"set": "OP11: A Fist of Divine Speed Release Event Cards",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0451,
+"finger": false,
+"blur": 0.79
+}
+},
+{
+"photo": "p0142.jpg",
+"id": 486331,
+"same": [
+486331
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Navy HQ",
+"number": "ST06-017",
+"set": "ST-06: Starter Deck 6 Absolute Justice",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.1363,
+"finger": false,
+"blur": 0.63
+}
+},
+{
+"photo": "p0143.jpg",
+"id": 588566,
+"same": [
+588566
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Counter Catcher",
+"number": "013/044",
+"set": "SV: Stellar Miracle Deck Build Box",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.39
+}
+},
+{
+"photo": "p0144.jpg",
+"id": 88635,
+"same": [
+88635
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Rayquaza - 026/110 (Delta Species)",
+"number": "26/110",
+"set": "EX Holon Phantoms",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.023,
+"finger": false,
+"blur": 0.44
+}
+},
+{
+"photo": "p0145.jpg",
+"id": 83535,
+"same": [
+83535
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Ampharos",
+"number": "01/64",
+"set": "Neo Revelation",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": true,
+"blur": 1.34
+}
+},
+{
+"photo": "p0146.jpg",
+"id": 656194,
+"same": [
+656194
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Bartolomeo (Pirate Foil)",
+"number": "OP07-031",
+"set": "PRB02: Premium Booster -The Best- Vol. 2",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.28
+}
+},
+{
+"photo": "p0147.jpg",
+"id": 569998,
+"same": [
+569998
+],
+"kind": "ja",
+"level": "normal",
+"language": "ja",
+"name": "Drapion VSTAR",
+"number": "067/100",
+"set": "S11: Lost Abyss",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.78
+}
+},
+{
+"photo": "p0148.jpg",
+"id": 503232,
+"same": [
+503232
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Nefeltari Vivi",
+"number": "ST08-007",
+"set": "ST-08: Starter Deck 8 Monkey.D.Luffy",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.1033,
+"finger": false,
+"blur": 1.79
+}
+},
+{
+"photo": "p0149.jpg",
+"id": 573570,
+"same": [
+573570
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Naganadel GX",
+"number": "065/054",
+"set": "SM10b: Sky Legend",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.12
+}
+},
+{
+"photo": "p0150.jpg",
+"id": 86668,
+"same": [
+86668
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Latios",
+"number": "10/20",
+"set": "Dragon Vault",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0066,
+"finger": false,
+"blur": 0.7
+}
+},
+{
+"photo": "p0151.jpg",
+"id": 87575,
+"same": [
+87575
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Moo-Moo Milk",
+"number": "155/165",
+"set": "Expedition",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0363,
+"finger": false,
+"blur": 0.89
+}
+},
+{
+"photo": "p0152.jpg",
+"id": 588518,
+"same": [
+588518
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Ho-Oh",
+"number": "003/022",
+"set": "SV: Ceruledge ex Stellar Tera Type Starter Set",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.36
+}
+},
+{
+"photo": "p0153.jpg",
+"id": 572613,
+"same": [
+572613
+],
+"kind": "ja",
+"level": "normal",
+"language": "ja",
+"name": "Unidentified Fossil",
+"number": "079/095",
+"set": "SM9: Tag Bolt",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0827,
+"finger": false,
+"blur": 0.33
+}
+},
+{
+"photo": "p0154.jpg",
+"id": 611852,
+"same": [
+611852
+],
+"kind": "ja",
+"level": "hard",
+"language": "ja",
+"name": "Unown",
+"number": "048/106",
+"set": "Golden Sky, Silvery Ocean",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.59
+}
+},
+{
+"photo": "p0155.jpg",
+"id": 450301,
+"same": [
+450301
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Monkey.D.Luffy (Super Pre-Release) [Winner]",
+"number": "P-001",
+"set": "One Piece Promotion Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.1
+}
+},
+{
+"photo": "p0156.jpg",
+"id": 503020,
+"same": [
+503020
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Nico Robin (Store Championship 2023 Participation Pack Vol.1)",
+"number": "OP01-017",
+"set": "One Piece Promotion Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0087,
+"finger": false,
+"blur": 0.63
+}
+},
+{
+"photo": "p0157.jpg",
+"id": 88816,
+"same": [
+88816
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Roseanne's Research",
+"number": "011/017",
+"set": "POP Series 8",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 1.39
+}
+},
+{
+"photo": "p0158.jpg",
+"id": 598914,
+"same": [
+598914
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Professor Sycamore",
+"number": "149/171",
+"set": "SM: The Best of XY",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.18
+}
+},
+{
+"photo": "p0159.jpg",
+"id": 712886,
+"same": [
+712886
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Nico Robin (010)",
+"number": "EB05-010",
+"set": "EB05: Extra Booster One Piece Heroines Edition Vol. 2",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.88
+}
+},
+{
+"photo": "p0160.jpg",
+"id": 574182,
+"same": [
+574182
+],
+"kind": "ja",
+"level": "hard",
+"language": "ja",
+"name": "Lampent",
+"number": "006/054",
+"set": "SM10a: GG End",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.1469,
+"finger": true,
+"blur": 0.48
+}
+},
+{
+"photo": "p0161.jpg",
+"id": 516888,
+"same": [
+516888
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Chinjao",
+"number": "OP04-086",
+"set": "OP04: Kingdoms of Intrigue Release Event Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.29
+}
+},
+{
+"photo": "p0162.jpg",
+"id": 671336,
+"same": [
+671336
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Issho - EB04-022",
+"number": "EB04-022",
+"set": "OP14-EB04: The Azure Sea's Seven",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.81
+}
+},
+{
+"photo": "p0163.jpg",
+"id": 170810,
+"same": [
+170810
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Scyther",
+"number": "4/168",
+"set": "SM - Celestial Storm",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.1484,
+"finger": true,
+"blur": 1.5
+}
+},
+{
+"photo": "p0164.jpg",
+"id": 608982,
+"same": [
+608982
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Drifblim",
+"number": "007/015",
+"set": "DPt Gift Box (Piplup)",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.4
+}
+},
+{
+"photo": "p0165.jpg",
+"id": 157783,
+"same": [
+157783
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Escape Board (Secret Rare)",
+"number": "167/156",
+"set": "SM - Ultra Prism",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0411,
+"finger": false,
+"blur": 0.91
+}
+},
+{
+"photo": "p0166.jpg",
+"id": 84426,
+"same": [
+84426
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Copycat",
+"number": "90/123",
+"set": "HeartGold SoulSilver",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0426,
+"finger": true,
+"blur": 0.56
+}
+},
+{
+"photo": "p0167.jpg",
+"id": 670054,
+"same": [
+670054
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Duskull",
+"number": "308/742",
+"set": "MC: Start Deck 100 Battle Collection",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.41
+}
+},
+{
+"photo": "p0168.jpg",
+"id": 97048,
+"same": [
+97048
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Team Magma's Camerupt",
+"number": "2/34",
+"set": "Double Crisis",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0296,
+"finger": false,
+"blur": 0.27
+}
+},
+{
+"photo": "p0169.jpg",
+"id": 452035,
+"same": [
+452035
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Duraludon VMAX",
+"number": "TG21/TG30",
+"set": "SWSH12: Silver Tempest Trainer Gallery",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.1667,
+"finger": false,
+"blur": 0.42
+}
+},
+{
+"photo": "p0170.jpg",
+"id": 94166,
+"same": [
+94166
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Crobat",
+"number": "33/119",
+"set": "XY - Phantom Forces",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.39
+}
+},
+{
+"photo": "p0171.jpg",
+"id": 475643,
+"same": [
+475643
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Bibarel",
+"number": "GG25/GG70",
+"set": "SWSH: Crown Zenith: Galarian Gallery",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.74
+}
+},
+{
+"photo": "p0172.jpg",
+"id": 636580,
+"same": [
+636580
+],
+"kind": "ja",
+"level": "hard",
+"language": "ja",
+"name": "Keldeo ex",
+"number": "027/086",
+"set": "SV11W: White Flare",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.61
+}
+},
+{
+"photo": "p0173.jpg",
+"id": 671403,
+"same": [
+671403
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Dellinger",
+"number": "OP14-067",
+"set": "OP14-EB04: The Azure Sea's Seven",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.31
+}
+},
+{
+"photo": "p0174.jpg",
+"id": 86629,
+"same": [
+86629
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Larvesta (20)",
+"number": "20/108",
+"set": "Dark Explorers",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.73
+}
+},
+{
+"photo": "p0175.jpg",
+"id": 85441,
+"same": [
+85441
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Fighting Energy",
+"number": "108/108",
+"set": "EX Power Keepers",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.1902,
+"finger": false,
+"blur": 0.38
+}
+},
+{
+"photo": "p0176.jpg",
+"id": 656022,
+"same": [
+656022
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Bad Manners Kick Course (Alternate Art)",
+"number": "OP04-016",
+"set": "PRB02: Premium Booster -The Best- Vol. 2",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.25
+}
+},
+{
+"photo": "p0177.jpg",
+"id": 149081,
+"same": [
+149081
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Houndour",
+"number": "58/111",
+"set": "SM - Crimson Invasion",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.31
+}
+},
+{
+"photo": "p0178.jpg",
+"id": 85480,
+"same": [
+85480
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Flaaffy",
+"number": "007/017",
+"set": "POP Series 7",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.142,
+"finger": false,
+"blur": 0.39
+}
+},
+{
+"photo": "p0179.jpg",
+"id": 573341,
+"same": [
+573341
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Beldum",
+"number": "053/096",
+"set": "SM7: Sky-Splitting Charisma",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.44
+}
+},
+{
+"photo": "p0180.jpg",
+"id": 632462,
+"same": [
+632462
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Shu",
+"number": "OP11-088",
+"set": "OP11: A Fist of Divine Speed",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.63
+}
+},
+{
+"photo": "p0181.jpg",
+"id": 86006,
+"same": [
+86006
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Happiny",
+"number": "52/123",
+"set": "Mysterious Treasures",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0671,
+"finger": false,
+"blur": 1.53
+}
+},
+{
+"photo": "p0182.jpg",
+"id": 88319,
+"same": [
+88319
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Porygon-Z (Team Plasma)",
+"number": "74/101",
+"set": "Plasma Blast",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.25
+}
+},
+{
+"photo": "p0183.jpg",
+"id": 83629,
+"same": [
+83629
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Aron",
+"number": "49/109",
+"set": "EX Ruby and Sapphire",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.4
+}
+},
+{
+"photo": "p0184.jpg",
+"id": 600845,
+"same": [
+600845
+],
+"kind": "ja",
+"level": "hard",
+"language": "ja",
+"name": "Alomomola",
+"number": "016/053",
+"set": "BW1: White Collection",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.1037,
+"finger": true,
+"blur": 1.8
+}
+},
+{
+"photo": "p0185.jpg",
+"id": 604201,
+"same": [
+604201
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Skorupi",
+"number": "036/080",
+"set": "XY9: Rage of the Broken Heavens",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.41
+}
+},
+{
+"photo": "p0186.jpg",
+"id": 486452,
+"same": [
+486452
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Magellan (085)",
+"number": "OP02-085",
+"set": "OP02: Paramount War",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0049,
+"finger": false,
+"blur": 0.26
+}
+},
+{
+"photo": "p0187.jpg",
+"id": 87063,
+"same": [
+87063
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Magmortar Lv.X",
+"number": "123/123",
+"set": "Mysterious Treasures",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 1.31
+}
+},
+{
+"photo": "p0188.jpg",
+"id": 573493,
+"same": [
+573493
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Rhydon",
+"number": "028/051",
+"set": "SM3N: Darkness that Consumes Light",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.2
+}
+},
+{
+"photo": "p0189.jpg",
+"id": 89677,
+"same": [
+89677
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Swampert",
+"number": "005/017",
+"set": "POP Series 1",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.46
+}
+},
+{
+"photo": "p0190.jpg",
+"id": 569107,
+"same": [
+569107
+],
+"kind": "ja",
+"level": "hard",
+"language": "ja",
+"name": "Korrina's Focus",
+"number": "066/070",
+"set": "S5R: Rapid Strike Master",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.54
+}
+},
+{
+"photo": "p0191.jpg",
+"id": 733009,
+"same": [
+733009
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Spandam (105)",
+"number": "OP18-105",
+"set": "OP18: The Dominance of God",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.1
+}
+},
+{
+"photo": "p0192.jpg",
+"id": 130687,
+"same": [
+130687
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Weepinbell",
+"number": "2/145",
+"set": "SM - Guardians Rising",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.33
+}
+},
+{
+"photo": "p0193.jpg",
+"id": 232468,
+"same": [
+232468
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Morpeko (035)",
+"number": "035/072",
+"set": "Shining Fates",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": true,
+"blur": 1.68
+}
+},
+{
+"photo": "p0194.jpg",
+"id": 597754,
+"same": [
+597754
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Araquanid",
+"number": "018/051",
+"set": "sm1+: Enhanced Expansion Pack Sun & Moon",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.42
+}
+},
+{
+"photo": "p0195.jpg",
+"id": 716477,
+"same": [
+716477
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Gimmighoul",
+"number": "081/128",
+"set": "ME: 30th Celebration",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.79
+}
+},
+{
+"photo": "p0196.jpg",
+"id": 576453,
+"same": [
+576453
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Hiking Bear",
+"number": "OP08-010",
+"set": "OP08: Two Legends Release Event Cards",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 1.61
+}
+},
+{
+"photo": "p0197.jpg",
+"id": 570074,
+"same": [
+570074
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Torracat",
+"number": "016/098",
+"set": "S12: Paradigm Trigger",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.13
+}
+},
+{
+"photo": "p0198.jpg",
+"id": 716160,
+"same": [
+716160
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Dark Tyranitar",
+"number": "19/109",
+"set": "ME: 30th Celebration Classic Collection",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.33
+}
+},
+{
+"photo": "p0199.jpg",
+"id": 716194,
+"same": [
+716194
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Pikachu",
+"number": "58/102",
+"set": "ME: 30th Celebration Classic Collection",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": true,
+"blur": 0.67
+}
+},
+{
+"photo": "p0200.jpg",
+"id": 611375,
+"same": [
+611375
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Dragonite (Delta Species)",
+"number": "039/086",
+"set": "Holon Research Tower",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.4
+}
+},
+{
+"photo": "p0201.jpg",
+"id": 574931,
+"same": [
+574931
+],
+"kind": "ja",
+"level": "normal",
+"language": "ja",
+"name": "Slugma",
+"number": "004/049",
+"set": "SM11b: Dream League",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0113,
+"finger": false,
+"blur": 0.75
+}
+},
+{
+"photo": "p0202.jpg",
+"id": 509832,
+"same": [
+509832
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Tynamo",
+"number": "067/197",
+"set": "SV03: Obsidian Flames",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.2206,
+"finger": false,
+"blur": 1.66
+}
+},
+{
+"photo": "p0203.jpg",
+"id": 101440,
+"same": [
+101440
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Magikarp",
+"number": "19/98",
+"set": "XY - Ancient Origins",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.23
+}
+},
+{
+"photo": "p0204.jpg",
+"id": 615587,
+"same": [
+615587
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Brook (Parallel)",
+"number": "ST21-012",
+"set": "ST-21: Starter Deck 21 EX Gear 5",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0392,
+"finger": false,
+"blur": 0.48
+}
+},
+{
+"photo": "p0205.jpg",
+"id": 716830,
+"same": [
+716830
+],
+"kind": "ja",
+"level": "hard",
+"language": "ja",
+"name": "Pikachu",
+"number": "028/103",
+"set": "M6a: MEGA Expansion 30th Celebration",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": true,
+"blur": 0.87
+}
+},
+{
+"photo": "p0206.jpg",
+"id": 88796,
+"same": [
+88796
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Rocket's Snorlax ex",
+"number": "104/109",
+"set": "EX Team Rocket Returns",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.39
+}
+},
+{
+"photo": "p0207.jpg",
+"id": 88041,
+"same": [
+88041
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Pidgeotto",
+"number": "58/132",
+"set": "Secret Wonders",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0025,
+"finger": false,
+"blur": 0.42
+}
+},
+{
+"photo": "p0208.jpg",
+"id": 478054,
+"same": [
+478054
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Yanma",
+"number": "008/159",
+"set": "SWSH: Crown Zenith",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.0306,
+"finger": true,
+"blur": 1.71
+}
+},
+{
+"photo": "p0209.jpg",
+"id": 656228,
+"same": [
+656228
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Lim (Pirate Foil)",
+"number": "P-079",
+"set": "PRB02: Premium Booster -The Best- Vol. 2",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.22
+}
+},
+{
+"photo": "p0210.jpg",
+"id": 589073,
+"same": [
+589073
+],
+"kind": "ja",
+"level": "normal",
+"language": "ja",
+"name": "Basic Psychic Energy (Terastal Pattern)",
+"number": "PSY",
+"set": "Scarlet & Violet Era Unnumbered Energies",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.37
+}
+},
+{
+"photo": "p0211.jpg",
+"id": 121234,
+"same": [
+121234
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Magearna EX (Full Art)",
+"number": "110/114",
+"set": "XY - Steam Siege",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0727,
+"finger": true,
+"blur": 1.07
+}
+},
+{
+"photo": "p0212.jpg",
+"id": 600742,
+"same": [
+600742
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Thousand Sunny",
+"number": "OP09-080",
+"set": "OP09: Emperors in the New World Release Event Cards (2nd Anniversary Tournament)",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.14
+}
+},
+{
+"photo": "p0213.jpg",
+"id": 528659,
+"same": [
+528659
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Mary Geoise",
+"number": "OP05-097",
+"set": "OP05: Awakening of the New Era",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.7
+}
+},
+{
+"photo": "p0214.jpg",
+"id": 596196,
+"same": [
+596196
+],
+"kind": "ja",
+"level": "hard",
+"language": "ja",
+"name": "Arrokuda (Pikachu Stamped)",
+"number": "017/053",
+"set": "sH: Sword & Shield Family Pokemon Card Game",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.1026,
+"finger": false,
+"blur": 1.67
+}
+},
+{
+"photo": "p0215.jpg",
+"id": 558135,
+"same": [
+558135
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Kalgara (098)",
+"number": "OP08-098",
+"set": "OP08: Two Legends",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.29
+}
+},
+{
+"photo": "p0216.jpg",
+"id": 90614,
+"same": [
+90614
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Wobbuffet (35)",
+"number": "35/75",
+"set": "Neo Discovery",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.64
+}
+},
+{
+"photo": "p0217.jpg",
+"id": 86554,
+"same": [
+86554
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Kyogre & Groudon Legend (Top)",
+"number": "87/90",
+"set": "Undaunted",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": true,
+"blur": 0.53
+}
+},
+{
+"photo": "p0218.jpg",
+"id": 655969,
+"same": [
+655969
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Shachi & Penguin (Tournament Pack 2025 Vol. 4)",
+"number": "ST10-008",
+"set": "One Piece Promotion Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.4
+}
+},
+{
+"photo": "p0219.jpg",
+"id": 501656,
+"same": [
+501656
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Buggy (032)",
+"number": "OP03-032",
+"set": "OP03: Pillars of Strength Release Event Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.91
+}
+},
+{
+"photo": "p0220.jpg",
+"id": 89476,
+"same": [
+89476
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Spoink",
+"number": "62/100",
+"set": "EX Crystal Guardians",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.1668,
+"finger": false,
+"blur": 1.2
+}
+},
+{
+"photo": "p0221.jpg",
+"id": 107027,
+"same": [
+42372
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Ivysaur",
+"number": "030/102",
+"set": "Base Set",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.37
+}
+},
+{
+"photo": "p0222.jpg",
+"id": 89484,
+"same": [
+89484
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Squirtle",
+"number": "68/82",
+"set": "Team Rocket",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.66
+}
+},
+{
+"photo": "p0223.jpg",
+"id": 499883,
+"same": [
+499883
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Thatch",
+"number": "OP03-005",
+"set": "OP03: Pillars of Strength",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 1.51
+}
+},
+{
+"photo": "p0224.jpg",
+"id": 671430,
+"same": [
+671430
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Disappointed?",
+"number": "OP14-099",
+"set": "OP14-EB04: The Azure Sea's Seven",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.42
+}
+},
+{
+"photo": "p0225.jpg",
+"id": 696074,
+"same": [
+696074
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Nami",
+"number": "OP16-091",
+"set": "OP16: The Time of Battle",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.98
+}
+},
+{
+"photo": "p0226.jpg",
+"id": 499892,
+"same": [
+499892
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Lim",
+"number": "OP03-015",
+"set": "OP03: Pillars of Strength",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0845,
+"finger": false,
+"blur": 1.57
+}
+},
+{
+"photo": "p0227.jpg",
+"id": 726556,
+"same": [
+726556
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Zinnia's Trust",
+"number": "103/103",
+"set": "ME06: Delta Reign",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.14
+}
+},
+{
+"photo": "p0228.jpg",
+"id": 501669,
+"same": [
+501669
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Chimney & Gonbe",
+"number": "OP03-065",
+"set": "OP03: Pillars of Strength Release Event Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.1072,
+"finger": false,
+"blur": 0.23
+}
+},
+{
+"photo": "p0229.jpg",
+"id": 634600,
+"same": [
+634600
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Urouge (Reprint)",
+"number": "OP07-021",
+"set": "ST-24: Starter Deck 24 GREEN Jewelry Bonney",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 1.62
+}
+},
+{
+"photo": "p0230.jpg",
+"id": 566140,
+"same": [
+566140
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Caretaker",
+"number": "085/066",
+"set": "SV5a: Crimson Haze",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.24
+}
+},
+{
+"photo": "p0231.jpg",
+"id": 452032,
+"same": [
+452032
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Corviknight V",
+"number": "TG18/TG30",
+"set": "SWSH12: Silver Tempest Trainer Gallery",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.81
+}
+},
+{
+"photo": "p0232.jpg",
+"id": 89322,
+"same": [
+89322
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Slowpoke",
+"number": "67/82",
+"set": "Team Rocket",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 1.37
+}
+},
+{
+"photo": "p0233.jpg",
+"id": 510994,
+"same": [
+510994
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Rebecca (039) (Alternate Art)",
+"number": "OP04-039",
+"set": "OP04: Kingdoms of Intrigue",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.15
+}
+},
+{
+"photo": "p0234.jpg",
+"id": 545884,
+"same": [
+545884
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Hattori",
+"number": "OP07-088",
+"set": "OP07: 500 Years in the Future",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.76
+}
+},
+{
+"photo": "p0235.jpg",
+"id": 501726,
+"same": [
+501726
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Ikoku Sovereignty",
+"number": "OP03-118",
+"set": "OP03: Pillars of Strength Release Event Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0393,
+"finger": false,
+"blur": 1.4
+}
+},
+{
+"photo": "p0236.jpg",
+"id": 611577,
+"same": [
+611577
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Loudred",
+"number": "056/075",
+"set": "Miracle Crystal",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.29
+}
+},
+{
+"photo": "p0237.jpg",
+"id": 514037,
+"same": [
+514037
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Kuroobi (Online Regional 2023) [Finalist]",
+"number": "OP03-026",
+"set": "One Piece Promotion Cards",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.1025,
+"finger": false,
+"blur": 0.69
+}
+},
+{
+"photo": "p0238.jpg",
+"id": 716495,
+"same": [
+716495
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Jirachi ex",
+"number": "102/128",
+"set": "ME: 30th Celebration",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.14,
+"finger": false,
+"blur": 1.78
+}
+},
+{
+"photo": "p0239.jpg",
+"id": 276971,
+"same": [
+276971
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Ditto",
+"number": "053/078",
+"set": "Pokemon GO",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.37
+}
+},
+{
+"photo": "p0240.jpg",
+"id": 613799,
+"same": [
+613799
+],
+"kind": "ja",
+"level": "normal",
+"language": "ja",
+"name": "Samiya's Buizel",
+"number": "004/019",
+"set": "Movie Commemoration VS Pack: Sea's Manaphy",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.5
+}
+},
+{
+"photo": "p0241.jpg",
+"id": 126992,
+"same": [
+126992
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Hau",
+"number": "120/149",
+"set": "SM Base Set",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 1.07
+}
+},
+{
+"photo": "p0242.jpg",
+"id": 571088,
+"same": [
+571088
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Piers",
+"number": "173/190",
+"set": "S4a: Shiny Star V",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.36
+}
+},
+{
+"photo": "p0243.jpg",
+"id": 685478,
+"same": [
+685478
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Enel (OP15-118) (Alternate Art)",
+"number": "OP15-118",
+"set": "OP15-EB04: Adventure on Kami's Island",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0163,
+"finger": false,
+"blur": 0.52
+}
+},
+{
+"photo": "p0244.jpg",
+"id": 84762,
+"same": [
+84762
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Deoxys (Delta Species - Defense Forme)",
+"number": "4/110",
+"set": "EX Holon Phantoms",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": true,
+"blur": 1.14
+}
+},
+{
+"photo": "p0245.jpg",
+"id": 728044,
+"same": [
+728044
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Cyclizar",
+"number": "076/103",
+"set": "ME06: Delta Reign",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.32
+}
+},
+{
+"photo": "p0246.jpg",
+"id": 558144,
+"same": [
+558144
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Jewelry Bonney (Parallel)",
+"number": "OP08-105",
+"set": "OP08: Two Legends",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0004,
+"finger": false,
+"blur": 0.56
+}
+},
+{
+"photo": "p0247.jpg",
+"id": 528612,
+"same": [
+528612
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "X.Barrels",
+"number": "OP05-056",
+"set": "OP05: Awakening of the New Era",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.164,
+"finger": true,
+"blur": 1.67
+}
+},
+{
+"photo": "p0248.jpg",
+"id": 107014,
+"same": [
+42359
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Dugtrio",
+"number": "019/102",
+"set": "Base Set",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.42
+}
+},
+{
+"photo": "p0249.jpg",
+"id": 157726,
+"same": [
+157726
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Purugly",
+"number": "109/156",
+"set": "SM - Ultra Prism",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.0077,
+"finger": false,
+"blur": 0.89
+}
+},
+{
+"photo": "p0250.jpg",
+"id": 715605,
+"same": [
+715605
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Otohime",
+"number": "EB05-011",
+"set": "EB05: Extra Booster One Piece Heroines Edition Vol. 2",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.1856,
+"finger": false,
+"blur": 1.38
+}
+},
+{
+"photo": "p0251.jpg",
+"id": 686353,
+"same": [
+686353
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Pacifista",
+"number": "EB04-056",
+"set": "OP15-EB04: Adventure on Kami's Island Release Event Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.34
+}
+},
+{
+"photo": "p0252.jpg",
+"id": 525304,
+"same": [
+525304
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Monkey.D.Luffy (CS 2023 Event Pack)",
+"number": "P-033",
+"set": "One Piece Promotion Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.94
+}
+},
+{
+"photo": "p0253.jpg",
+"id": 684433,
+"same": [
+684433
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Drapion",
+"number": "052/088",
+"set": "ME03: Perfect Order",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": true,
+"blur": 0.62
+}
+},
+{
+"photo": "p0254.jpg",
+"id": 544533,
+"same": [
+544533
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Yamato",
+"number": "EB01-007",
+"set": "EB01: Extra Booster Memorial Collection",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.36
+}
+},
+{
+"photo": "p0255.jpg",
+"id": 693117,
+"same": [
+693117
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Sanji (Welcome Pack 2026 Vol.1)",
+"number": "ST21-003",
+"set": "One Piece Promotion Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0165,
+"finger": false,
+"blur": 0.92
+}
+},
+{
+"photo": "p0256.jpg",
+"id": 131014,
+"same": [
+131014
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Jangmo-o",
+"number": "98/145",
+"set": "SM - Guardians Rising",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.1136,
+"finger": false,
+"blur": 1.48
+}
+},
+{
+"photo": "p0257.jpg",
+"id": 597032,
+"same": [
+597032
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Vasco Shot",
+"number": "OP09-091",
+"set": "OP09: Emperors in the New World",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.41
+}
+},
+{
+"photo": "p0258.jpg",
+"id": 83896,
+"same": [
+83896
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Blastoise",
+"number": "31/149",
+"set": "Boundaries Crossed",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.032,
+"finger": false,
+"blur": 0.3
+}
+},
+{
+"photo": "p0259.jpg",
+"id": 277017,
+"same": [
+277017
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Candela (Secret)",
+"number": "083/078",
+"set": "Pokemon GO",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0921,
+"finger": false,
+"blur": 0.55
+}
+},
+{
+"photo": "p0260.jpg",
+"id": 208486,
+"same": [
+208486
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Energy Retrieval",
+"number": "160/202",
+"set": "SWSH01: Sword & Shield Base Set",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.38
+}
+},
+{
+"photo": "p0261.jpg",
+"id": 201146,
+"same": [
+201146
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Drilbur",
+"number": "114/236",
+"set": "SM - Cosmic Eclipse",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.59
+}
+},
+{
+"photo": "p0262.jpg",
+"id": 85656,
+"same": [
+85656
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Gastly",
+"number": "63/102",
+"set": "Triumphant",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0357,
+"finger": true,
+"blur": 1.59
+}
+},
+{
+"photo": "p0263.jpg",
+"id": 89203,
+"same": [
+89203
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Sidney's Stadium",
+"number": "82/108",
+"set": "EX Power Keepers",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.21
+}
+},
+{
+"photo": "p0264.jpg",
+"id": 588913,
+"same": [
+588913
+],
+"kind": "ja",
+"level": "normal",
+"language": "ja",
+"name": "Drampa",
+"number": "091/139",
+"set": "SV: ex Start Decks",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0797,
+"finger": false,
+"blur": 0.74
+}
+},
+{
+"photo": "p0265.jpg",
+"id": 588730,
+"same": [
+588730
+],
+"kind": "ja",
+"level": "hard",
+"language": "ja",
+"name": "Ancient Booster Energy Capsule",
+"number": "035/053",
+"set": "SV: Ancient Koraidon ex Starter Deck & Build Set",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.87
+}
+},
+{
+"photo": "p0266.jpg",
+"id": 246684,
+"same": [
+246684
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Espeon V",
+"number": "064/203",
+"set": "SWSH07: Evolving Skies",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.33
+}
+},
+{
+"photo": "p0267.jpg",
+"id": 668167,
+"same": [
+668167
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Morley (Tournament Pack 2026 Vol. 1)",
+"number": "OP12-093",
+"set": "One Piece Promotion Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0885,
+"finger": false,
+"blur": 0.78
+}
+},
+{
+"photo": "p0268.jpg",
+"id": 477060,
+"same": [
+477060
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Leafeon VSTAR",
+"number": "GG35/GG70",
+"set": "SWSH: Crown Zenith: Galarian Gallery",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 1.01
+}
+},
+{
+"photo": "p0269.jpg",
+"id": 87581,
+"same": [
+87581
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Mothim",
+"number": "005/017",
+"set": "POP Series 7",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.15
+}
+},
+{
+"photo": "p0270.jpg",
+"id": 690672,
+"same": [
+690672
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Usopp - P-136 (Premium Card Collection -Live Action Edition Vol.2 Straw Hat Crew-)",
+"number": "P-136",
+"set": "One Piece Promotion Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0189,
+"finger": false,
+"blur": 0.75
+}
+},
+{
+"photo": "p0271.jpg",
+"id": 46471,
+"same": [
+46471
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Slowking",
+"number": "14/18",
+"set": "Southern Islands",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.1433,
+"finger": true,
+"blur": 1.35
+}
+},
+{
+"photo": "p0272.jpg",
+"id": 89190,
+"same": [
+89190
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Shuckle",
+"number": "47/115",
+"set": "EX Unseen Forces",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.12
+}
+},
+{
+"photo": "p0273.jpg",
+"id": 603919,
+"same": [
+603919
+],
+"kind": "ja",
+"level": "normal",
+"language": "ja",
+"name": "Flareon",
+"number": "013/081",
+"set": "XY7: Bandit Ring",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.34
+}
+},
+{
+"photo": "p0274.jpg",
+"id": 569217,
+"same": [
+569217
+],
+"kind": "ja",
+"level": "hard",
+"language": "ja",
+"name": "Ice Rider Calyrex VMAX",
+"number": "085/070",
+"set": "S6H: Silver Lance",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 1.47
+}
+},
+{
+"photo": "p0275.jpg",
+"id": 284164,
+"same": [
+284164
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Miss Fortune Sisters (Secret)",
+"number": "209/196",
+"set": "SWSH11: Lost Origin",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.2
+}
+},
+{
+"photo": "p0276.jpg",
+"id": 86528,
+"same": [
+86528
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Kricketot",
+"number": "78/127",
+"set": "Platinum",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0198,
+"finger": false,
+"blur": 0.48
+}
+},
+{
+"photo": "p0277.jpg",
+"id": 657386,
+"same": [
+657386
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Jewelry Bonney (108)",
+"number": "OP13-108",
+"set": "OP13: Carrying On His Will",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0755,
+"finger": false,
+"blur": 0.56
+}
+},
+{
+"photo": "p0278.jpg",
+"id": 497563,
+"same": [
+497563
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Jet Energy",
+"number": "190/193",
+"set": "SV02: Paldea Evolved",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.1
+}
+},
+{
+"photo": "p0279.jpg",
+"id": 98074,
+"same": [
+98074
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Binacle",
+"number": "38/108",
+"set": "XY - Roaring Skies",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.03,
+"finger": false,
+"blur": 0.22
+}
+},
+{
+"photo": "p0280.jpg",
+"id": 84283,
+"same": [
+84283
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Chimchar",
+"number": "014/017",
+"set": "POP Series 6",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.0304,
+"finger": true,
+"blur": 1.67
+}
+},
+{
+"photo": "p0281.jpg",
+"id": 283942,
+"same": [
+283942
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Mr. Mime",
+"number": "067/196",
+"set": "SWSH11: Lost Origin",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.27
+}
+},
+{
+"photo": "p0282.jpg",
+"id": 86829,
+"same": [
+86829
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Lost Remover",
+"number": "80/95",
+"set": "Call of Legends",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.92
+}
+},
+{
+"photo": "p0283.jpg",
+"id": 501663,
+"same": [
+501663
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Merry",
+"number": "OP03-052",
+"set": "OP03: Pillars of Strength Release Event Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0557,
+"finger": true,
+"blur": 0.91
+}
+},
+{
+"photo": "p0284.jpg",
+"id": 89212,
+"same": [
+89212
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Silcoon",
+"number": "63/130",
+"set": "Diamond and Pearl",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.41
+}
+},
+{
+"photo": "p0285.jpg",
+"id": 86512,
+"same": [
+86512
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Koga's Koffing (79)",
+"number": "079/132",
+"set": "Gym Challenge",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.018,
+"finger": false,
+"blur": 0.37
+}
+},
+{
+"photo": "p0286.jpg",
+"id": 86257,
+"same": [
+86257
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Igglybuff",
+"number": "40/75",
+"set": "Neo Discovery",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0566,
+"finger": false,
+"blur": 1.66
+}
+},
+{
+"photo": "p0287.jpg",
+"id": 89333,
+"same": [
+89333
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Slowpoke",
+"number": "66/90",
+"set": "Undaunted",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.19
+}
+},
+{
+"photo": "p0288.jpg",
+"id": 541718,
+"same": [
+541718
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Raizo",
+"number": "OP06-112",
+"set": "OP06: Wings of the Captain Release Event Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0132,
+"finger": false,
+"blur": 0.3
+}
+},
+{
+"photo": "p0289.jpg",
+"id": 574062,
+"same": [
+574062
+],
+"kind": "ja",
+"level": "hard",
+"language": "ja",
+"name": "Goomy",
+"number": "066/094",
+"set": "SM6: Forbidden Light",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.98
+}
+},
+{
+"photo": "p0290.jpg",
+"id": 454596,
+"same": [
+454596
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Gecko Moria",
+"number": "OP01-068",
+"set": "OP01: Romance Dawn",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.34
+}
+},
+{
+"photo": "p0291.jpg",
+"id": 111611,
+"same": [
+111611
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Shiftry",
+"number": "73/122",
+"set": "XY - BREAKpoint",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.63
+}
+},
+{
+"photo": "p0292.jpg",
+"id": 607391,
+"same": [
+607391
+],
+"kind": "ja",
+"level": "hard",
+"language": "ja",
+"name": "Sandshrew",
+"number": "052/100",
+"set": "Pt3: Beat of the Frontier",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0569,
+"finger": false,
+"blur": 0.87
+}
+},
+{
+"photo": "p0293.jpg",
+"id": 541050,
+"same": [
+541050
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Tashigi",
+"number": "OP06-050",
+"set": "OP06: Wings of the Captain",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.23
+}
+},
+{
+"photo": "p0294.jpg",
+"id": 693827,
+"same": [
+693827
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Marco",
+"number": "OP16-014",
+"set": "OP16: The Time of Battle",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0248,
+"finger": false,
+"blur": 0.89
+}
+},
+{
+"photo": "p0295.jpg",
+"id": 89535,
+"same": [
+89535
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Starmie",
+"number": "50/111",
+"set": "Rising Rivals",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.1038,
+"finger": false,
+"blur": 1.04
+}
+},
+{
+"photo": "p0296.jpg",
+"id": 632945,
+"same": [
+632945
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Arven's Maschiff",
+"number": "138/182",
+"set": "SV10: Destined Rivals",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.16
+}
+},
+{
+"photo": "p0297.jpg",
+"id": 457038,
+"same": [
+457038
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Benn.Beckman (One Piece Film Red)",
+"number": "P-021",
+"set": "One Piece Promotion Cards",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0343,
+"finger": false,
+"blur": 0.77
+}
+},
+{
+"photo": "p0298.jpg",
+"id": 454250,
+"same": [
+454250
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "I'm Gonna Be King of the Pirates!!",
+"number": "P-024",
+"set": "One Piece Promotion Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.1235,
+"finger": false,
+"blur": 0.96
+}
+},
+{
+"photo": "p0299.jpg",
+"id": 90505,
+"same": [
+90505
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Water Energy",
+"number": "165/165",
+"set": "Expedition",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.44
+}
+},
+{
+"photo": "p0300.jpg",
+"id": 572022,
+"same": [
+572022
+],
+"kind": "ja",
+"level": "normal",
+"language": "ja",
+"name": "Stufful",
+"number": "026/050",
+"set": "SM4A: Ultradimensional Beasts",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0372,
+"finger": false,
+"blur": 0.23
+}
+},
+{
+"photo": "p0301.jpg",
+"id": 727582,
+"same": [
+727582
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Rotom",
+"number": "034/103",
+"set": "ME06: Delta Reign",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 1.4
+}
+},
+{
+"photo": "p0302.jpg",
+"id": 98082,
+"same": [
+98082
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Togekiss (46 Delta)",
+"number": "46/108",
+"set": "XY - Roaring Skies",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.13
+}
+},
+{
+"photo": "p0303.jpg",
+"id": 85399,
+"same": [
+85399
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Fearow",
+"number": "15/95",
+"set": "Unleashed",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0768,
+"finger": false,
+"blur": 0.54
+}
+},
+{
+"photo": "p0304.jpg",
+"id": 632389,
+"same": [
+632389
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Bulge-Eyed Neptunian",
+"number": "OP11-027",
+"set": "OP11: A Fist of Divine Speed",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0959,
+"finger": false,
+"blur": 0.96
+}
+},
+{
+"photo": "p0305.jpg",
+"id": 94658,
+"same": [
+94658
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Furfrou",
+"number": "90/119",
+"set": "XY - Phantom Forces",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.32
+}
+},
+{
+"photo": "p0306.jpg",
+"id": 725859,
+"same": [
+725859
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Pink Hornet",
+"number": "EB05-039",
+"set": "EB05: Extra Booster One Piece Heroines Edition Vol. 2",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.6
+}
+},
+{
+"photo": "p0307.jpg",
+"id": 90010,
+"same": [
+90010
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Toxicroak",
+"number": "66/149",
+"set": "Boundaries Crossed",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.157,
+"finger": false,
+"blur": 1.69
+}
+},
+{
+"photo": "p0308.jpg",
+"id": 721093,
+"same": [
+721093
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Boa Hancock (Treasure Cup August 2026)",
+"number": "OP16-032",
+"set": "One Piece Promotion Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.42
+}
+},
+{
+"photo": "p0309.jpg",
+"id": 586197,
+"same": [
+586197
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Gum-Gum Red Roc (Alternate Art)",
+"number": "OP04-056",
+"set": "PRB01: Premium Booster -The Best-",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.51
+}
+},
+{
+"photo": "p0310.jpg",
+"id": 574700,
+"same": [
+574700
+],
+"kind": "ja",
+"level": "hard",
+"language": "ja",
+"name": "Heatran",
+"number": "081/150",
+"set": "SM8b: GX Ultra Shiny",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 1.55
+}
+},
+{
+"photo": "p0311.jpg",
+"id": 609090,
+"same": [
+609090
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Miltank",
+"number": "008/014",
+"set": "Giratina vs Dialga Deck Kit (Giratina)",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.4
+}
+},
+{
+"photo": "p0312.jpg",
+"id": 602810,
+"same": [
+602810
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Cavendish",
+"number": "OP01-008",
+"set": "One Piece Demo Deck Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.02,
+"finger": false,
+"blur": 0.92
+}
+},
+{
+"photo": "p0313.jpg",
+"id": 165661,
+"same": [
+165661
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Fennekin (14)",
+"number": "14/131",
+"set": "SM - Forbidden Light",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.1009,
+"finger": false,
+"blur": 1.73
+}
+},
+{
+"photo": "p0314.jpg",
+"id": 636564,
+"same": [
+636564
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Tepig",
+"number": "011/086",
+"set": "SV11W: White Flare",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.14
+}
+},
+{
+"photo": "p0315.jpg",
+"id": 87202,
+"same": [
+87202
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Mareep",
+"number": "014/017",
+"set": "POP Series 7",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.87
+}
+},
+{
+"photo": "p0316.jpg",
+"id": 86792,
+"same": [
+86792
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Lilligant",
+"number": "10/114",
+"set": "Black and White",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 1.28
+}
+},
+{
+"photo": "p0317.jpg",
+"id": 86786,
+"same": [
+86786
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Lileep",
+"number": "43/100",
+"set": "EX Sandstorm",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.36
+}
+},
+{
+"photo": "p0318.jpg",
+"id": 87752,
+"same": [
+87752
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Night Maintenance",
+"number": "009/017",
+"set": "POP Series 8",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.23
+}
+},
+{
+"photo": "p0319.jpg",
+"id": 685321,
+"same": [
+685321
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Emet",
+"number": "EB04-051",
+"set": "OP15-EB04: Adventure on Kami's Island",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.1002,
+"finger": false,
+"blur": 1.08
+}
+},
+{
+"photo": "p0320.jpg",
+"id": 90190,
+"same": [
+90190
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Unown (W)",
+"number": "W/28",
+"set": "EX Unseen Forces",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.14
+}
+},
+{
+"photo": "p0321.jpg",
+"id": 727895,
+"same": [
+727895
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Nefeltari Vivi (Pirates Party 2026 Vol. 4)",
+"number": "P-160",
+"set": "One Piece Promotion Cards",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0371,
+"finger": false,
+"blur": 0.72
+}
+},
+{
+"photo": "p0322.jpg",
+"id": 87586,
+"same": [
+87586
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Mr. Briney's Compassion",
+"number": "008/017",
+"set": "POP Series 2",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.2029,
+"finger": true,
+"blur": 1.56
+}
+},
+{
+"photo": "p0323.jpg",
+"id": 120992,
+"same": [
+120992
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Hoppip",
+"number": "3/114",
+"set": "XY - Steam Siege",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.24
+}
+},
+{
+"photo": "p0324.jpg",
+"id": 712662,
+"same": [
+712662
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Maser Saber",
+"number": "OP17-117",
+"set": "OP17: The World's Strongest Warriors",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0145,
+"finger": false,
+"blur": 0.28
+}
+},
+{
+"photo": "p0325.jpg",
+"id": 593946,
+"same": [
+593946
+],
+"kind": "ja",
+"level": "hard",
+"language": "ja",
+"name": "Switch",
+"number": "015/022",
+"set": "sGI: Inteleon VMAX High-Class Deck",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.2192,
+"finger": false,
+"blur": 1.02
+}
+},
+{
+"photo": "p0326.jpg",
+"id": 614524,
+"same": [
+614524
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Quilava",
+"number": "015/029",
+"set": "Pokemon-e Starter Deck",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.41
+}
+},
+{
+"photo": "p0327.jpg",
+"id": 426237,
+"same": [
+426237
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Lead Performer \"Disaster\"",
+"number": "ST04-014",
+"set": "ST-04: Starter Deck 4 Animal Kingdom Pirates (Super Pre-Release Edition)",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0482,
+"finger": false,
+"blur": 0.94
+}
+},
+{
+"photo": "p0328.jpg",
+"id": 672775,
+"same": [
+672775
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Insolent Fool!! Stand Down!!",
+"number": "EB03-029",
+"set": "EB03: Extra Booster One Piece Heroines Edition",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0963,
+"finger": true,
+"blur": 1.73
+}
+},
+{
+"photo": "p0329.jpg",
+"id": 126998,
+"same": [
+126998
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Pokemon Catcher",
+"number": "126/149",
+"set": "SM Base Set",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.26
+}
+},
+{
+"photo": "p0330.jpg",
+"id": 642562,
+"same": [
+642562
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Cubchoo",
+"number": "109/086",
+"set": "SV: Black Bolt",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.89
+}
+},
+{
+"photo": "p0331.jpg",
+"id": 88545,
+"same": [
+88545
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Rainbow Energy",
+"number": "95/109",
+"set": "EX Ruby and Sapphire",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0866,
+"finger": true,
+"blur": 1.66
+}
+},
+{
+"photo": "p0332.jpg",
+"id": 580982,
+"same": [
+580982
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Speed Jil",
+"number": "OP03-006",
+"set": "ST-15: Starter Deck 15 RED Edward.Newgate",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.17
+}
+},
+{
+"photo": "p0333.jpg",
+"id": 657382,
+"same": [
+657382
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Kouzuki Hiyori",
+"number": "OP13-104",
+"set": "OP13: Carrying On His Will",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0064,
+"finger": false,
+"blur": 0.87
+}
+},
+{
+"photo": "p0334.jpg",
+"id": 589943,
+"same": [
+589943
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Feebas",
+"number": "041/191",
+"set": "SV08: Surging Sparks",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.1942,
+"finger": false,
+"blur": 1.15
+}
+},
+{
+"photo": "p0335.jpg",
+"id": 706334,
+"same": [
+706334
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Smoker",
+"number": "ST33-003",
+"set": "ST-33: Starter Deck 33 BLUE Kuzan",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.44
+}
+},
+{
+"photo": "p0336.jpg",
+"id": 634617,
+"same": [
+634617
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Kid & Killer",
+"number": "ST24-002",
+"set": "ST-24: Starter Deck 24 GREEN Jewelry Bonney",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0332,
+"finger": false,
+"blur": 0.85
+}
+},
+{
+"photo": "p0337.jpg",
+"id": 617054,
+"same": [
+617054
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Divine Departure (Parallel)",
+"number": "OP10-019",
+"set": "OP10: Royal Blood",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.1994,
+"finger": false,
+"blur": 0.41
+}
+},
+{
+"photo": "p0338.jpg",
+"id": 86485,
+"same": [
+86485
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Klinklang",
+"number": "76/114",
+"set": "Black and White",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.4
+}
+},
+{
+"photo": "p0339.jpg",
+"id": 542933,
+"same": [
+542933
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Salvatore",
+"number": "212/162",
+"set": "SV05: Temporal Forces",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.38
+}
+},
+{
+"photo": "p0340.jpg",
+"id": 277004,
+"same": [
+277004
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Conkeldurr V (Alternate Full Art)",
+"number": "074/078",
+"set": "Pokemon GO",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": true,
+"blur": 1.55
+}
+},
+{
+"photo": "p0341.jpg",
+"id": 657343,
+"same": [
+657343
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Oro Jackson",
+"number": "OP13-078",
+"set": "OP13: Carrying On His Will",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.3
+}
+},
+{
+"photo": "p0342.jpg",
+"id": 642604,
+"same": [
+642604
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Unfezant",
+"number": "150/086",
+"set": "SV: Black Bolt",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.83
+}
+},
+{
+"photo": "p0343.jpg",
+"id": 97060,
+"same": [
+97060
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Team Magma's Aggron",
+"number": "14/34",
+"set": "Double Crisis",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0427,
+"finger": false,
+"blur": 1.4
+}
+},
+{
+"photo": "p0344.jpg",
+"id": 241676,
+"same": [
+241676
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Volcarona",
+"number": "024/198",
+"set": "SWSH06: Chilling Reign",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.44
+}
+},
+{
+"photo": "p0345.jpg",
+"id": 566447,
+"same": [
+566447
+],
+"kind": "ja",
+"level": "normal",
+"language": "ja",
+"name": "Exeggcute",
+"number": "102/165",
+"set": "SV2a: Pokemon Card 151",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.6
+}
+},
+{
+"photo": "p0346.jpg",
+"id": 486330,
+"same": [
+486330
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "White Out",
+"number": "ST06-016",
+"set": "ST-06: Starter Deck 6 Absolute Justice",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 1.02
+}
+},
+{
+"photo": "p0347.jpg",
+"id": 716667,
+"same": [
+716667
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Ramba (Ace Deck)",
+"number": "OP16-016",
+"set": "SD01: Set Sail Deck Set",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.36
+}
+},
+{
+"photo": "p0348.jpg",
+"id": 696049,
+"same": [
+696049
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Younger Brother Marine",
+"number": "OP16-062",
+"set": "OP16: The Time of Battle",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0224,
+"finger": false,
+"blur": 0.32
+}
+},
+{
+"photo": "p0349.jpg",
+"id": 573225,
+"same": [
+573225
+],
+"kind": "ja",
+"level": "hard",
+"language": "ja",
+"name": "Arcanine",
+"number": "010/060",
+"set": "SM1S: Collection Sun",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": true,
+"blur": 1.17
+}
+},
+{
+"photo": "p0350.jpg",
+"id": 614991,
+"same": [
+614991
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Lillie's Clefairy ex",
+"number": "115/100",
+"set": "SV9: Battle Partners",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.11
+}
+},
+{
+"photo": "p0351.jpg",
+"id": 86605,
+"same": [
+86605
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Lanturn",
+"number": "40/115",
+"set": "EX Unseen Forces",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0212,
+"finger": false,
+"blur": 0.51
+}
+},
+{
+"photo": "p0352.jpg",
+"id": 573816,
+"same": [
+573816
+],
+"kind": "ja",
+"level": "hard",
+"language": "ja",
+"name": "Murkrow",
+"number": "035/049",
+"set": "SM2+: Facing a New Trial",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.1247,
+"finger": true,
+"blur": 1.4
+}
+},
+{
+"photo": "p0353.jpg",
+"id": 568757,
+"same": [
+568757
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Spinarak",
+"number": "051/100",
+"set": "S3: Infinity Zone",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.18
+}
+},
+{
+"photo": "p0354.jpg",
+"id": 648105,
+"same": [
+648105
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Buggy (Seven Warlords of the Sea Binder Set)",
+"number": "ST17-003",
+"set": "One Piece Promotion Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.54
+}
+},
+{
+"photo": "p0355.jpg",
+"id": 86937,
+"same": [
+86937
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Luvdisc",
+"number": "35/127",
+"set": "Platinum",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": true,
+"blur": 0.67
+}
+},
+{
+"photo": "p0356.jpg",
+"id": 83653,
+"same": [
+83653
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Articuno",
+"number": "32/113",
+"set": "Legendary Treasures",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.35
+}
+},
+{
+"photo": "p0357.jpg",
+"id": 686284,
+"same": [
+686284
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Hack (Regional Participation Pack 2026 Vol.1)",
+"number": "OP12-089",
+"set": "One Piece Promotion Cards",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0341,
+"finger": false,
+"blur": 0.5
+}
+},
+{
+"photo": "p0358.jpg",
+"id": 609454,
+"same": [
+609454
+],
+"kind": "ja",
+"level": "hard",
+"language": "ja",
+"name": "Torterra",
+"number": "004/010",
+"set": "Battle Starter Deck (Torterra)",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0555,
+"finger": false,
+"blur": 0.49
+}
+},
+{
+"photo": "p0359.jpg",
+"id": 653858,
+"same": [
+653858
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Boa Hancock (Alternate Art)",
+"number": "PRB02-017",
+"set": "PRB02: Premium Booster -The Best- Vol. 2",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.16
+}
+},
+{
+"photo": "p0360.jpg",
+"id": 596939,
+"same": [
+596939
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Lucky.Roux",
+"number": "OP09-015",
+"set": "OP09: Emperors in the New World",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0136,
+"finger": false,
+"blur": 0.94
+}
+},
+{
+"photo": "p0361.jpg",
+"id": 709135,
+"same": [
+709135
+],
+"kind": "ja",
+"level": "hard",
+"language": "ja",
+"name": "Morpeko",
+"number": "008/019",
+"set": "MEZ: Starter Set ex Zoroark ex",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0532,
+"finger": true,
+"blur": 1.62
+}
+},
+{
+"photo": "p0362.jpg",
+"id": 611357,
+"same": [
+611357
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Golbat",
+"number": "004/086",
+"set": "Holon Research Tower",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.22
+}
+},
+{
+"photo": "p0363.jpg",
+"id": 201163,
+"same": [
+201163
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Kricketot",
+"number": "13/236",
+"set": "SM - Cosmic Eclipse",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.1203,
+"finger": false,
+"blur": 0.39
+}
+},
+{
+"photo": "p0364.jpg",
+"id": 523791,
+"same": [
+523791
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Garbodor",
+"number": "117/182",
+"set": "SV04: Paradox Rift",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.0962,
+"finger": false,
+"blur": 1.27
+}
+},
+{
+"photo": "p0365.jpg",
+"id": 86538,
+"same": [
+86538
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Krokorok",
+"number": "65/108",
+"set": "Dark Explorers",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.45
+}
+},
+{
+"photo": "p0366.jpg",
+"id": 97055,
+"same": [
+97055
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Team Aqua's Seviper",
+"number": "9/34",
+"set": "Double Crisis",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0059,
+"finger": false,
+"blur": 0.61
+}
+},
+{
+"photo": "p0367.jpg",
+"id": 636384,
+"same": [
+636384
+],
+"kind": "ja",
+"level": "hard",
+"language": "ja",
+"name": "Cryogonal",
+"number": "030/086",
+"set": "SV11B: Black Bolt",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0898,
+"finger": false,
+"blur": 1.44
+}
+},
+{
+"photo": "p0368.jpg",
+"id": 684429,
+"same": [
+684429
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Gastly",
+"number": "048/088",
+"set": "ME03: Perfect Order",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.15
+}
+},
+{
+"photo": "p0369.jpg",
+"id": 85905,
+"same": [
+85905
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Grimer",
+"number": "57/82",
+"set": "Team Rocket",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.57
+}
+},
+{
+"photo": "p0370.jpg",
+"id": 656177,
+"same": [
+656177
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Jinbe - P-063 (Reprint)",
+"number": "P-063",
+"set": "PRB02: Premium Booster -The Best- Vol. 2",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.1486,
+"finger": false,
+"blur": 1.27
+}
+},
+{
+"photo": "p0371.jpg",
+"id": 573508,
+"same": [
+573508
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Porygon2",
+"number": "043/051",
+"set": "SM3N: Darkness that Consumes Light",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.23
+}
+},
+{
+"photo": "p0372.jpg",
+"id": 157752,
+"same": [
+157752
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Super Boost Energy Prism Star",
+"number": "136/156",
+"set": "SM - Ultra Prism",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.38
+}
+},
+{
+"photo": "p0373.jpg",
+"id": 643780,
+"same": [
+643780
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Jango",
+"number": "OP12-045",
+"set": "OP12: Legacy of the Master",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0796,
+"finger": false,
+"blur": 1.26
+}
+},
+{
+"photo": "p0374.jpg",
+"id": 712623,
+"same": [
+712623
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "There's No Authority in the World That Lasts Forever!!!",
+"number": "OP17-055",
+"set": "OP17: The World's Strongest Warriors",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.38
+}
+},
+{
+"photo": "p0375.jpg",
+"id": 672759,
+"same": [
+672759
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Jewelry Bonney",
+"number": "EB03-017",
+"set": "EB03: Extra Booster One Piece Heroines Edition",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.01,
+"finger": false,
+"blur": 0.54
+}
+},
+{
+"photo": "p0376.jpg",
+"id": 568708,
+"same": [
+568708
+],
+"kind": "ja",
+"level": "hard",
+"language": "ja",
+"name": "Carnivine",
+"number": "003/100",
+"set": "S3: Infinity Zone",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.1258,
+"finger": true,
+"blur": 0.6
+}
+},
+{
+"photo": "p0377.jpg",
+"id": 516741,
+"same": [
+516741
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Roronoa Zoro",
+"number": "OP04-015",
+"set": "OP04: Kingdoms of Intrigue",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.13
+}
+},
+{
+"photo": "p0378.jpg",
+"id": 574340,
+"same": [
+574340
+],
+"kind": "ja",
+"level": "normal",
+"language": "ja",
+"name": "Multi Switch",
+"number": "095/114",
+"set": "SM4+: GX Battle Boost",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0265,
+"finger": false,
+"blur": 0.8
+}
+},
+{
+"photo": "p0379.jpg",
+"id": 681982,
+"same": [
+681982
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Luffy Is the Man Who Will Become the King of Pirates!!! (Japanese Version 3rd Anniversary Set)",
+"number": "OP12-039",
+"set": "One Piece Promotion Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 1.76
+}
+},
+{
+"photo": "p0380.jpg",
+"id": 599274,
+"same": [
+599274
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Hawlucha",
+"number": "058/131",
+"set": "smH: GX Starter Decks",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.32
+}
+},
+{
+"photo": "p0381.jpg",
+"id": 86873,
+"same": [
+86873
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Lucario",
+"number": "6/130",
+"set": "Diamond and Pearl",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.85
+}
+},
+{
+"photo": "p0382.jpg",
+"id": 541074,
+"same": [
+541074
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Black Bug",
+"number": "OP06-077",
+"set": "OP06: Wings of the Captain",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.1408,
+"finger": false,
+"blur": 0.89
+}
+},
+{
+"photo": "p0383.jpg",
+"id": 525683,
+"same": [
+525683
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Basil Hawkins (CS 2023 Top Players Pack)",
+"number": "ST02-010",
+"set": "One Piece Promotion Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.1
+}
+},
+{
+"photo": "p0384.jpg",
+"id": 569209,
+"same": [
+569209
+],
+"kind": "ja",
+"level": "normal",
+"language": "ja",
+"name": "Liepard V",
+"number": "077/070",
+"set": "S6H: Silver Lance",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0038,
+"finger": false,
+"blur": 0.89
+}
+},
+{
+"photo": "p0385.jpg",
+"id": 612269,
+"same": [
+612269
+],
+"kind": "ja",
+"level": "hard",
+"language": "ja",
+"name": "Boost Energy",
+"number": "082/082",
+"set": "Clash of the Blue Sky",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": true,
+"blur": 1.74
+}
+},
+{
+"photo": "p0386.jpg",
+"id": 546670,
+"same": [
+546670
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Charlotte Amande (Premium Card Collection -Best Selection Vol. 1-)",
+"number": "OP04-105",
+"set": "One Piece Promotion Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.39
+}
+},
+{
+"photo": "p0387.jpg",
+"id": 101487,
+"same": [
+101487
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Porygon2",
+"number": "65/98",
+"set": "XY - Ancient Origins",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.37
+}
+},
+{
+"photo": "p0388.jpg",
+"id": 714558,
+"same": [
+714558
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Speed",
+"number": "EB05-035",
+"set": "EB05: Extra Booster One Piece Heroines Edition Vol. 2",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.88
+}
+},
+{
+"photo": "p0389.jpg",
+"id": 90092,
+"same": [
+90092
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Tympole",
+"number": "40/113",
+"set": "Legendary Treasures",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.4
+}
+},
+{
+"photo": "p0390.jpg",
+"id": 695325,
+"same": [
+695325
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Charlotte Katakuri (SP)",
+"number": "OP11-067",
+"set": "OP16: The Time of Battle",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.46
+}
+},
+{
+"photo": "p0391.jpg",
+"id": 662246,
+"same": [
+662246
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Zigzagoon",
+"number": "081/094",
+"set": "ME02: Phantasmal Flames",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0643,
+"finger": false,
+"blur": 0.79
+}
+},
+{
+"photo": "p0392.jpg",
+"id": 643833,
+"same": [
+643833
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Hack",
+"number": "OP12-089",
+"set": "OP12: Legacy of the Master",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.35
+}
+},
+{
+"photo": "p0393.jpg",
+"id": 87898,
+"same": [
+87898
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Pachirisu",
+"number": "004/017",
+"set": "POP Series 6",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.0391,
+"finger": false,
+"blur": 0.88
+}
+},
+{
+"photo": "p0394.jpg",
+"id": 552085,
+"same": [
+552085
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Kalifa",
+"number": "OP07-081",
+"set": "OP07: 500 Years in the Future Release Event Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.1602,
+"finger": true,
+"blur": 1.3
+}
+},
+{
+"photo": "p0395.jpg",
+"id": 543607,
+"same": [
+543607
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Emporio.Ivankov",
+"number": "ST13-005",
+"set": "ST-13: Ultra Deck The Three Brothers",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.28
+}
+},
+{
+"photo": "p0396.jpg",
+"id": 599269,
+"same": [
+599269
+],
+"kind": "ja",
+"level": "normal",
+"language": "ja",
+"name": "Gligar",
+"number": "053/131",
+"set": "smH: GX Starter Decks",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0121,
+"finger": false,
+"blur": 0.85
+}
+},
+{
+"photo": "p0397.jpg",
+"id": 539285,
+"same": [
+539285
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Uta (Alternate Art)",
+"number": "OP06-001",
+"set": "OP06: Wings of the Captain",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.1004,
+"finger": false,
+"blur": 1.05
+}
+},
+{
+"photo": "p0398.jpg",
+"id": 608781,
+"same": [
+608781
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Rhyperior E4",
+"number": "008/018",
+"set": "Infernape vs Gallade SP Deck Kit (Infernape)",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.14
+}
+},
+{
+"photo": "p0399.jpg",
+"id": 643773,
+"same": [
+643773
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Kuzan (040) (Alternate Art)",
+"number": "OP12-040",
+"set": "OP12: Legacy of the Master",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.58
+}
+},
+{
+"photo": "p0400.jpg",
+"id": 241740,
+"same": [
+241740
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Shadow Rider Calyrex VMAX (Alternate Art Secret)",
+"number": "205/198",
+"set": "SWSH06: Chilling Reign",
+"turned": true,
+"printings": 1,
+"truth": {
+"glare": 0.1773,
+"finger": false,
+"blur": 1.04
+}
+},
+{
+"photo": "p0401.jpg",
+"id": 542931,
+"same": [
+542931
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Eri",
+"number": "210/162",
+"set": "SV05: Temporal Forces",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.33
+}
+},
+{
+"photo": "p0402.jpg",
+"id": 86010,
+"same": [
+86010
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Hariyama",
+"number": "8/109",
+"set": "EX Ruby and Sapphire",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0384,
+"finger": false,
+"blur": 0.38
+}
+},
+{
+"photo": "p0403.jpg",
+"id": 528660,
+"same": [
+528660
+],
+"kind": "op",
+"level": "hard",
+"language": "en",
+"name": "Enel (098)",
+"number": "OP05-098",
+"set": "OP05: Awakening of the New Era",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.82
+}
+},
+{
+"photo": "p0404.jpg",
+"id": 570752,
+"same": [
+570752
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Gallade V",
+"number": "089/071",
+"set": "S10a: Dark Phantasma",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.35
+}
+},
+{
+"photo": "p0405.jpg",
+"id": 232490,
+"same": [
+232490
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Trapinch",
+"number": "040/072",
+"set": "Shining Fates",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.056,
+"finger": false,
+"blur": 0.61
+}
+},
+{
+"photo": "p0406.jpg",
+"id": 578863,
+"same": [
+578863,
+599738
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Basic Fire Energy - 010",
+"number": "010",
+"set": "SVE: Scarlet & Violet Energies",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.1709,
+"finger": true,
+"blur": 1.63
+}
+},
+{
+"photo": "p0407.jpg",
+"id": 477050,
+"same": [
+477050
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Hisuian Zoroark VSTAR",
+"number": "GG56/GG70",
+"set": "SWSH: Crown Zenith: Galarian Gallery",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.38
+}
+},
+{
+"photo": "p0408.jpg",
+"id": 629123,
+"same": [
+629123
+],
+"kind": "op",
+"level": "normal",
+"language": "en",
+"name": "Vista",
+"number": "EB02-027",
+"set": "EB02: Extra Booster Anime 25th Collection",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.96
+}
+},
+{
+"photo": "p0409.jpg",
+"id": 101434,
+"same": [
+101434
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Combee",
+"number": "9/98",
+"set": "XY - Ancient Origins",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0463,
+"finger": true,
+"blur": 1.54
+}
+},
+{
+"photo": "p0410.jpg",
+"id": 671839,
+"same": [
+671839
+],
+"kind": "op",
+"level": "clear",
+"language": "en",
+"name": "Miss.MerryChristmas(Drophy)",
+"number": "OP14-088",
+"set": "OP14-EB04: The Azure Sea's Seven Release Event Cards",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.27
+}
+},
+{
+"photo": "p0411.jpg",
+"id": 684404,
+"same": [
+684404
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Fletchinder",
+"number": "013/088",
+"set": "ME03: Perfect Order",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0441,
+"finger": false,
+"blur": 0.62
+}
+},
+{
+"photo": "p0412.jpg",
+"id": 45124,
+"same": [
+45124
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Venomoth (13)",
+"number": "13/64",
+"set": "Jungle",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": true,
+"blur": 1.33
+}
+},
+{
+"photo": "p0413.jpg",
+"id": 94676,
+"same": [
+94676
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Trick Coin",
+"number": "108/119",
+"set": "XY - Phantom Forces",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.44
+}
+},
+{
+"photo": "p0414.jpg",
+"id": 272488,
+"same": [
+272488
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Shadow Rider Calyrex V",
+"number": "TG17/TG30",
+"set": "SWSH10: Astral Radiance Trainer Gallery",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.49
+}
+},
+{
+"photo": "p0415.jpg",
+"id": 572100,
+"same": [
+572100
+],
+"kind": "ja",
+"level": "hard",
+"language": "ja",
+"name": "Bronzong",
+"number": "041/066",
+"set": "SM5S: Ultra Sun",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0472,
+"finger": true,
+"blur": 0.83
+}
+},
+{
+"photo": "p0416.jpg",
+"id": 578866,
+"same": [
+578866,
+599741
+],
+"kind": "en",
+"level": "clear",
+"language": "en",
+"name": "Basic Lightning Energy - 012",
+"number": "012",
+"set": "SVE: Scarlet & Violet Energies",
+"turned": false,
+"printings": 2,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.17
+}
+},
+{
+"photo": "p0417.jpg",
+"id": 121135,
+"same": [
+121135
+],
+"kind": "en",
+"level": "normal",
+"language": "en",
+"name": "Drifloon",
+"number": "46/114",
+"set": "XY - Steam Siege",
+"turned": true,
+"printings": 2,
+"truth": {
+"glare": 0.0373,
+"finger": false,
+"blur": 0.95
+}
+},
+{
+"photo": "p0418.jpg",
+"id": 92241,
+"same": [
+92241
+],
+"kind": "en",
+"level": "hard",
+"language": "en",
+"name": "Hawlucha EX",
+"number": "64/111",
+"set": "XY - Furious Fists",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0494,
+"finger": true,
+"blur": 0.69
+}
+},
+{
+"photo": "p0419.jpg",
+"id": 622575,
+"same": [
+622575
+],
+"kind": "ja",
+"level": "clear",
+"language": "ja",
+"name": "Whitney's Persian",
+"number": "016/141",
+"set": "Pokemon VS",
+"turned": false,
+"printings": 1,
+"truth": {
+"glare": 0.0,
+"finger": false,
+"blur": 0.24
+}
+}
+]
