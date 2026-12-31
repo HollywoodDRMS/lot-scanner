@@ -76,7 +76,7 @@ def example(card, rnd):
     # glare hides the print once it's more than about half
     hide = np.clip((glare - 0.35) / 0.3, 0, 1)
     cells = [m.reshape(ROWS, H // ROWS, COLS, W // COLS).mean((1, 3)) for m in (hide, over)]
-    return c, np.stack(cells).astype(np.float32)
+    return c, np.clip(np.stack(cells), 0, 1).astype(np.float32)
 
 
 def network():
@@ -139,6 +139,7 @@ def train(root, out):
     torch.manual_seed(1)
     net, batch, steps = network(), 64, 5200
     print(sum(p.numel() for p in net.parameters()), "numbers in the network")
+    export(network().eval(), out)     # stop now, not after an hour, if it can't be turned into an iPhone network
     opt = torch.optim.AdamW(net.parameters(), 3e-3, weight_decay=1e-3)
     plan = torch.optim.lr_scheduler.OneCycleLR(opt, 3e-3, total_steps=steps)
     rnd, started = np.random.default_rng(5), time.time()
@@ -174,7 +175,12 @@ def train(root, out):
                         "photos without it, wrongly flagged": round(float((said[clean].sum((1, 2)) >= 2).mean()), 3)}
     print(json.dumps(report, indent=1))
     json.dump(report, open(os.path.join(out, "check.json"), "w"), indent=1)
+    export(net, out)
 
+
+def export(net, out):
+    """The network for the iPhone"""
+    import torch
     import coremltools as ct
     sample = torch.rand(1, 3, H, W) * 255
     m = ct.convert(torch.jit.trace(net, sample), inputs=[ct.ImageType(name="image", shape=(1, 3, H, W), color_layout=ct.colorlayout.RGB)],

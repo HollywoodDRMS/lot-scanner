@@ -117,26 +117,27 @@ final class CardVision {
         try? data.write(to: CardVision.cacheFile, options: .atomic)
     }
 
-    /// The fingerprint of a flat picture of one card (the right way up)
-    func fingerprint(_ cg: CGImage) -> [Float]? {
-        guard let model else { return nil }
+    /// A picture in the size a network needs
+    static func pixels(_ cg: CGImage, _ w: Int, _ h: Int) -> CVPixelBuffer? {
         var buffer: CVPixelBuffer?
         let options = [kCVPixelBufferCGImageCompatibilityKey: true, kCVPixelBufferCGBitmapContextCompatibilityKey: true] as CFDictionary
-        CVPixelBufferCreate(kCFAllocatorDefault, CardVision.width, CardVision.height, kCVPixelFormatType_32BGRA, options, &buffer)
-        guard let buffer else { return nil }
+        CVPixelBufferCreate(kCFAllocatorDefault, w, h, kCVPixelFormatType_32BGRA, options, &buffer)
+        guard let buffer, let space = CGColorSpace(name: CGColorSpace.sRGB) else { return nil }
         CVPixelBufferLockBaseAddress(buffer, [])
-        let drawn: Bool = {
-            guard let ctx = CGContext(data: CVPixelBufferGetBaseAddress(buffer), width: CardVision.width, height: CardVision.height,
-                                      bitsPerComponent: 8, bytesPerRow: CVPixelBufferGetBytesPerRow(buffer),
-                                      space: CGColorSpace(name: CGColorSpace.sRGB)!,
-                                      bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)
-            else { return false }
-            ctx.interpolationQuality = .high
-            ctx.draw(cg, in: CGRect(x: 0, y: 0, width: CardVision.width, height: CardVision.height))
-            return true
-        }()
-        CVPixelBufferUnlockBaseAddress(buffer, [])
-        guard drawn, let input = try? MLDictionaryFeatureProvider(dictionary: ["image": MLFeatureValue(pixelBuffer: buffer)]),
+        defer { CVPixelBufferUnlockBaseAddress(buffer, []) }
+        guard let ctx = CGContext(data: CVPixelBufferGetBaseAddress(buffer), width: w, height: h, bitsPerComponent: 8,
+                                  bytesPerRow: CVPixelBufferGetBytesPerRow(buffer), space: space,
+                                  bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)
+        else { return nil }
+        ctx.interpolationQuality = .high
+        ctx.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
+        return buffer
+    }
+
+    /// The fingerprint of a flat picture of one card (the right way up)
+    func fingerprint(_ cg: CGImage) -> [Float]? {
+        guard let model, let buffer = CardVision.pixels(cg, CardVision.width, CardVision.height),
+              let input = try? MLDictionaryFeatureProvider(dictionary: ["image": MLFeatureValue(pixelBuffer: buffer)]),
               let output = try? model.prediction(from: input),
               let array = output.featureValue(for: "fingerprint")?.multiArrayValue else { return nil }
         var v = (0..<array.count).map { array[$0].floatValue }

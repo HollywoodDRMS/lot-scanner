@@ -52,6 +52,7 @@ jobs:
           cp data/catalog.json Resources/catalog.json
           git clone -q --depth 1 -b vision "https://github.com/${{ github.repository }}" /tmp/vision
           cp /tmp/vision/pictures.bin Resources/ && unzip -q /tmp/vision/CardVision.mlpackage.zip -d Resources/
+          unzip -q /tmp/vision/CardCheck.mlpackage.zip -d Resources/
           brew install xcodegen >/dev/null && xcodegen generate
           set -o pipefail
           xcodebuild -project LotScanner.xcodeproj -scheme LotScanner -configuration Release -sdk iphonesimulator \

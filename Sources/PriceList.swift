@@ -293,6 +293,8 @@ struct CardText: Codable, Hashable {
     var year: Int?
     /// "1st Edition" was read on the card
     var firstEdition: Bool?
+    /// Only a piece of the number could be read: "/102" or "OP18-"
+    var part: String?
 
     static func hasJapanese(_ s: String) -> Bool {
         s.unicodeScalars.contains { (0x3040...0x30FF).contains($0.value) || (0x4E00...0x9FFF).contains($0.value) }
@@ -371,6 +373,20 @@ struct CardText: Codable, Hashable {
                 let letters = ["0P": "OP", "QP": "OP", "5T": "ST", "E8": "EB", "PR8": "PRB"]
                 let read = ns.substring(with: m.range(at: 1))
                 return CardNumber(number: (letters[read] ?? read) + set + "-" + last, total: "")
+            }
+        }
+        return nil
+    }
+
+    /// A piece of a number, when the rest is hidden: "/102" (the set's size) or "OP18-" (the One Piece set)
+    static func findPartOfNumber(in lines: [String]) -> String? {
+        for line in lines {
+            let t = line.uppercased()
+            if let r = t.range(of: #"(?<![A-Z0-9])(OP|ST|EB|PRB)[0-9]{2} ?-"#, options: .regularExpression) {
+                return t[r].filter { $0 != " " }
+            }
+            if let r = t.range(of: #"(?<![0-9])/ ?[0-9]{2,3}(?![0-9])"#, options: .regularExpression), let n = Int(t[r].filter(\.isNumber)), n >= 10 {
+                return "/\(n)"
             }
         }
         return nil

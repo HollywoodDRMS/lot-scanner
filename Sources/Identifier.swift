@@ -78,7 +78,7 @@ enum Identifier {
     ///   - likeness: how alike the picture is to each card in `pictures` (nil when picture matching isn't available)
     ///   - languageKnown: the text was checked for Japanese writing
     static func identify(_ input: CardText, likeness: [Float]?, pictures: CardVision.Index?, index: CardIndex,
-                         languageKnown: Bool) -> MatchResult {
+                         languageKnown: Bool, hidden: HiddenMap? = nil) -> MatchResult {
         var text = input
         if text.japanese, let english = index.englishName(text.name) { text.name = english }
         let numbers = text.numbers ?? (text.number.map { [$0] } ?? [])
@@ -119,7 +119,17 @@ enum Identifier {
                 s.picture = Double(likeness[row] - top)
             }
             s.number = numbers.map { compare($0, c) }.max() ?? 0
+            if numbers.isEmpty, let part = text.part {
+                // half a number: it can only speak for a card, not against one
+                let real = CardText.catalogNumber(c.number)
+                if part.hasPrefix("/") ? real.total == String(part.dropFirst()) : real.number.hasPrefix(part) { s.number = 0.5 }
+            }
             if !text.name.isEmpty { s.name = CardText.nameScore(text.name, c.name) }
+            if let hidden {
+                // a number or name that's partly hidden is easily misread, so a wrong one says nothing
+                if s.number < 0, hidden.hides(.number, on: c) { s.number = 0 }
+                if s.name >= 0, s.name < 0.6, hidden.hides(.name, on: c) { s.name = -1 }
+            }
             if text.hp > 0, c.hp > 0 { s.hp = text.hp == c.hp ? 1 : -1 }
             if let code = text.setCode, !c.set.code.isEmpty || !c.set.abbreviation.isEmpty {
                 s.set = c.set.code == code || c.set.abbreviation.uppercased() == code ? 1 : -1

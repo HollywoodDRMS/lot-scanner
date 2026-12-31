@@ -93,6 +93,7 @@ jobs:
           git clone -q --depth 1 -b vision "https://github.com/${{ github.repository }}" /tmp/vision && {
             cp /tmp/vision/pictures.bin Resources/
             unzip -q /tmp/vision/CardVision.mlpackage.zip -d Resources/
+            [ -f /tmp/vision/CardCheck.mlpackage.zip ] && unzip -q /tmp/vision/CardCheck.mlpackage.zip -d Resources/
           } || echo "::warning::no fingerprints yet"
           ls -la Resources data/TestLots || true
 

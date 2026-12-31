@@ -15,6 +15,8 @@ struct LiveTrack: Identifiable {
     var reads: [Int] = []
     var added = false
     var found: FoundCard?
+    /// What earlier frames read off this card
+    var read: CardText?
 }
 
 /// Runs the camera (or, on the test iPhone, slides across a test photo) and reads cards as they appear
@@ -32,6 +34,9 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
     @Published private(set) var frameSize = CGSize(width: 9, height: 16)
     @Published private(set) var fakeFrame: UIImage?
     @Published private(set) var message: String?
+    /// What to do about glare, blur, a finger in the way...
+    @Published private(set) var tip: String?
+    private var tipAt = Date.distantPast
 
     /// Called on the main thread for each card to add
     var onAdd: ((FoundCard) -> Void)?
@@ -179,9 +184,9 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
         reading = true
         state[k].lastRead = now
         let trackID = state[k].id
-        let index = self.index
+        let index = self.index, before = state[k].read
         readQueue.async {
-            let found = CardReader.readCard(ci, q, index: index)
+            let found = CardReader.readCard(ci, q, index: index, before: before)
             self.queue.async {
                 self.reading = false
                 if let found { self.apply(found, to: trackID) }
@@ -196,6 +201,9 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
         state[k].found = found
         state[k].card = found.match.card
         state[k].confidence = found.match.confidence
+        // glare moves when the card or phone moves, so remember what could be read before
+        if state[k].read == nil || found.text.number != nil { state[k].read = found.text }
+        show(found)
         guard let id = found.match.card?.id else { return }
         state[k].reads.append(id)
         // add when it's sure, or when two reads in a row agree
@@ -216,6 +224,16 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
         add(found)
     }
 
+    /// Only while a card isn't sure yet: a card that was read fine needs no advice
+    private func show(_ found: FoundCard) {
+        let now = Date()
+        let new = found.match.confidence == .sure ? nil : found.problems?.tip
+        // keep it up long enough to read
+        guard new != nil || now.timeIntervalSince(tipAt) > 2.5 else { return }
+        if new != nil { tipAt = now }
+        DispatchQueue.main.async { if self.tip != new { self.tip = new } }
+    }
+
     /// One-by-one mode: one card under the camera; add it when it's read the same twice,
     /// unless it's the same card as last time and the camera never saw an empty table in between
     private func processStack(_ ci: CIImage, _ q: CardReader.Quad?, now: Date) {
@@ -234,6 +252,7 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
             track.found = found
             track.card = found.match.card
             track.confidence = found.match.confidence
+            show(found)
             let id = found.match.chance >= 0.6 ? found.match.card?.id : nil
             let stable = id != nil && id == stackCandidate
             stackCandidate = id
@@ -342,12 +361,19 @@ struct LiveScanView: View {
 
     private var bottomPanel: some View {
         VStack(spacing: 10) {
-            Text(engine.mode == .table
-                 ? "Move slowly over the cards. Each one is added once, with a beep."
-                 : "Hold still over one card at a time and swap cards. It beeps as each is added.")
-                .font(.system(size: 13))
-                .multilineTextAlignment(.center)
-                .foregroundStyle(Color.white.opacity(0.85))
+            Group {
+                if let tip = engine.tip {
+                    Label(tip, systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.warn)
+                } else {
+                    Text(engine.mode == .table
+                         ? "Move slowly over the cards. Each one is added once, with a beep."
+                         : "Hold still over one card at a time and swap cards. It beeps as each is added.")
+                        .foregroundStyle(Color.white.opacity(0.85))
+                }
+            }
+            .font(.system(size: 13))
+            .multilineTextAlignment(.center)
+            .frame(minHeight: 34)
             HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("\(addedIDs.count) added · \(money(addedValue))")
@@ -420,7 +446,7 @@ private struct TrackOutline: View {
                     Text(card.name).font(.system(size: 11, weight: .bold)).lineLimit(1)
                     Text(card.price(nil).map { money($0.price) } ?? "–").font(.system(size: 13, weight: .heavy))
                 } else {
-                    Text("Reading…").font(.system(size: 11, weight: .bold))
+                    Text(track.found?.problems?.short ?? "Reading…").font(.system(size: 11, weight: .bold))
                 }
             }
             .padding(.horizontal, 6).padding(.vertical, 3)

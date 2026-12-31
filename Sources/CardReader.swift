@@ -12,6 +12,8 @@ struct FoundCard {
     let text: CardText
     let match: MatchResult
     let centering: Centering?
+    /// Glare, blur, a finger... and what it hides
+    var problems: PhotoProblems?
 }
 
 /// Finds every card in a picture and works out which one it is, all on the phone:
@@ -113,15 +115,23 @@ enum CardReader {
     }
 
     /// One card at one spot in the picture: straighten it, compare its picture, read it, and decide which card it is
-    static func readCard(_ ci: CIImage, _ q: Quad, index: CardIndex) -> FoundCard? {
+    /// - Parameter before: what an earlier camera frame read off the same card, for when glare or a finger hides it now
+    static func readCard(_ ci: CIImage, _ q: Quad, index: CardIndex, before: CardText? = nil) -> FoundCard? {
         guard let flat = flatten(ci, q) else { return nil }
         let corners = [q.topLeft, q.topRight, q.bottomRight, q.bottomLeft].map { CGPoint(x: $0.x, y: 1 - $0.y) }
         let vision = CardVision.shared
-        guard vision.ready, let pictures = vision.index, let look = bestLook(ci, q, flat, pictures) else {
+        guard vision.ready, let pictures = vision.index, var look = bestLook(ci, q, flat, pictures) else {
             return readTextOnly(flat, corners: corners, index: index)
+        }
+        // hidden spots: compare again without them, and keep that when it fits a card better
+        let hidden = PhotoCheck.map(look.image)
+        if let hidden, hidden.share > 0.03, let clean = PhotoCheck.paintOver(look.image, hidden), let print = vision.fingerprint(clean) {
+            let likeness = pictures.compare(print), top = likeness.max() ?? 0
+            if top > look.top { look = Look(image: look.image, likeness: likeness, top: top) }
         }
         var (text, _) = readText(look.image, languages: ["en-US"], anyTurn: true)
         sharpenNumber(&text, look.image)
+        if text.name.isEmpty { sharpenName(&text, look.image) }
         // which language? Only worth the time when the picture could be either, or nothing English was read
         let close = look.likeness.indices.sorted { look.likeness[$0] > look.likeness[$1] }.prefix(8)
             .compactMap { index.card(pictures.ids[$0]) }
@@ -142,9 +152,21 @@ enum CardReader {
                 if text.year == nil { text.year = english.year }
             }
         }
-        let match = Identifier.identify(text, likeness: look.likeness, pictures: pictures, index: index, languageKnown: languageKnown)
+        if let before {
+            if text.number == nil, let n = before.number {
+                text.number = n
+                text.numbers = before.numbers
+            }
+            if text.name.isEmpty, before.japanese == text.japanese { text.name = before.name }
+        }
+        if text.number == nil { text.part = CardText.findPartOfNumber(in: text.lines) }
+        let match = Identifier.identify(text, likeness: look.likeness, pictures: pictures, index: index, languageKnown: languageKnown, hidden: hidden)
+        let problems = PhotoCheck.problems(look.image, map: hidden, text: text, card: match.confidence == .none ? nil : match.card,
+                                           corners: corners, photo: ci.extent.size)
+        // the borders can only be measured when all of them show
+        let bordersShow = !problems.cutOff && (hidden?.covered.contains { $0 > 0.5 } ?? false) == false
         return FoundCard(corners: corners, crop: UIImage(cgImage: look.image), text: text, match: match,
-                         centering: Centering.measure(look.image))
+                         centering: bordersShow ? Centering.measure(look.image) : nil, problems: problems.any ? problems : nil)
     }
 
     /// The biggest card in a photo, flattened and upright (any side of it)
@@ -205,6 +227,28 @@ enum CardReader {
             }
         }
         return best.0
+    }
+
+    /// Reads the place where the name is again, bigger and with more contrast (the top, or near the bottom on One Piece cards)
+    private static func sharpenName(_ text: inout CardText, _ cg: CGImage) {
+        let onePiece = text.number?.number.contains("-") == true
+        let h = CGFloat(cg.height), w = CGFloat(cg.width)
+        guard let strip = cg.cropping(to: CGRect(x: 0, y: h * (onePiece ? 0.86 : 0.02), width: w, height: h * 0.1).integral) else { return }
+        let scale = CIFilter.lanczosScaleTransform()
+        scale.inputImage = CIImage(cgImage: strip)
+        scale.scale = 2
+        scale.aspectRatio = 1
+        guard let bigger = scale.outputImage, let strong = contrast(bigger), let big = context.createCGImage(strong, from: strong.extent) else { return }
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = .accurate
+        request.usesLanguageCorrection = false
+        try? VNImageRequestHandler(cgImage: big, options: [:]).perform([request])
+        let lines: [Line] = (request.results ?? []).compactMap { r in
+            r.topCandidates(1).first.map { Line(text: $0.string, confidence: $0.confidence, box: r.boundingBox) }
+        }
+        text.name = name(from: lines, japanese: false) ?? ""
+        if text.hp == 0, !onePiece { text.hp = CardText.findHP(in: lines.map(\.text)) }
+        text.lines += lines.map(\.text)
     }
 
     /// Reads the bottom of the card again, bigger and with more contrast, where the number is

@@ -72,6 +72,7 @@ struct CardDetailView: View {
                 }
 
                 if card.confidence != .sure { likelyMatches(card, info, ids: liveIDs) }
+                if let p = card.problems, card.checkedByYou != true { photoBox(p, info) }
 
                 if let info {
                     VStack(alignment: .leading, spacing: 4) {
@@ -353,6 +354,34 @@ struct CardDetailView: View {
                     .font(.system(size: 12)).foregroundStyle(Theme.soft).fixedSize(horizontal: false, vertical: true)
             }
         }
+    }
+
+    /// What's wrong with the photo, and what the app filled in from the matched card because of it
+    @ViewBuilder
+    private func photoBox(_ p: PhotoProblems, _ info: CardInfo?) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("About this photo").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.soft)
+            VStack(alignment: .leading, spacing: 6) {
+                if !p.glareOn.isEmpty { Label("Glare on the \(PhotoProblems.words(p.glareOn))", systemImage: "sun.max.fill") }
+                if !p.coveredOn.isEmpty { Label("Something covers the \(PhotoProblems.words(p.coveredOn))", systemImage: "hand.raised.fill") }
+                if p.cutOff { Label("Part of the card is outside the photo", systemImage: "crop") }
+                if p.blurry { Label("Blurry", systemImage: "camera.metering.unknown") }
+                if p.dark { Label("Too dark", systemImage: "moon.fill") }
+                if p.tooFar { Label("Taken from too far away", systemImage: "arrow.up.left.and.arrow.down.right") }
+            }
+            .font(.system(size: 14, weight: .semibold))
+            .foregroundStyle(Theme.warn)
+            if let info, !p.filledIn.isEmpty {
+                Text("Couldn't read the \(PhotoProblems.words(p.filledIn)), so \(p.filledIn.count == 1 ? "it's" : "they're") filled in from the matching card: "
+                     + p.filledIn.map { $0 == .name ? info.name : info.number }.joined(separator: ", ") + ". Check that it's the same on yours.")
+                    .font(.system(size: 13)).foregroundStyle(Theme.soft).fixedSize(horizontal: false, vertical: true)
+            } else if let tip = p.tip {
+                Text(tip).font(.system(size: 13)).foregroundStyle(Theme.soft).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 12).fill(Theme.panel))
     }
 
     @ViewBuilder

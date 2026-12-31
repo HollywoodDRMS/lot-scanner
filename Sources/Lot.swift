@@ -42,6 +42,8 @@ struct LotCard: Identifiable, Codable {
     var checkedByYou: Bool?
     /// What the scanner said at first, when you corrected it
     var firstGuess: Int?
+    /// Glare, blur, a finger... and what it hides
+    var problems: PhotoProblems?
 }
 
 /// One saved lot in the list of lots
@@ -385,6 +387,7 @@ final class LotStore: ObservableObject {
                            corners: found.corners, date: Date(), condition: .nm, centering: found.centering)
         card.chance = match.chance
         card.chances = chances
+        card.problems = found.problems
         // One Piece cards look the same in both languages, so go by the writing on the card
         if found.text.japanese { card.language = "ja" } else if let picked { card.language = picked.set.lang }
         if found.text.firstEdition == true, let first = picked?.prices.first(where: { $0.printing.hasPrefix("1st Edition") }) {
@@ -586,6 +589,8 @@ final class LotStore: ObservableObject {
                 report.append([
                     "options": options, "chance": c.chance ?? 0, "language": language(c), "printingOpen": printingOpen(c),
                     "readNumbers": (c.read.numbers ?? []).map(\.printed), "year": c.read.year ?? 0,
+                    "glareOn": (c.problems?.glareOn ?? []).map(\.rawValue), "coveredOn": (c.problems?.coveredOn ?? []).map(\.rawValue),
+                    "blurry": c.problems?.blurry ?? false, "dark": c.problems?.dark ?? false, "cutOff": c.problems?.cutOff ?? false,
                     "corners": c.corners.map { [Double($0.x), Double($0.y)] },
                     "photo": name, "seconds": Date().timeIntervalSince(started),
                     "readName": c.read.name, "readNumber": c.read.number?.printed ?? "", "readCode": c.read.setCode ?? "",
