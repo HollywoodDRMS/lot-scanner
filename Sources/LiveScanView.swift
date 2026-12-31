@@ -53,6 +53,7 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
     private var patience = 0.6
     private var lastFrame = Date.distantPast
     private var outlinesAt = Date.distantPast
+    private var outlinesTook = 0.0
     /// Test iPhone: how long frames and reads take
     private var times: (frames: [Double], reads: [Double]) = ([], [])
     private var stackLast: Int?
@@ -111,7 +112,8 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
     }
 
     func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
-        guard let pixels = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
+        // 12 looks a second are plenty, and keep the phone cool
+        guard Date().timeIntervalSince(lastFrame) > 0.08, let pixels = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
         // the camera's pictures are sideways; turn them upright for a phone held straight
         let ci = CIImage(cvPixelBuffer: pixels).oriented(.right)
         let upright = ci.transformed(by: CGAffineTransform(translationX: -ci.extent.minX, y: -ci.extent.minY))
@@ -131,18 +133,22 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
         let W = CGFloat(cg.width), H = CGFloat(cg.height)
         let winW = W * 0.62, winH = min(H, winW * 1.3)
         fakeTimer = Timer.scheduledTimer(withTimeInterval: 0.15, repeats: true) { [weak self] _ in
-            guard let self else { return }
+            // like the real camera: a frame that comes while the last one is still being looked at is skipped
+            guard let self, !self.busy else { return }
+            self.busy = true
             let t = min(1, Date().timeIntervalSince(started) / 24)
             let x = (W - winW) * t
             let y = (H - winH) * 0.5
-            guard let piece = cg.cropping(to: CGRect(x: x, y: y, width: winW, height: winH)) else { return }
+            guard let piece = cg.cropping(to: CGRect(x: x, y: y, width: winW, height: winH)) else {
+                self.busy = false
+                return
+            }
             let frame = UIImage(cgImage: piece)
             self.queue.async {
-                guard !self.busy else { return }
-                self.busy = true
                 DispatchQueue.main.async { self.fakeFrame = frame }
                 self.process(CIImage(cgImage: piece))
-                self.busy = false
+                // (only the main thread touches "busy")
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) { self.busy = false }
             }
         }
     }
@@ -154,10 +160,14 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
         let size = ci.extent.size
         patience = max(0.6, min(4, now.timeIntervalSince(lastFrame) * 2.5))
         lastFrame = now
-        // the second finder only looks a few times a second: Apple's is enough to keep following a card
-        let fresh = now.timeIntervalSince(outlinesAt) > 0.25
+        // The second finder looks at most 4 times a second, and never uses more than a tenth of the time: reading cards
+        // matters more, and Apple's finder is enough to keep following one.
+        let fresh = now.timeIntervalSince(outlinesAt) > max(0.25, outlinesTook * 10)
         var quads = CardReader.findCards(ci, minimumSize: mode == .stack ? 0.3 : 0.1, both: fresh)
-        if fresh { outlinesAt = now }
+        if fresh {
+            outlinesAt = Date()
+            outlinesTook = outlinesAt.timeIntervalSince(now)
+        }
         if mode == .stack {
             quads = Array(quads.sorted { $0.box.width * $0.box.height > $1.box.width * $1.box.height }.prefix(1))
             processStack(ci, quads.first, now: now)
