@@ -9,14 +9,14 @@ import zlib
 import numpy as np
 
 FIELDS = ["picture", "noPicture", "numberSame", "numberClose", "numberOtherSet", "numberDifferent", "name", "hpSame", "hpDifferent",
-          "setSame", "setDifferent", "languageSame", "languageDifferent", "yearFits", "yearWrong", "special"]
+          "setSame", "setDifferent", "languageSame", "languageDifferent", "yearFits", "yearWrong", "special", "stampFits", "stampWrong", "stampMissing"]
 
 
 def features(o):
     n = o["number"]
     return [o["picture"] if o["hasPicture"] else 0, 0 if o["hasPicture"] else 1, n == 1, n == 0.5, n == -0.5, n == -1,
             o["name"] - 0.6 if o["name"] >= 0 else 0, o["hp"] > 0, o["hp"] < 0, o["set"] > 0, o["set"] < 0, o["language"] > 0, o["language"] < 0,
-            o["year"] > 0, o["year"] < 0, bool(o["special"])]
+            o["year"] > 0, o["year"] < 0, bool(o["special"]), o.get("stamp", 0) == 1, o.get("stamp", 0) == -1, o.get("stamp", 0) == -0.5]
 
 
 def report(expected, results):
@@ -60,6 +60,14 @@ def report(expected, results):
           "  ".join(f"{i * 20}-{i * 20 + 20}%: {b[1]}/{b[0]}" for i, b in enumerate(bins)))
     if sure:
         print(f"when marked sure it was right {sure_right} of {sure} times ({100 * sure_right / sure:.1f}%)")
+    # did it notice what was wrong with the photo?
+    for name, key, real in (("glare", "glareOn", lambda t: t["glare"] > 0.03), ("finger", "coveredOn", lambda t: t["finger"])):
+        seen = [(real(e["truth"]), e["truth"][name] == 0 if name == "glare" else not e["truth"]["finger"], bool(r.get(key)), name in r.get("spots", []))
+                for e in expected if e.get("truth") for r in [max(got.get(e["photo"], []), key=lambda x: x["chance"], default=None)] if r]
+        yes, no = [s[2:] for s in seen if s[0]], [s[2:] for s in seen if s[1]]
+        if yes and no:
+            print(f"{name}: spotted in {sum(s for _, s in yes)} of {len(yes)} photos that have it, wrongly in {sum(s for _, s in no)} of {len(no)} that don't; "
+                  f"warned that it hides something in {sum(w for w, _ in yes)} and wrongly in {sum(w for w, _ in no)}")
     print("\nwrong:")
     print("\n".join(lines))
 
@@ -73,7 +81,7 @@ def fit(expected, results):
         t = truth.get(r["photo"])
         if t in ids:
             rows.append((zlib.crc32(str(t).encode()) % 2, np.array([features(o) for o in r["options"]], float), ids.index(t)))
-    start = np.array([30, -3, 4, .5, -1, -3, 4, .7, -1.5, 2, -1.5, 1, -4, .3, -1.5, -1], float)
+    start = np.array([30, -3, 4, .5, -1, -3, 4, .7, -1.5, 2, -1.5, 1, -4, .3, -1.5, -1, 5, -5, -1.5], float)
 
     def loss(w, part, keep=0.02):
         s = 0
@@ -98,6 +106,13 @@ def fit(expected, results):
 
 if __name__ == "__main__":
     expected, results = json.load(open(sys.argv[1])), json.load(open(sys.argv[2]))
+    done = {}
+    for r in results:
+        done.setdefault(r["photo"], r["seconds"])
+    print(f"{len(done)} of {len(expected)} photos gave a result, {np.median(list(done.values())):.1f} seconds each (on a virtual iPhone)")
+    if len(done) < len(expected):
+        print(f"NOT COUNTED: {len(expected) - len(done)} photos the test never got to")
+        expected = [e for e in expected if e["photo"] in done]
     report(expected, results)
     if "--fit" in sys.argv:
         fit(expected, results)

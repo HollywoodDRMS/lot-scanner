@@ -15,6 +15,8 @@ struct LiveTrack: Identifiable {
     var reads: [Int] = []
     var added = false
     var found: FoundCard?
+    /// What earlier frames read off this card
+    var read: CardText?
 }
 
 /// Runs the camera (or, on the test iPhone, slides across a test photo) and reads cards as they appear
@@ -32,6 +34,9 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
     @Published private(set) var frameSize = CGSize(width: 9, height: 16)
     @Published private(set) var fakeFrame: UIImage?
     @Published private(set) var message: String?
+    /// What to do about glare, blur, a finger in the way...
+    @Published private(set) var tip: String?
+    private var tipAt = Date.distantPast
 
     /// Called on the main thread for each card to add
     var onAdd: ((FoundCard) -> Void)?
@@ -44,6 +49,13 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
     private var index = CardIndex(cards: [], japaneseNames: [])
     private var state: [LiveTrack] = []
     private var busy = false
+    /// How long a card may be out of sight and still be the same one. A slow phone sees fewer frames, so it waits longer.
+    private var patience = 0.6
+    private var lastFrame = Date.distantPast
+    private var outlinesAt = Date.distantPast
+    private var outlinesTook = 0.0
+    /// Test iPhone: how long frames and reads take
+    private var times: (frames: [Double], reads: [Double]) = ([], [])
     private var stackLast: Int?
     private var stackCandidate: Int?
     private var stackSawEmpty = true
@@ -100,7 +112,8 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
     }
 
     func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
-        guard let pixels = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
+        // 12 looks a second are plenty, and keep the phone cool
+        guard Date().timeIntervalSince(lastFrame) > 0.08, let pixels = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
         // the camera's pictures are sideways; turn them upright for a phone held straight
         let ci = CIImage(cvPixelBuffer: pixels).oriented(.right)
         let upright = ci.transformed(by: CGAffineTransform(translationX: -ci.extent.minX, y: -ci.extent.minY))
@@ -120,18 +133,22 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
         let W = CGFloat(cg.width), H = CGFloat(cg.height)
         let winW = W * 0.62, winH = min(H, winW * 1.3)
         fakeTimer = Timer.scheduledTimer(withTimeInterval: 0.15, repeats: true) { [weak self] _ in
-            guard let self else { return }
+            // like the real camera: a frame that comes while the last one is still being looked at is skipped
+            guard let self, !self.busy else { return }
+            self.busy = true
             let t = min(1, Date().timeIntervalSince(started) / 24)
             let x = (W - winW) * t
             let y = (H - winH) * 0.5
-            guard let piece = cg.cropping(to: CGRect(x: x, y: y, width: winW, height: winH)) else { return }
+            guard let piece = cg.cropping(to: CGRect(x: x, y: y, width: winW, height: winH)) else {
+                self.busy = false
+                return
+            }
             let frame = UIImage(cgImage: piece)
             self.queue.async {
-                guard !self.busy else { return }
-                self.busy = true
                 DispatchQueue.main.async { self.fakeFrame = frame }
                 self.process(CIImage(cgImage: piece))
-                self.busy = false
+                // (only the main thread touches "busy")
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) { self.busy = false }
             }
         }
     }
@@ -141,20 +158,40 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
     private func process(_ ci: CIImage) {
         let now = Date()
         let size = ci.extent.size
-        var quads = CardReader.findRectangles(ci, minimumSize: mode == .stack ? 0.3 : 0.1)
+        patience = max(0.6, min(4, now.timeIntervalSince(lastFrame) * 2.5))
+        lastFrame = now
+        // The second finder looks at most 4 times a second, and never uses more than a tenth of the time: reading cards
+        // matters more, and Apple's finder is enough to keep following one.
+        let fresh = now.timeIntervalSince(outlinesAt) > max(0.25, outlinesTook * 10)
+        var quads = CardReader.findCards(ci, minimumSize: mode == .stack ? 0.3 : 0.1, both: fresh)
+        if fresh {
+            outlinesAt = Date()
+            outlinesTook = outlinesAt.timeIntervalSince(now)
+        }
         if mode == .stack {
             quads = Array(quads.sorted { $0.box.width * $0.box.height > $1.box.width * $1.box.height }.prefix(1))
             processStack(ci, quads.first, now: now)
         } else {
             for q in quads { follow(ci, q, now: now) }
             // forget cards gone for a while (added ones are kept a little longer, to spot them coming back)
-            state.removeAll { now.timeIntervalSince($0.lastSeen) > ($0.added ? 4 : 1.2) }
+            state.removeAll { now.timeIntervalSince($0.lastSeen) > ($0.added ? max(4, patience * 2) : patience * 2) }
         }
-        let snapshot = state.filter { now.timeIntervalSince($0.lastSeen) < 0.6 }
+        let snapshot = state.filter { now.timeIntervalSince($0.lastSeen) < patience }
+        note(frame: Date().timeIntervalSince(now))
         DispatchQueue.main.async {
             self.frameSize = size
             self.tracks = snapshot
         }
+    }
+
+    private func note(frame: Double? = nil, read: Double? = nil) {
+        guard UserDefaults.standard.string(forKey: "fakeCamera") != nil else { return }
+        if let frame { times.frames.append(frame) }
+        if let read { times.reads.append(read) }
+        func middle(_ v: [Double]) -> String { v.isEmpty ? "-" : String(format: "%.2f s", v.sorted()[v.count / 2]) }
+        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        try? "\(times.frames.count) frames, \(middle(times.frames)) each; \(times.reads.count) cards read, \(middle(times.reads)) each\n\(Stopwatch.report)"
+            .write(to: docs.appendingPathComponent("live-times.txt"), atomically: true, encoding: .utf8)
     }
 
     private func corners(_ q: CardReader.Quad) -> [CGPoint] {
@@ -165,7 +202,7 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
     /// reading queue), and add each card once
     private func follow(_ ci: CIImage, _ q: CardReader.Quad, now: Date) {
         let box = q.screenBox
-        var i = state.firstIndex { now.timeIntervalSince($0.lastSeen) < 0.6 && CardReader.overlap($0.box, box) > 0.3 }
+        var i = state.firstIndex { now.timeIntervalSince($0.lastSeen) < patience && CardReader.overlap($0.box, box) > 0.3 }
         if i == nil {
             state.append(LiveTrack(corners: corners(q), box: box))
             i = state.count - 1
@@ -179,11 +216,14 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
         reading = true
         state[k].lastRead = now
         let trackID = state[k].id
-        let index = self.index
+        let index = self.index, before = state[k].read
         readQueue.async {
-            let found = CardReader.readCard(ci, q, index: index)
+            let started = Date()
+            let found = CardReader.readCard(ci, q, index: index, before: before)
+            let took = Date().timeIntervalSince(started)
             self.queue.async {
                 self.reading = false
+                self.note(read: took)
                 if let found { self.apply(found, to: trackID) }
             }
         }
@@ -196,13 +236,17 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
         state[k].found = found
         state[k].card = found.match.card
         state[k].confidence = found.match.confidence
+        // glare moves when the card or phone moves, so remember what could be read before
+        if state[k].read == nil || found.text.number != nil { state[k].read = found.text }
+        show(found)
         guard let id = found.match.card?.id else { return }
         state[k].reads.append(id)
         // add when it's sure, or when two reads in a row agree
         let reads = state[k].reads
         let agreed = reads.count >= 2 && reads[reads.count - 1] == reads[reads.count - 2]
         // never add on the name alone: many cards share a name, so wait until the number is in view
-        guard found.text.number != nil, found.match.confidence == .sure || agreed else { return }
+        // (the picture and text together have to be sure, or say the same thing twice and be fairly sure)
+        guard found.match.confidence == .sure || (agreed && found.match.chance >= 0.6) else { return }
         state[k].added = true
         // the camera lost a card for a moment and found it again: it's the same card, don't add it twice.
         // (Two copies side by side are both on screen at once, so they still count as two.)
@@ -213,6 +257,16 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
             return
         }
         add(found)
+    }
+
+    /// Only while a card isn't sure yet: a card that was read fine needs no advice
+    private func show(_ found: FoundCard) {
+        let now = Date()
+        let new = found.match.confidence == .sure ? nil : found.problems?.tip
+        // keep it up long enough to read
+        guard new != nil || now.timeIntervalSince(tipAt) > 2.5 else { return }
+        if new != nil { tipAt = now }
+        DispatchQueue.main.async { if self.tip != new { self.tip = new } }
     }
 
     /// One-by-one mode: one card under the camera; add it when it's read the same twice,
@@ -233,7 +287,8 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
             track.found = found
             track.card = found.match.card
             track.confidence = found.match.confidence
-            let id = found.text.number == nil ? nil : found.match.card?.id
+            show(found)
+            let id = found.match.chance >= 0.6 ? found.match.card?.id : nil
             let stable = id != nil && id == stackCandidate
             stackCandidate = id
             if stable, let id, id != stackLast || stackSawEmpty {
@@ -341,12 +396,19 @@ struct LiveScanView: View {
 
     private var bottomPanel: some View {
         VStack(spacing: 10) {
-            Text(engine.mode == .table
-                 ? "Move slowly over the cards. Each one is added once, with a beep."
-                 : "Hold still over one card at a time and swap cards. It beeps as each is added.")
-                .font(.system(size: 13))
-                .multilineTextAlignment(.center)
-                .foregroundStyle(Color.white.opacity(0.85))
+            Group {
+                if let tip = engine.tip {
+                    Label(tip, systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.warn)
+                } else {
+                    Text(engine.mode == .table
+                         ? "Move slowly over the cards. Each one is added once, with a beep."
+                         : "Hold still over one card at a time and swap cards. It beeps as each is added.")
+                        .foregroundStyle(Color.white.opacity(0.85))
+                }
+            }
+            .font(.system(size: 13))
+            .multilineTextAlignment(.center)
+            .frame(minHeight: 34)
             HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("\(addedIDs.count) added · \(money(addedValue))")
@@ -419,7 +481,7 @@ private struct TrackOutline: View {
                     Text(card.name).font(.system(size: 11, weight: .bold)).lineLimit(1)
                     Text(card.price(nil).map { money($0.price) } ?? "–").font(.system(size: 13, weight: .heavy))
                 } else {
-                    Text("Reading…").font(.system(size: 11, weight: .bold))
+                    Text(track.found?.problems?.short ?? "Reading…").font(.system(size: 11, weight: .bold))
                 }
             }
             .padding(.horizontal, 6).padding(.vertical, 3)

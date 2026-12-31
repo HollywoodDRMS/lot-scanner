@@ -4,6 +4,10 @@ build-sim/
 out/
 TestLots/
 Resources/cards.json
+Resources/catalog.json
+Resources/pictures.bin
+Resources/CardVision.mlpackage/
 __pycache__/
 .DS_Store
 __pycache__/
+Resources/CardCheck.mlpackage/

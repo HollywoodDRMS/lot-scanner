@@ -100,8 +100,21 @@ def japanese_names():
     return sorted(out, key=lambda x: -len(x[0]))
 
 
+DEFAULT_PRINTINGS = ["Normal", "Unlimited", "Holofoil", "Unlimited Holofoil"]
+
+
+def trend_fits(prices, printings, last):
+    """Slab Roller saves one price per card: its priciest printing. Only use the change when that's also the printing
+    the app shows first (CardInfo.defaultPrinting), or a cheap Unlimited card would get its 1st Edition's ups and downs"""
+    named = {printings[p[0]]: p[1] for p in prices}
+    if not named or (len(named) > 1 and any(n.startswith("1st Edition") for n in named)):
+        return False
+    shown = next((named[n] for n in DEFAULT_PRINTINGS if n in named), prices[0][1])
+    return abs(last / 100 - shown) <= shown * 0.15
+
+
 def price_trends():
-    """productId -> [% change over 7 days, % change over 30 days] (null when there's no older price)"""
+    """productId -> ([% change over 7 days, % change over 30 days] (null when there's no older price), last price in cents)"""
     out = {}
     for shard in range(64):
         try:
@@ -121,7 +134,7 @@ def price_trends():
                 old = [v for d, v in points if d <= last_day - datetime.timedelta(days=back - 2)]
                 res.append(round((last - old[-1]) * 100 / old[-1]) if old and old[-1] > 0 else None)
             if any(r is not None for r in res):
-                out[pid] = res
+                out[pid] = (res, last)
     return out
 
 
@@ -186,8 +199,8 @@ def main(out_path):
     trends = price_trends()
     for c in cards:
         t = trends.get(str(c[0]))
-        if t:
-            c.append(t)
+        if t and trend_fits(c[6], printings, t[1]):
+            c.append(t[0])
     print(f"price trends for {sum(1 for c in cards if len(c) > 7)} cards")
 
     out = {"updated": time.strftime("%Y-%m-%d"), "printings": printings, "rarities": rarities,

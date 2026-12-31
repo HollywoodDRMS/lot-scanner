@@ -52,6 +52,9 @@ def main(catalog, qdir, out, count=420):
         if len(jobs) >= count:
             break
         jobs.append((q, messy.LEVELS[i % 3], 0, "ja" if q["kind"] == "ja" else "en"))
+    # The Pokémon TCG data's Base Set pictures are really the first print run: their copyright line says "98, 99", so the
+    # right answer for those is the Shadowless card (checked by eye)
+    shadowless = {c[2]: c[0] for c in data["cards"] if data["sets"][c[3]][1] == "Base Set (Shadowless)"}
     expected = []
     for n, (q, level, take, lang) in enumerate(jobs):
         clean = cv2.imread(os.path.join(qdir, f"{q['id']}.jpg"))
@@ -59,13 +62,15 @@ def main(catalog, qdir, out, count=420):
             clean = japanese_print(clean)
         r = np.random.default_rng([q["id"], messy.LEVELS.index(level), take, 77])
         turn = {4: 90, 9: 180}.get(n % 12)
-        p, _ = messy.photo(clean, r, level, size=1300, angle=None if turn is None else turn + r.uniform(-5, 5))
+        truth = {}
+        p, _ = messy.photo(clean, r, level, size=1300, angle=None if turn is None else turn + r.uniform(-5, 5), truth=truth)
         name = f"p{n:04d}.jpg"
         cv2.imwrite(os.path.join(out, name), p, [cv2.IMWRITE_JPEG_QUALITY, 90])
         c = cards[q["id"]]
-        expected.append({"photo": name, "id": q["id"], "same": q["same"], "kind": q["kind"], "level": level, "language": lang,
+        answer = shadowless.get(c[2], q["id"]) if q["kind"] == "en" and q["set"] == "Base Set" else q["id"]
+        expected.append({"photo": name, "id": answer, "same": q["same"], "kind": q["kind"], "level": level, "language": lang,
                          "name": q["name"], "number": q["number"], "set": q["set"], "turned": turn is not None,
-                         "printings": len(c[6])})
+                         "printings": len(c[6]), "truth": truth})
     json.dump(expected, open(os.path.join(out, "expected.json"), "w"), ensure_ascii=False, indent=0)
     print(len(expected), "photos")
 

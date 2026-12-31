@@ -26,7 +26,18 @@ enum Condition: String, Codable, CaseIterable, Identifiable {
         }
     }
 
-    /// About what a card in this condition sells for, compared with Near Mint
+    /// How to recognise it (short versions of TCGplayer's condition guide)
+    var looks: String {
+        switch self {
+        case .nm: return "almost no wear. A tiny mark or two is fine."
+        case .lp: return "light edge wear or small scratches, no creases."
+        case .mp: return "clear wear, scratches or whitening on several edges."
+        case .hp: return "heavy wear all over, maybe a small crease."
+        case .dmg: return "creases, bends, water damage, writing, tears or peeling."
+        }
+    }
+
+    /// A rough share of the Near Mint price, only used (and labelled as an estimate) when there's no real price
     var share: Double {
         switch self {
         case .nm: return 1
@@ -120,6 +131,9 @@ struct SellSettingsView: View {
     @AppStorage("bulkOther") private var bulkOther = 0.05
     @AppStorage("shipCost") private var shipCost = 1.0
     @AppStorage("gradeCost") private var gradeCost = 39.99
+    @AppStorage("dealMargin") private var margin = 20.0
+    @ObservedObject private var quotes = QuoteStore.shared
+    @State private var key = ""
 
     var body: some View {
         Form {
@@ -143,6 +157,30 @@ struct SellSettingsView: View {
                 Text("Cheap cards usually sell by the box, not one at a time. $0.01 each is $10 per 1,000.")
             }
             Section {
+                SecureField("Paste your JustTCG key", text: $key)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                Button(quotes.hasKey ? "Save the new key" : "Save the key") {
+                    quotes.setKey(key)
+                    key = ""
+                }
+                .disabled(key.isEmpty)
+                if quotes.hasKey {
+                    Label("A key is saved on this iPhone", systemImage: "checkmark.seal.fill").foregroundStyle(Theme.value)
+                    Button("Remove the key", role: .destructive) { quotes.setKey("") }
+                }
+                Link("Get a key at justtcg.com", destination: URL(string: "https://justtcg.com")!)
+            } header: {
+                Text("Prices for each condition")
+            } footer: {
+                Text("JustTCG has separate prices for Near Mint, Lightly Played and so on, and sold prices for PSA, BGS and CGC cards. Its free plan is for personal use: 100 lookups a day. The key stays in this iPhone's Keychain and is only sent to JustTCG.")
+            }
+            Section {
+                MoneyField(title: "Profit you want when reselling, %", value: $margin, plain: true)
+            } header: {
+                Text("Deal checker")
+            }
+            Section {
                 MoneyField(title: "Grading cost per card", value: $gradeCost)
             } header: {
                 Text("Grading")
@@ -159,15 +197,22 @@ struct SellSettingsView: View {
 struct MoneyField: View {
     let title: String
     @Binding var value: Double
+    var plain = false
 
     var body: some View {
         HStack {
             Text(title)
             Spacer()
-            TextField("0.00", value: $value, format: .currency(code: "USD"))
-                .keyboardType(.decimalPad)
-                .multilineTextAlignment(.trailing)
-                .frame(width: 100)
+            Group {
+                if plain {
+                    TextField("0", value: $value, format: .number)
+                } else {
+                    TextField("0.00", value: $value, format: .currency(code: "USD"))
+                }
+            }
+            .keyboardType(.decimalPad)
+            .multilineTextAlignment(.trailing)
+            .frame(width: 100)
         }
     }
 }
