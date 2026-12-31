@@ -26,7 +26,7 @@ enum CardReader {
         guard let cg = upright(photo, maxSide: 4032) else { return [] }
         let ci = CIImage(cgImage: cg)
         // every box that could be a card, from different finders (more contrast finds light cards on light tables)
-        let boxes = findRectangles(ci) + (contrast(ci).map { findRectangles($0) } ?? []) + CardFinder.find(cg)
+        let boxes = findRectangles(ci) + (contrast(ci).map { findRectangles($0) } ?? []) + Stopwatch.time("second finder") { CardFinder.find(cg) }
         let quads = mostCardLike(ci, boxes)
         let read = quads.compactMap { q in readCard(ci, q, index: index).map { (q, $0) } }
         let all = wholeCards(ci, read, index: index)
@@ -135,7 +135,7 @@ enum CardReader {
             return readTextOnly(flat, corners: corners, index: index)
         }
         // hidden spots: compare again without them, and keep that when it fits a card better
-        let hidden = PhotoCheck.map(look.image)
+        let hidden = Stopwatch.time("glare check") { PhotoCheck.map(look.image) }
         if let hidden, hidden.share > 0.03, let clean = PhotoCheck.paintOver(look.image, hidden), let print = vision.fingerprint(clean) {
             let likeness = pictures.compare(print), top = likeness.max() ?? 0
             if top > look.top { look = Look(image: look.image, likeness: likeness, top: top) }
@@ -144,7 +144,7 @@ enum CardReader {
         sharpenNumber(&text, look.image)
         if text.name.isEmpty { sharpenName(&text, look.image) }
         // which language? Only worth the time when the picture could be either, or nothing English was read
-        let close = look.likeness.indices.sorted { look.likeness[$0] > look.likeness[$1] }.prefix(8)
+        let close = Stopwatch.time("sort") { look.likeness.indices.sorted { look.likeness[$0] > look.likeness[$1] } }.prefix(8)
             .compactMap { index.card(pictures.ids[$0]) }
         // an English name that fits one of those cards, plus its number, can only be read off an English card
         let plainEnglish = CardText.japaneseLetters(text.lines) == 0 && close.contains { c in
@@ -182,13 +182,16 @@ enum CardReader {
             text.lines += lines
             text.stamp = CardText.findStamp(in: lines) ?? ""
         }
-        let match = Identifier.identify(text, likeness: look.likeness, pictures: pictures, index: index, languageKnown: languageKnown, hidden: hidden)
-        let problems = PhotoCheck.problems(look.image, map: hidden, text: text, card: match.confidence == .none ? nil : match.card,
-                                           corners: corners, photo: ci.extent.size)
+        let match = Stopwatch.time("identify") {
+            Identifier.identify(text, likeness: look.likeness, pictures: pictures, index: index, languageKnown: languageKnown, hidden: hidden)
+        }
+        let problems = Stopwatch.time("photo problems") {
+            PhotoCheck.problems(look.image, map: hidden, text: text, card: match.confidence == .none ? nil : match.card, corners: corners, photo: ci.extent.size)
+        }
         // the borders can only be measured when all of them show
         let bordersShow = !problems.cutOff && (hidden?.covered.contains { $0 > 0.5 } ?? false) == false
         return FoundCard(corners: corners, crop: UIImage(cgImage: look.image), text: text, match: match,
-                         centering: bordersShow ? Centering.measure(look.image) : nil, problems: problems.any || problems.spots != nil ? problems : nil)
+                         centering: bordersShow ? Stopwatch.time("centering") { Centering.measure(look.image) } : nil, problems: problems.any || problems.spots != nil ? problems : nil)
     }
 
     /// The biggest card in a photo, flattened and upright (any side of it)
@@ -232,9 +235,9 @@ enum CardReader {
             for turn in turns {
                 let turned = image.oriented(turn)
                 let moved = turned.transformed(by: CGAffineTransform(translationX: -turned.extent.minX, y: -turned.extent.minY))
-                guard let cg = context.createCGImage(moved, from: moved.extent),
-                      let print = CardVision.shared.fingerprint(cg) else { continue }
-                let likeness = pictures.compare(print)
+                guard let cg = Stopwatch.time("flatten", { context.createCGImage(moved, from: moved.extent) }),
+                      let print = Stopwatch.time("fingerprint", { CardVision.shared.fingerprint(cg) }) else { continue }
+                let likeness = Stopwatch.time("compare") { pictures.compare(print) }
                 let top = likeness.max() ?? 0
                 if best == nil || top > best!.0.top { best = (Look(image: cg, likeness: likeness, top: top), turn) }
             }
@@ -263,7 +266,7 @@ enum CardReader {
         let request = VNRecognizeTextRequest()
         request.recognitionLevel = .accurate
         request.usesLanguageCorrection = false
-        try? VNImageRequestHandler(cgImage: big, options: [:]).perform([request])
+        Stopwatch.time("text") { try? VNImageRequestHandler(cgImage: big, options: [:]).perform([request]) }
         return (request.results ?? []).compactMap { r in
             r.topCandidates(1).first.map { Line(text: $0.string, confidence: $0.confidence, box: r.boundingBox) }
         }
@@ -299,7 +302,7 @@ enum CardReader {
                 let request = VNRecognizeTextRequest()
                 request.recognitionLevel = .accurate
                 request.usesLanguageCorrection = false
-                try? VNImageRequestHandler(cgImage: big, options: [:]).perform([request])
+                Stopwatch.time("text") { try? VNImageRequestHandler(cgImage: big, options: [:]).perform([request]) }
                 let lines = (request.results ?? []).flatMap { $0.topCandidates(2).map(\.string) }
                 for line in lines { if let n = CardText.findNumber(in: [line]) { found.append(n) } }
                 if text.setCode == nil { text.setCode = CardText.findSetCode(in: lines) }
@@ -326,7 +329,7 @@ enum CardReader {
     /// The outline of one card or document filling most of the photo
     private static func findDocument(_ ci: CIImage) -> Quad? {
         let request = VNDetectDocumentSegmentationRequest()
-        try? VNImageRequestHandler(ciImage: ci, options: [:]).perform([request])
+        Stopwatch.time("boxes") { try? VNImageRequestHandler(ciImage: ci, options: [:]).perform([request]) }
         guard let r = request.results?.first, r.confidence > 0.5 else { return nil }
         let q = Quad(topLeft: r.topLeft, topRight: r.topRight, bottomRight: r.bottomRight, bottomLeft: r.bottomLeft)
         let w = q.box.width * ci.extent.width, h = q.box.height * ci.extent.height
@@ -349,7 +352,7 @@ enum CardReader {
         let request = VNRecognizeTextRequest()
         request.recognitionLevel = .accurate
         request.usesLanguageCorrection = false
-        try? VNImageRequestHandler(cgImage: cg, options: [:]).perform([request])
+        Stopwatch.time("text") { try? VNImageRequestHandler(cgImage: cg, options: [:]).perform([request]) }
         let ws = cards.map(\.box.width).sorted(), hs = cards.map(\.box.height).sorted()
         let w = ws[ws.count / 2], h = hs[hs.count / 2]
         var out: [FoundCard] = []
@@ -443,7 +446,7 @@ enum CardReader {
         request.maximumObservations = 0
         request.quadratureTolerance = 25
         request.minimumConfidence = 0.4
-        try? VNImageRequestHandler(ciImage: ci, options: [:]).perform([request])
+        Stopwatch.time("boxes") { try? VNImageRequestHandler(ciImage: ci, options: [:]).perform([request]) }
         let quads = (request.results ?? []).map {
             Quad(topLeft: $0.topLeft, topRight: $0.topRight, bottomRight: $0.bottomRight, bottomLeft: $0.bottomLeft)
         }
@@ -558,7 +561,7 @@ enum CardReader {
         request.recognitionLevel = .accurate
         request.usesLanguageCorrection = false
         request.recognitionLanguages = languages
-        try? VNImageRequestHandler(cgImage: cg, options: [:]).perform([request])
+        Stopwatch.time("text " + languages[0]) { try? VNImageRequestHandler(cgImage: cg, options: [:]).perform([request]) }
         let lines: [Line] = (request.results ?? []).compactMap { obs in
             guard let top = obs.topCandidates(1).first else { return nil }
             return Line(text: top.string, confidence: top.confidence, box: obs.boundingBox)

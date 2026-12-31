@@ -180,7 +180,7 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
         if let read { times.reads.append(read) }
         func middle(_ v: [Double]) -> String { v.isEmpty ? "-" : String(format: "%.2f s", v.sorted()[v.count / 2]) }
         let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        try? "\(times.frames.count) frames, \(middle(times.frames)) each; \(times.reads.count) cards read, \(middle(times.reads)) each\n"
+        try? "\(times.frames.count) frames, \(middle(times.frames)) each; \(times.reads.count) cards read, \(middle(times.reads)) each\n\(Stopwatch.report)"
             .write(to: docs.appendingPathComponent("live-times.txt"), atomically: true, encoding: .utf8)
     }
 

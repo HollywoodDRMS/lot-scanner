@@ -181,6 +181,7 @@ jobs:
           sleep 3; shot scan-end
           xcrun simctl terminate "$udid" $app || true
           cp "$docs/test-results.json" shots/test-results.json || true
+          cp "$docs/test-times.txt" shots/test-times.txt || true; cat shots/test-times.txt
           mkdir -p shots/crops
           ls "$docs/lots/pictures/" | grep '^card-' | head -40 | while read f; do cp "$docs/lots/pictures/$f" shots/crops/; done || true
           if [ -f shots/test-results.json ]; then

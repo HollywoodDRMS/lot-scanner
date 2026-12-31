@@ -416,8 +416,8 @@ struct TrendTag: View {
     var body: some View {
         let up = percent >= 0
         HStack(spacing: 3) {
-            Image(systemName: up ? "arrow.up.right" : "arrow.down.right")
-            Text("\(up ? "+" : "")\(percent)% \(label)")
+            Image(systemName: percent == 0 ? "arrow.right" : up ? "arrow.up.right" : "arrow.down.right")
+            Text("\(percent > 0 ? "+" : "")\(percent)% \(label)")
         }
         .font(.system(size: 11, weight: .bold))
         .padding(.horizontal, 6).padding(.vertical, 2)

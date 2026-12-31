@@ -609,6 +609,7 @@ final class LotStore: ObservableObject {
                 try? data.write(to: docs.appendingPathComponent("test-results.json"), options: .atomic)
             }
         }
+        try? Stopwatch.report.write(to: docs.appendingPathComponent("test-times.txt"), atomically: true, encoding: .utf8)
         try? "\(names.count) photos".write(to: docs.appendingPathComponent("test-done.txt"), atomically: true, encoding: .utf8)
         if UserDefaults.standard.bool(forKey: "testAsking") { asking = (total * 0.55).rounded() }
     }
