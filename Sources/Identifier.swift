@@ -19,6 +19,8 @@ struct Signals: Codable {
     var language = 0.0
     /// Copyright year: 1 = fits, -1 = doesn't, 0 = unknown
     var year = 0.0
+    /// Stamp or copyright line: 1 = fits, -1 = doesn't, -0.5 = should have a stamp but none was seen, 0 = says nothing
+    var stamp = 0.0
     /// A special release (prize packs, world championship decks...), which is rarer to come across
     var special = false
 }
@@ -50,6 +52,9 @@ enum Identifier {
         static let yearFits = 0.3
         static let yearWrong = -1.5
         static let special = -1.0
+        static let stampFits = 5.0
+        static let stampWrong = -5.0
+        static let stampMissing = -1.5
         /// "None of these": how a card that isn't in the list at all would score
         static let unknownLikeness = 0.55
         static let unknown = 1.5
@@ -70,6 +75,7 @@ enum Identifier {
         t += s.language > 0 ? Weight.languageSame : s.language < 0 ? Weight.languageDifferent : 0
         t += s.year > 0 ? Weight.yearFits : s.year < 0 ? Weight.yearWrong : 0
         if s.special { t += Weight.special }
+        t += s.stamp > 0 ? Weight.stampFits : s.stamp == -0.5 ? Weight.stampMissing : s.stamp < 0 ? Weight.stampWrong : 0
         return t
     }
 
@@ -141,6 +147,7 @@ enum Identifier {
                 s.year = c.set.year - year <= 1 && year - c.set.year <= 1 ? 1 : year > c.set.year + 1 ? -1 : 0
             }
             s.special = CardText.isVariantSet(c.set.name)
+            s.stamp = CardText.compareStamp(text.stamp, c)
             return Candidate(card: c, signals: s, score: score(s))
         }
         list.sort { $0.score == $1.score ? $0.card.id < $1.card.id : $0.score > $1.score }
@@ -158,11 +165,15 @@ enum Identifier {
         let others = Array(list.dropFirst().prefix(11))
         var confidence: MatchConfidence = best.chance >= 0.9 ? .sure : best.chance >= 0.35 ? .check : .none
         // the same picture is often printed in several sets, and then only the number tells them apart
-        if confidence == .sure, best.signals.number != 1, best.signals.hasPicture {
-            let name = CardText.simple(best.card.name)
-            let twin = others.contains {
-                $0.signals.hasPicture && $0.signals.number >= best.signals.number && CardText.simple($0.card.name) == name
-                    && best.signals.likeness - $0.signals.likeness < 0.12
+        // (or not even the number: then it takes a stamp or a clearly closer picture)
+        if confidence == .sure, best.signals.hasPicture {
+            let name = CardText.simple(best.card.name), mine = best.signals
+            let twin = others.contains { o in
+                let s = o.signals
+                guard s.hasPicture, CardText.simple(o.card.name) == name else { return false }
+                // the number that was read belongs to the other one
+                if mine.number < 0, s.number == 1 { return true }
+                return s.number >= mine.number && s.stamp >= mine.stamp && mine.likeness - s.likeness < (mine.number == 1 ? 0.06 : 0.12)
             }
             if twin { confidence = .check }
         }

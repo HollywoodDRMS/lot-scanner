@@ -164,6 +164,29 @@ final class IdentifyTests: XCTestCase {
         XCTAssertEqual(identify(text, cards, [0.82, 0.82]).card?.id, 2)
     }
 
+    func testStamps() {
+        XCTAssertEqual(CardText.findStamp(in: ["Pre-Releas", "Charlotte Chiffon"]), "release event")
+        XCTAssertEqual(CardText.findStamp(in: ["re-kelease"]), "release event")
+        XCTAssertEqual(CardText.findStamp(in: ["Release Event"]), "release event")
+        XCTAssertEqual(CardText.findStamp(in: ["d Anniyersary"]), "anniversary")
+        XCTAssertNil(CardText.findStamp(in: ["rest this Character and turn 1 card from the top of your", "CHARACTER", "SAMPLE", "Buggy"]))
+        XCTAssertEqual(CardText.findStamp(in: ["\u{a9} 1995,96.98,99 Nintendo, Creatures, GAMEFREAK. \u{a9} 1999Wizards 30/102"]), "shadowless")
+        XCTAssertEqual(CardText.findStamp(in: ["\u{a9}1995, 96, 98 Nintendo, Creatures, GAMEFREAK. \u{a9}1999 Wizards."]), "unlimited")
+    }
+
+    /// The same One Piece card with and without the gold stamp
+    func testStampPicksTheEventCard() {
+        let plain = card(1, "Buggy", "OP03-032", game: .onepiece, set: "Pillars of Strength")
+        let event = card(2, "Buggy", "OP03-032", game: .onepiece, set: "Pillars of Strength Release Event Cards")
+        var text = CardText()
+        text.name = "Buggy"
+        text.number = CardText.CardNumber(number: "OP03-032", total: "")
+        text.stamp = "release event"
+        XCTAssertEqual(identify(text, [plain, event], [0.82, 0.81]).card?.id, 2)
+        text.stamp = ""
+        XCTAssertEqual(identify(text, [plain, event], [0.82, 0.83]).card?.id, 1)
+    }
+
     func testPartOfANumber() {
         XCTAssertEqual(CardText.findPartOfNumber(in: ["Illus. Ken", "/102"]), "/102")
         XCTAssertEqual(CardText.findPartOfNumber(in: ["OP18-"]), "OP18-")

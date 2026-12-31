@@ -293,6 +293,8 @@ struct CardText: Codable, Hashable {
     var year: Int?
     /// "1st Edition" was read on the card
     var firstEdition: Bool?
+    /// What a stamp or the copyright line says about the version; "" when the app looked and there was none
+    var stamp: String?
     /// Only a piece of the number could be read: "/102" or "OP18-"
     var part: String?
 
@@ -376,6 +378,46 @@ struct CardText: Codable, Hashable {
             }
         }
         return nil
+    }
+
+    /// Gold stamps on One Piece event cards ("Pre-Release", "Release Event", "2nd Anniversary"...), and what the copyright
+    /// line says about a Base Set card: the first print run (Shadowless) says "1995, 96, 98, 99 Nintendo", Unlimited leaves out the 99
+    static func findStamp(in lines: [String]) -> String? {
+        for line in lines {
+            let t = line.lowercased()
+            if let r = t.range(of: #"95[ .,:;]*96[ .,:;]*98[ .,:;]*(99[ .,:;]*)?nin"#, options: .regularExpression) {
+                return t[r].contains("99") ? "shadowless" : "unlimited"
+            }
+        }
+        // a stamp stands alone; the same words can be part of a sentence in the rules
+        for line in lines where line.count <= 24 {
+            let t = simple(line).replacingOccurrences(of: " ", with: "")
+            guard t.count >= 6 else { continue }
+            if t.contains("annivers") || ratio(t, "2ndanniversary") >= 0.75 { return "anniversary" }
+            for (word, means) in [("prerelease", "release event"), ("releaseevent", "release event"), ("finalist", "finalist"), ("participant", "participa"),
+                                  ("winner", "winner"), ("championship", "championship")] {
+                if ratio(t, word) >= 0.72 || t.contains(word) { return means }
+            }
+        }
+        return nil
+    }
+
+    /// 1: the stamp fits this card, -1: it doesn't, -0.5: this card should have a stamp and none was seen, 0: says nothing
+    static func compareStamp(_ stamp: String?, _ card: CardInfo) -> Double {
+        guard let stamp else { return 0 }
+        let set = card.set.name.lowercased(), all = set + " " + card.name.lowercased()
+        if stamp == "shadowless" || stamp == "unlimited" {
+            guard set.hasPrefix("base set"), !set.contains("2") else { return 0 }
+            return set.contains("shadowless") == (stamp == "shadowless") ? 1 : -1
+        }
+        guard card.set.game == .onepiece else { return 0 }
+        let event = ["release event", "anniversary", "finalist", "participa", "winner", "championship", "top players", "regional"].contains { all.contains($0) }
+        if stamp.isEmpty { return event ? -0.5 : 0 }
+        if all.contains(stamp) {
+            // "Release Event Cards (2nd Anniversary Tournament)" cards are stamped with the anniversary only
+            return stamp == "release event" && all.contains("anniversary") ? 0 : 1
+        }
+        return -1
     }
 
     /// A piece of a number, when the rest is hidden: "/102" (the set's size) or "OP18-" (the One Piece set)

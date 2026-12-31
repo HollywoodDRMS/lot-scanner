@@ -9,14 +9,14 @@ import zlib
 import numpy as np
 
 FIELDS = ["picture", "noPicture", "numberSame", "numberClose", "numberOtherSet", "numberDifferent", "name", "hpSame", "hpDifferent",
-          "setSame", "setDifferent", "languageSame", "languageDifferent", "yearFits", "yearWrong", "special"]
+          "setSame", "setDifferent", "languageSame", "languageDifferent", "yearFits", "yearWrong", "special", "stampFits", "stampWrong", "stampMissing"]
 
 
 def features(o):
     n = o["number"]
     return [o["picture"] if o["hasPicture"] else 0, 0 if o["hasPicture"] else 1, n == 1, n == 0.5, n == -0.5, n == -1,
             o["name"] - 0.6 if o["name"] >= 0 else 0, o["hp"] > 0, o["hp"] < 0, o["set"] > 0, o["set"] < 0, o["language"] > 0, o["language"] < 0,
-            o["year"] > 0, o["year"] < 0, bool(o["special"])]
+            o["year"] > 0, o["year"] < 0, bool(o["special"]), o.get("stamp", 0) == 1, o.get("stamp", 0) == -1, o.get("stamp", 0) == -0.5]
 
 
 def report(expected, results):
@@ -80,7 +80,7 @@ def fit(expected, results):
         t = truth.get(r["photo"])
         if t in ids:
             rows.append((zlib.crc32(str(t).encode()) % 2, np.array([features(o) for o in r["options"]], float), ids.index(t)))
-    start = np.array([30, -3, 4, .5, -1, -3, 4, .7, -1.5, 2, -1.5, 1, -4, .3, -1.5, -1], float)
+    start = np.array([30, -3, 4, .5, -1, -3, 4, .7, -1.5, 2, -1.5, 1, -4, .3, -1.5, -1, 5, -5, -1.5], float)
 
     def loss(w, part, keep=0.02):
         s = 0

@@ -29,10 +29,13 @@ enum CardReader {
         let boxes = findRectangles(ci) + (contrast(ci).map { findRectangles($0) } ?? []) + CardFinder.find(cg)
         let quads = mostCardLike(ci, boxes)
         let read = quads.compactMap { q in readCard(ci, q, index: index).map { (q, $0) } }
-        var found = wholeCards(ci, read, index: index).filter { card in
+        let all = wholeCards(ci, read, index: index)
+        var found = all.filter { card in
             // looks like no card at all and has no readable text: probably not a card
             !(quads.count > 1 && card.match.confidence == .none && card.text.name.isEmpty && card.text.number == nil && likeness(card) < 0.5)
         }
+        // never nothing at all: show the best try, so it can be fixed by hand
+        if found.isEmpty, let best = all.max(by: { likeness($0) < likeness($1) }) { found = [best] }
         if quads.count >= 2 { found += recoverMissed(ci, cards: quads, index: index) }
         // reading order: top to bottom, then left to right
         return found.sorted { a, b in
@@ -51,7 +54,10 @@ enum CardReader {
             return q.isEmpty ? [findDocument(ci) ?? Quad.whole] : q
         }
         func score(_ q: Quad) -> Float {
-            flatten(ci, q).flatMap { bestLook(ci, q, $0, pictures, quick: true) }?.top ?? 0
+            guard let look = flatten(ci, q).flatMap({ bestLook(ci, q, $0, pictures, quick: true) }) else { return 0 }
+            guard look.top < 0.6, let hidden = PhotoCheck.map(look.image), hidden.share > 0.03, let clean = PhotoCheck.paintOver(look.image, hidden),
+                  let print = CardVision.shared.fingerprint(clean) else { return look.top }
+            return max(look.top, pictures.compare(print).max() ?? 0)
         }
         var different: [Quad] = []
         for q in boxes where !different.contains(where: { $0.nearlySame(as: q) }) { different.append(q) }
@@ -64,10 +70,14 @@ enum CardReader {
         for (q, like) in scored.sorted(by: { $0.1 > $1.1 }) where like > 0.55 && !kept.contains(where: { overlap($0.box, q.box) > 0.4 }) {
             kept.append(q)
         }
-        // boxes that look like no known card stay too, unless they belong to a card that was found or go around one
-        let rest = tidy(scored.filter { s in s.1 <= 0.55 && !kept.contains { overlap($0.box, s.0.box) > 0.4 } }.map(\.0), aspectFix: aspect)
-        let all = kept + (kept.isEmpty ? rest : rest.filter { $0.box != Quad.whole.box })
-        return all.isEmpty ? [Quad.whole] : all
+        // boxes that look like no known card stay too (glare can hide most of one), the likeliest first, unless they belong to a
+        // card that was found or go around one. The whole photo only counts when there's nothing else.
+        // (between equally unlikely ones a bigger box wins: it's rather the whole card than a part of it)
+        func worth(_ s: (Quad, Float)) -> CGFloat { CGFloat(s.1) + 0.15 * (s.0.box.width * s.0.box.height).squareRoot() }
+        for (q, _) in scored.sorted(by: { worth($0) > worth($1) }) where q.box != Quad.whole.box && !kept.contains(where: { overlap($0.box, q.box) > 0.3 }) {
+            kept.append(q)
+        }
+        return kept.isEmpty ? [Quad.whole] : kept
     }
 
     /// Fast, for the live camera: both finders, sorted out by their shape alone
@@ -160,6 +170,13 @@ enum CardReader {
             if text.name.isEmpty, before.japanese == text.japanese { text.name = before.name }
         }
         if text.number == nil { text.part = CardText.findPartOfNumber(in: text.lines) }
+        text.stamp = CardText.findStamp(in: text.lines)
+        if text.stamp == nil, close.contains(where: { $0.set.game == .onepiece && CardText.compareStamp("", $0) < 0 }) {
+            // a card like it exists with a gold stamp, just above the rules text: look there again
+            let lines = readStrip(look.image, from: 0.46, to: 0.62)
+            text.lines += lines
+            text.stamp = CardText.findStamp(in: lines) ?? ""
+        }
         let match = Identifier.identify(text, likeness: look.likeness, pictures: pictures, index: index, languageKnown: languageKnown, hidden: hidden)
         let problems = PhotoCheck.problems(look.image, map: hidden, text: text, card: match.confidence == .none ? nil : match.card,
                                            corners: corners, photo: ci.extent.size)
@@ -229,23 +246,33 @@ enum CardReader {
         return best.0
     }
 
-    /// Reads the place where the name is again, bigger and with more contrast (the top, or near the bottom on One Piece cards)
-    private static func sharpenName(_ text: inout CardText, _ cg: CGImage) {
-        let onePiece = text.number?.number.contains("-") == true
+    /// Reads one strip across the card again, bigger and with more contrast
+    private static func stripLines(_ cg: CGImage, from: Double, to: Double) -> [Line] {
         let h = CGFloat(cg.height), w = CGFloat(cg.width)
-        guard let strip = cg.cropping(to: CGRect(x: 0, y: h * (onePiece ? 0.86 : 0.02), width: w, height: h * 0.1).integral) else { return }
+        guard let strip = cg.cropping(to: CGRect(x: 0, y: h * from, width: w, height: h * (to - from)).integral) else { return [] }
         let scale = CIFilter.lanczosScaleTransform()
         scale.inputImage = CIImage(cgImage: strip)
         scale.scale = 2
         scale.aspectRatio = 1
-        guard let bigger = scale.outputImage, let strong = contrast(bigger), let big = context.createCGImage(strong, from: strong.extent) else { return }
+        guard let bigger = scale.outputImage, let strong = contrast(bigger), let big = context.createCGImage(strong, from: strong.extent) else { return [] }
         let request = VNRecognizeTextRequest()
         request.recognitionLevel = .accurate
         request.usesLanguageCorrection = false
         try? VNImageRequestHandler(cgImage: big, options: [:]).perform([request])
-        let lines: [Line] = (request.results ?? []).compactMap { r in
+        return (request.results ?? []).compactMap { r in
             r.topCandidates(1).first.map { Line(text: $0.string, confidence: $0.confidence, box: r.boundingBox) }
         }
+    }
+
+    private static func readStrip(_ cg: CGImage, from: Double, to: Double) -> [String] {
+        stripLines(cg, from: from, to: to).map(\.text)
+    }
+
+    /// Reads the place where the name is again, bigger and with more contrast (the top, or near the bottom on One Piece cards)
+    private static func sharpenName(_ text: inout CardText, _ cg: CGImage) {
+        let onePiece = text.number?.number.contains("-") == true
+        let from = onePiece ? 0.86 : 0.02
+        let lines = stripLines(cg, from: from, to: from + 0.1)
         text.name = name(from: lines, japanese: false) ?? ""
         if text.hp == 0, !onePiece { text.hp = CardText.findHP(in: lines.map(\.text)) }
         text.lines += lines.map(\.text)

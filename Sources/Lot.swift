@@ -584,7 +584,7 @@ final class LotStore: ObservableObject {
                 let options: [[String: Any]] = (weighed[c.id] ?? []).map { w in
                     ["id": w.card.id, "score": w.score, "chance": w.chance, "picture": w.signals.picture, "likeness": w.signals.likeness,
                      "hasPicture": w.signals.hasPicture, "number": w.signals.number, "name": w.signals.name, "hp": w.signals.hp,
-                     "set": w.signals.set, "language": w.signals.language, "year": w.signals.year, "special": w.signals.special]
+                     "set": w.signals.set, "language": w.signals.language, "year": w.signals.year, "special": w.signals.special, "stamp": w.signals.stamp]
                 }
                 report.append([
                     "options": options, "chance": c.chance ?? 0, "language": language(c), "printingOpen": printingOpen(c),
