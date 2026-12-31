@@ -81,11 +81,12 @@ enum CardReader {
     }
 
     /// Fast, for the live camera: both finders, sorted out by their shape alone
-    static func findCards(_ ci: CIImage, minimumSize: Float) -> [Quad] {
+    /// - Parameter both: also use the second finder (CardFinder)
+    static func findCards(_ ci: CIImage, minimumSize: Float, both: Bool = true) -> [Quad] {
         let e = ci.extent
         let k = 240 / max(e.width, e.height, 1)
         let small = ci.transformed(by: CGAffineTransform(translationX: -e.minX, y: -e.minY)).transformed(by: CGAffineTransform(scaleX: k, y: k))
-        let outlines = context.createCGImage(small, from: small.extent.integral).map { CardFinder.find($0, quick: true) } ?? []
+        let outlines = !both ? [] : context.createCGImage(small, from: small.extent.integral).map { CardFinder.find($0, quick: true) } ?? []
         let least = CGFloat(minimumSize)
         return tidy(findRectangles(ci, minimumSize: minimumSize) + outlines.filter { min($0.box.width, $0.box.height) >= least },
                     aspectFix: e.width / max(e.height, 1))

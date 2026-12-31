@@ -199,7 +199,8 @@ jobs:
           cp "$docs/share-preview.png" shots/share-preview.png || true
           # 3) live scan, with a test photo sliding past like a camera moving over the table
           rec_run live 45 -fakeCamera lot-1-table.jpg
-          rec_run live-glare 16 -fakeCamera lot-5-problems.jpg
+          cp "$docs/live-times.txt" shots/live-times.txt || true; cat shots/live-times.txt
+          rec_run live-glare 30 -fakeCamera lot-5-problems.jpg
           ls -la shots
 
       - name: Keep the screenshots with this run

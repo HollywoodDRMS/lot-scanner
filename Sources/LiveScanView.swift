@@ -49,6 +49,12 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
     private var index = CardIndex(cards: [], japaneseNames: [])
     private var state: [LiveTrack] = []
     private var busy = false
+    /// How long a card may be out of sight and still be the same one. A slow phone sees fewer frames, so it waits longer.
+    private var patience = 0.6
+    private var lastFrame = Date.distantPast
+    private var outlinesAt = Date.distantPast
+    /// Test iPhone: how long frames and reads take
+    private var times: (frames: [Double], reads: [Double]) = ([], [])
     private var stackLast: Int?
     private var stackCandidate: Int?
     private var stackSawEmpty = true
@@ -146,20 +152,36 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
     private func process(_ ci: CIImage) {
         let now = Date()
         let size = ci.extent.size
-        var quads = CardReader.findCards(ci, minimumSize: mode == .stack ? 0.3 : 0.1)
+        patience = max(0.6, min(4, now.timeIntervalSince(lastFrame) * 2.5))
+        lastFrame = now
+        // the second finder only looks a few times a second: Apple's is enough to keep following a card
+        let fresh = now.timeIntervalSince(outlinesAt) > 0.25
+        var quads = CardReader.findCards(ci, minimumSize: mode == .stack ? 0.3 : 0.1, both: fresh)
+        if fresh { outlinesAt = now }
         if mode == .stack {
             quads = Array(quads.sorted { $0.box.width * $0.box.height > $1.box.width * $1.box.height }.prefix(1))
             processStack(ci, quads.first, now: now)
         } else {
             for q in quads { follow(ci, q, now: now) }
             // forget cards gone for a while (added ones are kept a little longer, to spot them coming back)
-            state.removeAll { now.timeIntervalSince($0.lastSeen) > ($0.added ? 4 : 1.2) }
+            state.removeAll { now.timeIntervalSince($0.lastSeen) > ($0.added ? max(4, patience * 2) : patience * 2) }
         }
-        let snapshot = state.filter { now.timeIntervalSince($0.lastSeen) < 0.6 }
+        let snapshot = state.filter { now.timeIntervalSince($0.lastSeen) < patience }
+        note(frame: Date().timeIntervalSince(now))
         DispatchQueue.main.async {
             self.frameSize = size
             self.tracks = snapshot
         }
+    }
+
+    private func note(frame: Double? = nil, read: Double? = nil) {
+        guard UserDefaults.standard.string(forKey: "fakeCamera") != nil else { return }
+        if let frame { times.frames.append(frame) }
+        if let read { times.reads.append(read) }
+        func middle(_ v: [Double]) -> String { v.isEmpty ? "-" : String(format: "%.2f s", v.sorted()[v.count / 2]) }
+        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        try? "\(times.frames.count) frames, \(middle(times.frames)) each; \(times.reads.count) cards read, \(middle(times.reads)) each\n"
+            .write(to: docs.appendingPathComponent("live-times.txt"), atomically: true, encoding: .utf8)
     }
 
     private func corners(_ q: CardReader.Quad) -> [CGPoint] {
@@ -170,7 +192,7 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
     /// reading queue), and add each card once
     private func follow(_ ci: CIImage, _ q: CardReader.Quad, now: Date) {
         let box = q.screenBox
-        var i = state.firstIndex { now.timeIntervalSince($0.lastSeen) < 0.6 && CardReader.overlap($0.box, box) > 0.3 }
+        var i = state.firstIndex { now.timeIntervalSince($0.lastSeen) < patience && CardReader.overlap($0.box, box) > 0.3 }
         if i == nil {
             state.append(LiveTrack(corners: corners(q), box: box))
             i = state.count - 1
@@ -186,9 +208,12 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
         let trackID = state[k].id
         let index = self.index, before = state[k].read
         readQueue.async {
+            let started = Date()
             let found = CardReader.readCard(ci, q, index: index, before: before)
+            let took = Date().timeIntervalSince(started)
             self.queue.async {
                 self.reading = false
+                self.note(read: took)
                 if let found { self.apply(found, to: trackID) }
             }
         }
