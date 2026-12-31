@@ -136,6 +136,89 @@ final class IdentifyTests: XCTestCase {
         XCTAssertEqual(hypot((q.bottomLeft.x - q.topLeft.x) * 900, (q.bottomLeft.y - q.topLeft.y) * 1200), 700, accuracy: 15)
     }
 
+    private func map(glare: [Int] = [], covered: [Int] = []) -> HiddenMap {
+        HiddenMap(glare: (0..<140).map { glare.contains($0) ? 1 : 0 }, covered: (0..<140).map { covered.contains($0) ? 1 : 0 })
+    }
+
+    /// Glare on the bottom left hides the number on new cards but not on old ones (theirs is at the bottom right)
+    func testKnowsWhatGlareHides() {
+        let m = map(glare: [130, 131, 132, 133])
+        XCTAssertEqual(m.parts(m.glare, game: .pokemon, year: 2024), [.number])
+        XCTAssertEqual(m.parts(m.glare, game: .pokemon, year: 1999), [])
+        XCTAssertTrue(m.parts(map(covered: [1, 2, 3, 4, 5, 11, 12, 13, 14]).covered, game: .pokemon, year: 2024).contains(.name))
+    }
+
+    /// A number misread through glare doesn't count against the card whose picture fits, and half a number still helps
+    func testHiddenNumberSaysNothing() {
+        let cards = [card(1, "Pikachu", "58/102"), card(2, "Pikachu", "60/64")]
+        var text = CardText()
+        text.name = "Pikachu"
+        text.number = CardText.CardNumber(number: "12", total: "99")
+        let seen = identify(text, cards, [0.85, 0.80])
+        let hidden = Identifier.identify(text, likeness: [0.85, 0.80], pictures: pictures([1, 2]), index: CardIndex(cards: cards, japaneseNames: []),
+                                         languageKnown: true, hidden: map(glare: [136, 137, 138, 139]))
+        XCTAssertLessThan(seen.candidates[0].signals.number, 0)
+        XCTAssertEqual(hidden.candidates[0].signals.number, 0)
+        text.number = nil
+        text.part = "/64"
+        XCTAssertEqual(identify(text, cards, [0.82, 0.82]).card?.id, 2)
+    }
+
+    func testPartOfANumber() {
+        XCTAssertEqual(CardText.findPartOfNumber(in: ["Illus. Ken", "/102"]), "/102")
+        XCTAssertEqual(CardText.findPartOfNumber(in: ["OP18-"]), "OP18-")
+        XCTAssertNil(CardText.findPartOfNumber(in: ["30x", "weakness"]))
+    }
+
+    /// A white spot on a plain card is painted over in the card's own colour
+    func testPaintsOverGlare() throws {
+        let f = UIGraphicsImageRendererFormat()
+        f.scale = 1
+        let img = UIGraphicsImageRenderer(size: CGSize(width: 224, height: 308), format: f).image { c in
+            UIColor(red: 0, green: 0, blue: 1, alpha: 1).setFill()
+            c.fill(CGRect(x: 0, y: 0, width: 224, height: 308))
+            UIColor.white.setFill()
+            c.fill(CGRect(x: 95, y: 138, width: 34, height: 34))
+        }
+        let spots = [5, 6, 7, 8].flatMap { y in [3, 4, 5, 6].map { y * 10 + $0 } }
+        let out = try XCTUnwrap(PhotoCheck.paintOver(img.cgImage!, map(glare: spots)))
+        let data = try XCTUnwrap(out.dataProvider?.data as Data?)
+        let i = 154 * out.bytesPerRow + 112 * 4
+        XCTAssertLessThan(data[i], 60, "red in the middle")
+        XCTAssertGreaterThan(data[i + 2], 200, "blue in the middle")
+    }
+
+    func testSpotsBlur() throws {
+        func page(_ size: CGFloat) -> CGImage {
+            UIGraphicsImageRenderer(size: CGSize(width: 448, height: 616)).image { c in
+                UIColor.white.setFill()
+                c.fill(CGRect(x: 0, y: 0, width: 448, height: 616))
+                UIColor.black.setFill()
+                for y in stride(from: 0, to: 616, by: size * 2) { c.fill(CGRect(x: 0, y: y, width: 448, height: size)) }
+            }.cgImage!
+        }
+        let sharp = try XCTUnwrap(PhotoCheck.measure(page(6))).sharp
+        let small = UIGraphicsImageRenderer(size: CGSize(width: 40, height: 55)).image { _ in
+            UIImage(cgImage: page(30)).draw(in: CGRect(x: 0, y: 0, width: 40, height: 55))
+        }
+        XCTAssertGreaterThan(sharp, 0.3)
+        XCTAssertLessThan(try XCTUnwrap(PhotoCheck.measure(small.cgImage!)).sharp, sharp / 2)
+    }
+
+    /// The real network, when it's inside the app: a clean card has nothing on it, a big white spot is found
+    func testGlareNetworkRuns() throws {
+        try XCTSkipUnless(PhotoCheck.ready, "built without the photo check network")
+        let img = UIGraphicsImageRenderer(size: CGSize(width: 630, height: 880)).image { c in
+            UIColor.orange.setFill()
+            c.fill(CGRect(x: 0, y: 0, width: 630, height: 880))
+            UIColor.blue.setFill()
+            c.fill(CGRect(x: 60, y: 100, width: 510, height: 330))
+        }
+        let m = try XCTUnwrap(PhotoCheck.map(img.cgImage!))
+        XCTAssertEqual(m.glare.count, 140)
+        XCTAssertLessThan(m.share, 0.1)
+    }
+
     func testEmptyTableHasNoCards() {
         let img = UIGraphicsImageRenderer(size: CGSize(width: 600, height: 800)).image { c in
             UIColor.brown.setFill()

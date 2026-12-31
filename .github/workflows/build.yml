@@ -190,6 +190,7 @@ jobs:
           rec_run photo 12 -autoPhoto 1
           rec_run detail 12 -autoDetail 1 -testDeal 3
           rec_run unsure 12 -autoDetail 1 -detailUnsure 1
+          rec_run problem 12 -autoDetail 1 -detailProblem 1
           rec_run collection 10 -autoCollection 1
           rec_run settings 10 -autoSettings 1
           rec_run grading 14 -autoDetail 1 -detailBottom 1
@@ -198,6 +199,7 @@ jobs:
           cp "$docs/share-preview.png" shots/share-preview.png || true
           # 3) live scan, with a test photo sliding past like a camera moving over the table
           rec_run live 45 -fakeCamera lot-1-table.jpg
+          rec_run live-glare 16 -fakeCamera lot-5-problems.jpg
           ls -la shots
 
       - name: Keep the screenshots with this run

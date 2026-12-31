@@ -60,6 +60,13 @@ def report(expected, results):
           "  ".join(f"{i * 20}-{i * 20 + 20}%: {b[1]}/{b[0]}" for i, b in enumerate(bins)))
     if sure:
         print(f"when marked sure it was right {sure_right} of {sure} times ({100 * sure_right / sure:.1f}%)")
+    # did it notice what was wrong with the photo?
+    for name, key, real in (("glare", "glareOn", lambda t: t["glare"] > 0.03), ("finger", "coveredOn", lambda t: t["finger"])):
+        seen = [(real(e["truth"]), e["truth"][name] == 0 if name == "glare" else not e["truth"]["finger"], bool(r.get(key)))
+                for e in expected if e.get("truth") for r in [max(got.get(e["photo"], []), key=lambda x: x["chance"], default=None)] if r]
+        yes, no = [s for a, _, s in seen if a], [s for _, b, s in seen if b]
+        if yes and no:
+            print(f"{name}: noticed in {sum(yes)} of {len(yes)} photos that have it, wrongly in {sum(no)} of {len(no)} that don't")
     print("\nwrong:")
     print("\n".join(lines))
 

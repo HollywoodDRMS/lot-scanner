@@ -133,7 +133,7 @@ def finish(img, rnd):
 def main(out_dir, fake=False, cards_path=None):
     os.makedirs(out_dir, exist_ok=True)
     rnd = random.Random(7)
-    cards = fake_cards(30) if fake else pick_cards(30, 11)
+    cards = fake_cards(34) if fake else pick_cards(34, 11)
     print(f"{len(cards)} card pictures")
     expected = {}
     W, H = 4032, 3024
@@ -193,6 +193,32 @@ def main(out_dir, fake=False, cards_path=None):
             img = finish(camera_angle(img, rnd, 0.03), rnd)
             img.save(os.path.join(out_dir, "lot-4-japanese.jpg"), quality=88)
             expected["lot-4-japanese.jpg"] = [{k: c[k] for k in ("name", "number", "set")} for c in jp]
+
+    # 5) four cards with something wrong: glare on the number, glare on the name, a finger on the corner, blurry
+    lot = cards[30:34]
+    if len(lot) == 4:
+        img = table(W, H, rnd)
+        spots = [(1150, 800), (2880, 800), (1150, 2240), (2880, 2240)]
+        for c, (x, y) in zip(lot, spots):
+            place(img, c["img"], x, y, 1250, rnd.uniform(-4, 4))
+        x, y = spots[3]
+        area = (x - 560, y - 720, x + 560, y + 720)
+        img.paste(img.crop(area).filter(ImageFilter.GaussianBlur(9)), area)
+        light = Image.new("L", (W, H), 0)
+        ld = ImageDraw.Draw(light)
+        x, y = spots[0]
+        ld.ellipse([x - 520, y + 470, x + 520, y + 690], fill=250)
+        x, y = spots[1]
+        ld.ellipse([x - 480, y - 640, x + 160, y - 440], fill=250)
+        light = light.filter(ImageFilter.GaussianBlur(24))
+        img = Image.composite(Image.new("RGB", (W, H), (255, 255, 252)), img, light)
+        x, y = spots[2]
+        finger = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(finger).rounded_rectangle([x + 170, y + 420, x + 480, y + 1000], radius=150, fill=255)
+        img.paste((214, 160, 128), (0, 0), finger.filter(ImageFilter.GaussianBlur(3)))
+        img = finish(camera_angle(img, rnd, 0.02), rnd)
+        img.save(os.path.join(out_dir, "lot-5-problems.jpg"), quality=86)
+        expected["lot-5-problems.jpg"] = [{k: c[k] for k in ("name", "number", "set")} for c in lot]
 
     with open(os.path.join(out_dir, "expected.json"), "w", encoding="utf-8") as f:
         json.dump(expected, f, ensure_ascii=False, indent=1)
