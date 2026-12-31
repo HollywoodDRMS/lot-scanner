@@ -24,8 +24,8 @@ def table(h, w, rnd):
     return np.clip(base + noise[..., None] * rnd.uniform(2, 12), 0, 255)
 
 
-def photo(card, rnd, level="normal", size=900, angle=None):
-    """card: BGR uint8. Returns a photo of the one card (BGR uint8) and where its corners are (tl, tr, br, bl)"""
+def photo(card, rnd, level="normal", size=900, angle=None, truth=None):
+    """card: BGR uint8. truth: a dict that gets what was done to the photo. Returns a photo of the one card (BGR uint8) and where its corners are (tl, tr, br, bl)"""
     k = {"clear": 0.45, "normal": 1.0, "hard": 1.8}[level]
     ch = size
     cw = int(ch * 63 / 88)
@@ -63,19 +63,23 @@ def photo(card, rnd, level="normal", size=900, angle=None):
         warped = warped * 0.93 + 15
     out = out * (1 - mask) + warped * mask
     # glare
+    shiny = np.zeros((H, W), np.float32)
     for _ in range(int(rnd.integers(0, 2 + int(k)))):
         g = np.zeros((H, W), np.float32)
         x, y = rnd.uniform(0.2, 0.8) * W, rnd.uniform(0.15, 0.85) * H
         cv2.ellipse(g, (int(x), int(y)), (int(rnd.uniform(0.05, 0.16) * W * k), int(rnd.uniform(0.02, 0.09) * H * k)),
                     rnd.uniform(0, 180), 0, 360, 1.0, -1)
         g = cv2.GaussianBlur(g, (0, 0), rnd.uniform(8, 28))
-        out = out + (255 - out) * g[..., None] * rnd.uniform(0.35, 0.8) * min(1.2, k)
+        strength = rnd.uniform(0.35, 0.8) * min(1.2, k)
+        out = out + (255 - out) * g[..., None] * strength
+        shiny = np.maximum(shiny, g * strength)
     # light: brightness, contrast, warm or cold, uneven
     grad = np.linspace(1 - 0.18 * k * rnd.random(), 1 + 0.1 * k * rnd.random(), W)[None, :, None]
     out = (out - 128) * rnd.uniform(1 - 0.22 * k, 1 + 0.12 * k) + 128 + rnd.uniform(-32, 20) * k
     out = out * grad * (1 + rnd.uniform(-0.09, 0.09, 3) * k)
     # a finger or another card over one corner or edge
-    if level == "hard" and rnd.random() < 0.35:
+    finger = level == "hard" and rnd.random() < 0.35
+    if finger:
         x, y = dst[int(rnd.integers(0, 4))]
         cv2.ellipse(out, (int(x), int(y)), (int(cw * 0.13), int(ch * 0.12)), rnd.uniform(0, 180), 0, 360, (120, 150, 205), -1)
     out = np.clip(out, 0, 255)
@@ -90,6 +94,10 @@ def photo(card, rnd, level="normal", size=900, angle=None):
         kernel = cv2.warpAffine(kernel, rot, (n, n))
         out = cv2.filter2D(out, -1, kernel / max(kernel.sum(), 1e-3))
     out = np.clip(out + rnd.normal(0, 3.0 * k, out.shape), 0, 255).astype(np.uint8)
+    if truth is not None:
+        on = mask[..., 0] > 0.5
+        # glare: the share of the card where it hides more than half of the print
+        truth.update(glare=round(float((shiny[on] > 0.5).mean()), 4), finger=bool(finger), blur=round(float(s / size * 900), 2))
     ok, data = cv2.imencode(".jpg", out, [cv2.IMWRITE_JPEG_QUALITY, int(rnd.uniform(94 - 18 * k, 95))])
     return cv2.imdecode(data, 1), dst
 

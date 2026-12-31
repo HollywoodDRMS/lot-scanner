@@ -59,13 +59,14 @@ def main(catalog, qdir, out, count=420):
             clean = japanese_print(clean)
         r = np.random.default_rng([q["id"], messy.LEVELS.index(level), take, 77])
         turn = {4: 90, 9: 180}.get(n % 12)
-        p, _ = messy.photo(clean, r, level, size=1300, angle=None if turn is None else turn + r.uniform(-5, 5))
+        truth = {}
+        p, _ = messy.photo(clean, r, level, size=1300, angle=None if turn is None else turn + r.uniform(-5, 5), truth=truth)
         name = f"p{n:04d}.jpg"
         cv2.imwrite(os.path.join(out, name), p, [cv2.IMWRITE_JPEG_QUALITY, 90])
         c = cards[q["id"]]
         expected.append({"photo": name, "id": q["id"], "same": q["same"], "kind": q["kind"], "level": level, "language": lang,
                          "name": q["name"], "number": q["number"], "set": q["set"], "turned": turn is not None,
-                         "printings": len(c[6])})
+                         "printings": len(c[6]), "truth": truth})
     json.dump(expected, open(os.path.join(out, "expected.json"), "w"), ensure_ascii=False, indent=0)
     print(len(expected), "photos")
 
