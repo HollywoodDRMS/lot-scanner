@@ -64,9 +64,10 @@ enum CardReader {
                 guard let flat = flatten(ci, t), let look = bestLook(ci, t, flat, pictures, quick: true) else { continue }
                 if look.top > best?.1 ?? 0 { best = (t, look.top) }
             }
-            if let best, best.1 > 0.6, Double(best.1) > likeness(card) + 0.1,
+            // (reading the whole card afterwards has the last word)
+            if let best, best.1 > 0.5, Double(best.1) > likeness(card) + 0.08,
                !done.contains(where: { overlap($0.0.box, best.0.box) > 0.4 }),
-               let whole = readCard(ci, best.0, index: index), whole.match.confidence != .none {
+               let whole = readCard(ci, best.0, index: index), whole.match.confidence != .none, likeness(whole) > 0.6 {
                 done.append((best.0, whole))
                 left.removeAll { best.0.box.contains($0.0.center) }
             } else {
@@ -298,7 +299,8 @@ enum CardReader {
             let wide = side(topLeft, topRight) + side(bottomLeft, bottomRight) >= side(topLeft, bottomLeft) + side(topRight, bottomRight)
             let c = wide ? [topLeft, topRight, bottomRight, bottomLeft] : [topRight, bottomRight, bottomLeft, topLeft]
             // left, right, top and bottom of the part on a card (0 to 1); upside-down cards are the same parts mirrored
-            let parts: [(CGFloat, CGFloat, CGFloat, CGFloat)] = [(0.105, 0.895, 0.115, 0.5), (0.06, 0.94, 0.1, 0.48), (0, 1, 0, 0.5), (0, 1, 0.5, 1)]
+            let parts: [(CGFloat, CGFloat, CGFloat, CGFloat)] = [(0.105, 0.895, 0.115, 0.5), (0.06, 0.94, 0.1, 0.48), (0, 1, 0, 0.5), (0, 1, 0.5, 1),
+                                                                    (0, 1, 0.54, 1), (0.03, 0.97, 0.52, 0.98), (0.03, 0.97, 0.03, 0.5)]
             return (parts + parts.prefix(2).map { ($0.0, $0.1, 1 - $0.3, 1 - $0.2) }).compactMap { x0, x1, y0, y1 in
                 func corner(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
                     let u = (x - x0) / (x1 - x0), v = (y - y0) / (y1 - y0)
