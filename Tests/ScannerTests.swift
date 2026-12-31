@@ -93,6 +93,21 @@ final class IdentifyTests: XCTestCase {
         XCTAssertTrue(out.allSatisfy { $0.isFinite && abs($0) <= 1.001 })
     }
 
+    /// The picture frame of an old card, straight or lying on its side, leads back to the whole card
+    func testFindsTheWholeCardFromItsPictureFrame() {
+        // a card 0.4 wide and 0.56 tall with its top left corner at (0.2, 0.9), Vision's bottom-left origin, square photo
+        func at(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: 0.2 + 0.4 * x, y: 0.9 - 0.56 * y) }
+        let frame = CardReader.Quad(topLeft: at(0.105, 0.115), topRight: at(0.895, 0.115), bottomRight: at(0.895, 0.5), bottomLeft: at(0.105, 0.5))
+        let whole = frame.asPartOfACard(aspect: 1)[0]
+        XCTAssertEqual(whole.box.minX, 0.2, accuracy: 0.001)
+        XCTAssertEqual(whole.box.width, 0.4, accuracy: 0.001)
+        XCTAssertEqual(whole.box.maxY, 0.9, accuracy: 0.001)
+        XCTAssertEqual(whole.box.height, 0.56, accuracy: 0.001)
+        // the same corners named the other way round (the card on its side)
+        let turned = CardReader.Quad(topLeft: frame.bottomLeft, topRight: frame.topLeft, bottomRight: frame.topRight, bottomLeft: frame.bottomRight)
+        XCTAssertTrue(turned.asPartOfACard(aspect: 1).contains { abs($0.box.minX - 0.2) < 0.001 && abs($0.box.height - 0.56) < 0.001 })
+    }
+
     func testArtworkPicksBetweenCardsWithTheSameNumber() {
         // the three Gunko leaders all say OP18-060
         let cards = [card(1, "Saint Gunko", "OP18-060", game: .onepiece), card(2, "Saint Gunko (Alternate Art)", "OP18-060", game: .onepiece),

@@ -44,15 +44,16 @@ struct CardDetailView: View {
             VStack(alignment: .leading, spacing: 16) {
                 HStack(alignment: .top, spacing: 12) {
                     VStack(spacing: 6) {
-                        LocalImage(url: LotStore.cropURL(card.id))
-                            .aspectRatio(63.0 / 88.0, contentMode: .fit)
+                        // the picture fills a card-shaped space, so both stay the same size and inside the screen
+                        Color.clear.aspectRatio(63.0 / 88.0, contentMode: .fit)
+                            .overlay(LocalImage(url: LotStore.cropURL(card.id)))
                             .clipShape(RoundedRectangle(cornerRadius: 8))
                         Text("Your card").font(.system(size: 12)).foregroundStyle(Theme.soft)
                     }
                     VStack(spacing: 6) {
                         if let info {
-                            WebImage(urls: [info.bigImage, info.smallImage].compactMap { $0 })
-                                .aspectRatio(63.0 / 88.0, contentMode: .fit)
+                            Color.clear.aspectRatio(63.0 / 88.0, contentMode: .fit)
+                                .overlay(WebImage(urls: [info.bigImage, info.smallImage].compactMap { $0 }))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         } else {
                             RoundedRectangle(cornerRadius: 8).fill(Theme.panel)
@@ -236,8 +237,8 @@ struct CardDetailView: View {
             }
             if card.grade == nil, lot.language(card) == info.set.lang {
                 HStack(spacing: 8) {
-                    if let t = info.trend7 { TrendTag(change: nil, percent: t, label: "7 days") }
-                    if let t = info.trend30 { TrendTag(change: nil, percent: t, label: "30 days") }
+                    if let t = info.trend7(card.printing) { TrendTag(change: nil, percent: t, label: "7 days") }
+                    if let t = info.trend30, info.trend7(card.printing) != nil { TrendTag(change: nil, percent: t, label: "30 days") }
                 }
             }
             if let value = v.price {
@@ -378,6 +379,7 @@ struct CardDetailView: View {
             }
         }
         .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background(RoundedRectangle(cornerRadius: 12).fill(Theme.panel))
     }
 

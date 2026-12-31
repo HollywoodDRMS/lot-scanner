@@ -59,6 +59,11 @@ struct CardInfo: Identifiable, Hashable {
         return prices.first?.printing
     }
 
+    /// The 7-day change is known for the usual printing only
+    func trend7(_ printing: String?) -> Int? {
+        printing == nil || printing == defaultPrinting ? trend7 : nil
+    }
+
     func price(_ printing: String?) -> PricePoint? {
         prices.first(where: { $0.printing == (printing ?? defaultPrinting) }) ?? prices.first
     }

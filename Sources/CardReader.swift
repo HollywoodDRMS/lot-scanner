@@ -29,11 +29,10 @@ enum CardReader {
         // nothing card-shaped found: try the document finder, then treat the whole photo as one card
         if quads.isEmpty, let q = findDocument(ci) { quads = [q] }
         if quads.isEmpty { quads = [Quad.whole] }
-        var found: [FoundCard] = quads.compactMap { q in
-            guard let card = readCard(ci, q, index: index) else { return nil }
+        let read = quads.compactMap { q in readCard(ci, q, index: index).map { (q, $0) } }
+        var found = wholeCards(ci, read, index: index).filter { card in
             // looks like no card at all and has no readable text: probably not a card
-            if card.text.name.isEmpty && card.text.number == nil && quads.count > 1 && card.match.card == nil { return nil }
-            return card
+            !(quads.count > 1 && card.match.confidence == .none && card.text.name.isEmpty && card.text.number == nil && likeness(card) < 0.5)
         }
         if quads.count >= 2 { found += recoverMissed(ci, cards: quads, index: index) }
         // reading order: top to bottom, then left to right
@@ -42,6 +41,39 @@ enum CardReader {
             let ax = a.corners.map(\.x).reduce(0, +) / 4, bx = b.corners.map(\.x).reduce(0, +) / 4
             return abs(ay - by) > 0.08 ? ay < by : ax < bx
         }
+    }
+
+    private static func likeness(_ card: FoundCard) -> Double {
+        card.match.candidates.map(\.signals.likeness).max() ?? 0
+    }
+
+    /// On older cards the box finder can take the picture frame or the text half for a card of its own. Those look like
+    /// no card at all, so for each one: work out where the whole card would be, and use that when it does look like a card.
+    private static func wholeCards(_ ci: CIImage, _ read: [(Quad, FoundCard)], index: CardIndex) -> [FoundCard] {
+        func weak(_ c: FoundCard) -> Bool { c.match.confidence == .none && likeness(c) < 0.62 }
+        guard let pictures = CardVision.shared.index, CardVision.shared.ready, read.contains(where: { weak($0.1) }) else { return read.map(\.1) }
+        var done = read.filter { !weak($0.1) }
+        var left: [(Quad, FoundCard)] = []
+        for (q, card) in read where weak(card) {
+            // part of a card that was already put together
+            if done.contains(where: { $0.0.box.contains(q.center) }) { continue }
+            var tries = q.asPartOfACard(aspect: ci.extent.width / max(ci.extent.height, 1))
+            if read.count == 1 { tries += [findDocument(ci), Quad.whole].compactMap { $0 } }
+            var best: (Quad, Float)?
+            for t in tries {
+                guard let flat = flatten(ci, t), let look = bestLook(ci, t, flat, pictures, quick: true) else { continue }
+                if look.top > best?.1 ?? 0 { best = (t, look.top) }
+            }
+            if let best, best.1 > 0.6, Double(best.1) > likeness(card) + 0.1,
+               !done.contains(where: { overlap($0.0.box, best.0.box) > 0.4 }),
+               let whole = readCard(ci, best.0, index: index), whole.match.confidence != .none {
+                done.append((best.0, whole))
+                left.removeAll { best.0.box.contains($0.0.center) }
+            } else {
+                left.append((q, card))
+            }
+        }
+        return (done + left).map(\.1)
     }
 
     /// One card at one spot in the picture: straighten it, compare its picture, read it, and decide which card it is
@@ -114,7 +146,7 @@ enum CardReader {
 
     /// Tries the card each way up (and, when nothing fits well, cropped a little tighter or wider: sleeves, toploaders
     /// and cut-off edges) and keeps the one that looks most like a real card
-    private static func bestLook(_ ci: CIImage, _ q: Quad, _ flat: CIImage, _ pictures: CardVision.Index) -> Look? {
+    private static func bestLook(_ ci: CIImage, _ q: Quad, _ flat: CIImage, _ pictures: CardVision.Index, quick: Bool = false) -> Look? {
         func look(_ image: CIImage, _ turns: [CGImagePropertyOrientation]) -> (Look, CGImagePropertyOrientation)? {
             var best: (Look, CGImagePropertyOrientation)?
             for turn in turns {
@@ -130,7 +162,7 @@ enum CardReader {
         }
         let landscape = flat.extent.width > flat.extent.height
         guard var best = look(flat, landscape ? [.right, .left] : [.up, .down]) else { return nil }
-        if best.0.top < 0.8 {
+        if best.0.top < 0.8, !quick {
             for change in [-0.03, -0.06, 0.03] {
                 guard let other = flatten(ci, q.resized(by: change)), let l = look(other, [best.1]) else { continue }
                 if l.0.top > best.0.top + 0.01 { best = l }
@@ -223,7 +255,7 @@ enum CardReader {
                 guard box.width > w * 0.8, box.height > h * 0.8 else { continue }
                 let q = Quad(topLeft: CGPoint(x: box.minX, y: box.maxY), topRight: CGPoint(x: box.maxX, y: box.maxY),
                              bottomRight: CGPoint(x: box.maxX, y: box.minY), bottomLeft: CGPoint(x: box.minX, y: box.minY))
-                guard let card = readCard(ci, q, index: index), card.match.card != nil else { continue }
+                guard let card = readCard(ci, q, index: index), card.match.confidence != .none else { continue }
                 if best == nil || rank(card.match.confidence) > rank(best!.match.confidence) { best = card }
             }
             if let best {
@@ -257,6 +289,30 @@ enum CardReader {
                 CGPoint(x: min(1, max(0, c.x + (p.x - c.x) * (1 + change * 2))), y: min(1, max(0, c.y + (p.y - c.y) * (1 + change * 2))))
             }
             return Quad(topLeft: move(topLeft), topRight: move(topRight), bottomRight: move(bottomRight), bottomLeft: move(bottomLeft))
+        }
+        /// Where the whole card would be if this box is only its picture frame, its top half or its bottom half
+        /// - Parameter aspect: the photo's width divided by its height
+        func asPartOfACard(aspect: CGFloat) -> [Quad] {
+            func side(_ a: CGPoint, _ b: CGPoint) -> CGFloat { hypot((a.x - b.x) * aspect, a.y - b.y) }
+            // each part is wider than it is tall, so its long side runs across the card
+            let wide = side(topLeft, topRight) + side(bottomLeft, bottomRight) >= side(topLeft, bottomLeft) + side(topRight, bottomRight)
+            let c = wide ? [topLeft, topRight, bottomRight, bottomLeft] : [topRight, bottomRight, bottomLeft, topLeft]
+            // left, right, top and bottom of the part on a card (0 to 1); upside-down cards are the same parts mirrored
+            let parts: [(CGFloat, CGFloat, CGFloat, CGFloat)] = [(0.105, 0.895, 0.115, 0.5), (0.06, 0.94, 0.1, 0.48), (0, 1, 0, 0.5), (0, 1, 0.5, 1)]
+            return (parts + parts.prefix(2).map { ($0.0, $0.1, 1 - $0.3, 1 - $0.2) }).compactMap { x0, x1, y0, y1 in
+                func corner(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+                    let u = (x - x0) / (x1 - x0), v = (y - y0) / (y1 - y0)
+                    func mix(_ k: KeyPath<CGPoint, CGFloat>) -> CGFloat {
+                        (c[0][keyPath: k] * (1 - u) + c[1][keyPath: k] * u) * (1 - v) + (c[3][keyPath: k] * (1 - u) + c[2][keyPath: k] * u) * v
+                    }
+                    return CGPoint(x: mix(\.x), y: mix(\.y))
+                }
+                let all = [corner(0, 0), corner(1, 0), corner(1, 1), corner(0, 1)]
+                // mostly outside the photo: can't be it
+                guard all.allSatisfy({ $0.x > -0.08 && $0.x < 1.08 && $0.y > -0.08 && $0.y < 1.08 }) else { return nil }
+                let p = all.map { CGPoint(x: min(1, max(0, $0.x)), y: min(1, max(0, $0.y))) }
+                return Quad(topLeft: p[0], topRight: p[1], bottomRight: p[2], bottomLeft: p[3])
+            }
         }
         /// The box with a top-left origin (like the screen)
         var screenBox: CGRect { CGRect(x: box.minX, y: 1 - box.maxY, width: box.width, height: box.height) }

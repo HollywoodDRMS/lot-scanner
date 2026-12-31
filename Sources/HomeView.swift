@@ -493,7 +493,7 @@ struct LotRow: View {
                     if card.confidence == .check { Tag(text: "Check", color: Theme.warn) }
                     if card.confidence == .none { Tag(text: "Tap to fix", color: Theme.bad) }
                     if flag { Tag(text: "Pull", color: Theme.gold) }
-                    if let t = info?.trend7, abs(t) >= 5 { TrendTag(change: nil, percent: t, label: "") }
+                    if let t = info?.trend7(card.printing), abs(t) >= 5 { TrendTag(change: nil, percent: t, label: "") }
                 }
             }
             Spacer(minLength: 4)

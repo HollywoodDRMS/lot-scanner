@@ -315,7 +315,7 @@ final class LotStore: ObservableObject {
         var then = 0.0, known = false
         for c in cards {
             let v = value(c)
-            if let t = info(c)?.trend7, t > -100 {
+            if let t = info(c)?.trend7(c.printing), t > -100 {
                 then += v / (1 + Double(t) / 100)
                 known = true
             } else {
