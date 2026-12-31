@@ -1,0 +1,14 @@
+small picture: 169 x 0.428 s = 72.4 s
+text en-US: 40 x 1.762 s = 70.5 s
+fingerprint: 287 x 0.185 s = 53.1 s
+text: 46 x 1.147 s = 52.8 s
+full picture: 40 x 0.811 s = 32.4 s
+text ja-JP: 13 x 1.707 s = 22.2 s
+boxes: 10 x 0.248 s = 2.5 s
+compare: 287 x 0.005 s = 1.4 s
+identify: 40 x 0.030 s = 1.2 s
+photo problems: 40 x 0.012 s = 0.5 s
+second finder: 5 x 0.074 s = 0.4 s
+glare check: 40 x 0.007 s = 0.3 s
+sort: 40 x 0.006 s = 0.3 s
+centering: 38 x 0.002 s = 0.1 s

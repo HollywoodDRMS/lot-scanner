@@ -1,0 +1,52 @@
+
+lot-1-table.jpg: 9 found of 9
+  OK    Horsea 116/165 -> Horsea 116/165 (SV: Scarlet & Violet 151) sure $0.17
+  OK    Charmander 168/165 -> Charmander 168/165 (SV: Scarlet & Violet 151) sure $86.47
+  OK    Teal Mask Ogerpon ex 190/167 -> Teal Mask Ogerpon ex 190/167 (SV06: Twilight Masquerade) sure $3.93
+  OK    Lucky Helmet 158/167 -> Lucky Helmet 158/167 (SV06: Twilight Masquerade) sure $0.30
+  OK    Clemont's Quick Wit 167/191 -> Clemont's Quick Wit 167/191 (SV08: Surging Sparks) sure $0.11
+  OK    Feebas 41/191 -> Feebas 041/191 (SV08: Surging Sparks) sure $0.12
+  OK    Rotom Dex 159/149 -> Rotom Dex (Secret) 159/149 (SM Base Set) sure $5.80
+  OK    Paras 4/149 -> Paras 4/149 (SM Base Set) sure $0.14
+  OK    Meowscarada ex 271/193 -> Meowscarada ex 271/193 (SV02: Paldea Evolved) sure $10.17
+
+lot-2-scatter.jpg: 12 found of 12
+  OK    Oricorio 33/193 -> Oricorio 033/193 (SV02: Paldea Evolved) sure $0.22
+  OK    Blipbug 16/202 -> Blipbug (016) 016/202 (SWSH01: Sword & Shield Base Set) sure $0.10
+  OK    Grookey 10/202 -> Grookey (010) 010/202 (SWSH01: Sword & Shield Base Set) check $0.16
+  OK    Sneasel 25/111 -> Sneasel 025/111 (Neo Genesis) check $7.54
+  OK    Croconaw 31/111 -> Croconaw (31) 031/111 (Neo Genesis) sure $2.23
+  OK    Magmar 39/62 -> Magmar 39/62 (Fossil) sure $0.96
+  OK    Articuno 2/62 -> Articuno (2) 02/62 (Fossil) sure $78.54
+  OK    Parasol Lady 238/182 -> Parasol Lady 238/182 (SV04: Paradox Rift) sure $4.36
+  OK    Norman 168/182 -> Norman 168/182 (SV04: Paradox Rift) sure $0.10
+  OK    Fletchling 113/146 -> Fletchling 113/146 (XY Base Set) sure $0.28
+  OK    Venipede 51/146 -> Venipede 51/146 (XY Base Set) sure $0.20
+  OK    Lillipup 133/203 -> Lillipup 133/203 (SWSH07: Evolving Skies) sure $0.13
+
+lot-3-binder.jpg: 9 found of 9
+  OK    Regieleki 60/203 -> Regieleki 060/203 (SWSH07: Evolving Skies) check $0.27
+  OK    Full Heal 82/102 -> Full Heal 082/102 (Base Set (Shadowless)) check $2.06
+  OK    Poliwhirl 38/102 -> Poliwhirl 038/102 (Base Set (Shadowless)) sure $7.87
+  OK    Magearna V 128/195 -> Magearna V 128/195 (SWSH12: Silver Tempest) sure $0.71
+  OK    Venomoth 2/195 -> Venomoth 002/195 (SWSH12: Silver Tempest) sure $0.14
+  OK    Magikarp 44/198 -> Magikarp 044/198 (SV01: Scarlet & Violet Base Set) sure $0.19
+  OK    Arven 235/198 -> Arven 235/198 (SV01: Scarlet & Violet Base Set) sure $1.71
+  OK    Fearow 36/64 -> Fearow 36/64 (Jungle) sure $1.18
+  OK    Goldeen 53/64 -> Goldeen 53/64 (Jungle) sure $0.45
+
+lot-4-japanese.jpg: 6 found of 6
+  OK    Doduo 142/190 -> Doduo 142/190 (SV4a: Shiny Treasure ex) sure $0.07
+  OK    Thick Scales 164/193 -> Thick Scales 164/193 (M2a: High Class Pack: MEGA Dream ex) sure $0.11
+  OK    Mightyena 067/101 -> Mightyena 067/101 (SV6: Transformation Mask) sure $0.10
+  OK    Fezandipiti ex 489/742 -> Fezandipiti ex 489/742 (MC: Start Deck 100 Battle Collection) sure $3.12
+  OK    Helioptile 070/063 -> Helioptile 070/063 (m1S: Mega Symphonia) sure $1.53
+  OK    Mega Rayquaza ex 110/076 -> Mega Rayquaza ex 110/076 (M6: Storm Emeralda) sure $167.25
+
+lot-5-problems.jpg: 4 found of 4
+  OK    Zoroark 71/114 -> Zoroark 71/114 (Black and White) check $6.66
+  OK    Lightning Energy 108/114 -> Lightning Energy 108/114 (Black and White) check $4.62
+  OK    Muk 11/92 -> Muk 11/92 (EX Legend Maker) check $18.70
+  OK    Regirock ★ 91/92 -> Regirock Star 91/92 (EX Legend Maker) check $2200.00
+
+40 of 40 cards right, 0 wrong or extra
