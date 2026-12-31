@@ -53,6 +53,46 @@ final class IdentifyTests: XCTestCase {
                             index: CardIndex(cards: cards, japaneseNames: []), languageKnown: languageKnown)
     }
 
+    /// Comparing must give one answer per card, the same as working each one out by hand (a wrong size here once
+    /// crashed the app on every photo)
+    func testComparesWithALongList() {
+        let n = 5000, dim = 256
+        var d = Data("LSV1".utf8)
+        for v in [n, dim, 1] + Array(1...n) { withUnsafeBytes(of: UInt32(v).littleEndian) { d.append(contentsOf: $0) } }
+        var seed: UInt32 = 7
+        d.append(contentsOf: (0..<(n * dim)).map { _ -> UInt8 in seed = seed &* 1664525 &+ 1013904223; return UInt8(seed >> 24) })
+        let list = CardVision.Index(d)!
+        let print = Array(list.matrix[(1234 * dim)..<(1235 * dim)])
+        let out = list.compare(print)
+        XCTAssertEqual(out.count, n)
+        XCTAssertEqual(out.indices.max { out[$0] < out[$1] }, 1234)
+        for r in [0, 1, 1234, n - 1] {
+            let byHand = (0..<dim).reduce(Float(0)) { $0 + list.matrix[r * dim + $1] * print[$1] }
+            XCTAssertEqual(out[r], byHand, accuracy: 0.001)
+        }
+    }
+
+    /// The real network and the real card list, when they're inside the app (always on GitHub)
+    func testRealNetworkRuns() throws {
+        let vision = CardVision.shared
+        try XCTSkipUnless(vision.ready, "built without the picture data")
+        let f = UIGraphicsImageRendererFormat()
+        f.scale = 1
+        let img = UIGraphicsImageRenderer(size: CGSize(width: 630, height: 880), format: f).image { c in
+            UIColor.orange.setFill()
+            c.fill(CGRect(x: 0, y: 0, width: 630, height: 880))
+            UIColor.blue.setFill()
+            c.fill(CGRect(x: 60, y: 100, width: 510, height: 330))
+        }
+        let print = try XCTUnwrap(vision.fingerprint(img.cgImage!))
+        let list = try XCTUnwrap(vision.index)
+        XCTAssertEqual(print.count, list.dim)
+        XCTAssertGreaterThan(list.ids.count, 50_000)
+        let out = list.compare(print)
+        XCTAssertEqual(out.count, list.ids.count)
+        XCTAssertTrue(out.allSatisfy { $0.isFinite && abs($0) <= 1.001 })
+    }
+
     func testArtworkPicksBetweenCardsWithTheSameNumber() {
         // the three Gunko leaders all say OP18-060
         let cards = [card(1, "Saint Gunko", "OP18-060", game: .onepiece), card(2, "Saint Gunko (Alternate Art)", "OP18-060", game: .onepiece),

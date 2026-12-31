@@ -56,7 +56,8 @@ final class CardVision {
         func compare(_ print: [Float]) -> [Float] {
             var out = [Float](repeating: 0, count: ids.count)
             guard print.count == dim else { return out }
-            vDSP_mmul(matrix, 1, print, 1, &out, 1, vDSP_Length(ids.count), vDSP_Length(dim), 1)
+            // sizes: rows of the answer, columns of the answer, numbers multiplied for each answer
+            vDSP_mmul(matrix, 1, print, 1, &out, 1, vDSP_Length(ids.count), 1, vDSP_Length(dim))
             return out
         }
     }
