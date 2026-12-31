@@ -147,7 +147,7 @@ jobs:
       - name: Scan the test photos on a virtual iPhone
         continue-on-error: true
         run: |
-          xcodebuild -project LotScanner.xcodeproj -scheme LotScanner -configuration Debug \
+          xcodebuild -project LotScanner.xcodeproj -scheme LotScanner -configuration Release ARCHS=arm64 \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build-sim build | tail -n 3
           udid=$(xcrun simctl list devices available | grep -E "iPhone 1[5-7]( Pro)? \(" | head -1 | grep -oE "[0-9A-F-]{36}")
@@ -155,7 +155,7 @@ jobs:
           xcrun simctl boot "$udid"
           xcrun simctl bootstatus "$udid" -b
           app=com.hollywooddrms.lotscanner
-          xcrun simctl install "$udid" build-sim/Build/Products/Debug-iphonesimulator/LotScanner.app
+          xcrun simctl install "$udid" build-sim/Build/Products/Release-iphonesimulator/LotScanner.app
           docs="$(xcrun simctl get_app_container "$udid" $app data)/Documents"
           mkdir -p "$docs/TestLots"
           cp data/TestLots/*.jpg "$docs/TestLots/" || true

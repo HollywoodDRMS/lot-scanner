@@ -156,7 +156,16 @@ enum Identifier {
 
         let best = list[0]
         let others = Array(list.dropFirst().prefix(11))
-        let confidence: MatchConfidence = best.chance >= 0.9 ? .sure : best.chance >= 0.35 ? .check : .none
+        var confidence: MatchConfidence = best.chance >= 0.9 ? .sure : best.chance >= 0.35 ? .check : .none
+        // the same picture is often printed in several sets, and then only the number tells them apart
+        if confidence == .sure, best.signals.number != 1, best.signals.hasPicture {
+            let name = CardText.simple(best.card.name)
+            let twin = others.contains {
+                $0.signals.hasPicture && $0.signals.number >= best.signals.number && CardText.simple($0.card.name) == name
+                    && best.signals.likeness - $0.signals.likeness < 0.12
+            }
+            if twin { confidence = .check }
+        }
         return MatchResult(card: best.card, confidence: confidence, alternatives: others.map(\.card),
                            chance: best.chance, alternativeChances: others.map(\.chance),
                            candidates: Array(list.prefix(25)))

@@ -200,6 +200,8 @@ struct CardDetailView: View {
                                 Text(option.price(nil).map { money($0.price) } ?? "–").foregroundStyle(Theme.value)
                             }
                             .font(.system(size: 12, weight: .bold))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
                         }
                         .padding(6)
                         .frame(maxWidth: .infinity, alignment: .topLeading)

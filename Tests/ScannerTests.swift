@@ -251,6 +251,29 @@ final class IdentifyTests: XCTestCase {
         XCTAssertNotEqual(identify(CardText(), cards, [0.31, 0.3]).confidence, .sure)
     }
 
+    /// The same picture in two sets and no number read: it has to ask, even when one looks a bit closer
+    func testReprintsWithoutANumberAreNotCalledSure() {
+        let cards = [card(1, "Goldeen", "53/64", hp: 40), card(2, "Goldeen", "76/130", hp: 40)]
+        var text = CardText()
+        text.name = "Goldeen"
+        text.hp = 40
+        XCTAssertEqual(identify(text, cards, [0.64, 0.72]).confidence, .check)
+        text.number = CardText.CardNumber(number: "53", total: "64")
+        XCTAssertEqual(identify(text, cards, [0.72, 0.74]).card?.id, 1)
+        XCTAssertEqual(identify(text, cards, [0.72, 0.74]).confidence, .sure)
+    }
+
+    /// Fast enough for the live camera
+    func testQuickFinderIsQuick() {
+        let img = UIGraphicsImageRenderer(size: CGSize(width: 900, height: 1200)).image { c in
+            UIColor.brown.setFill()
+            c.fill(CGRect(x: 0, y: 0, width: 900, height: 1200))
+            UIColor.yellow.setFill()
+            c.fill(CGRect(x: 200, y: 250, width: 500, height: 700))
+        }.cgImage!
+        XCTAssertEqual(CardFinder.find(img, quick: true).count, 1)
+    }
+
     func testTwinsAreNotCalledSure() {
         // same picture, same number: a reprint. Without anything to tell them apart it has to ask.
         let cards = [card(1, "Pikachu", "58/102"), card(2, "Pikachu", "58/102")]

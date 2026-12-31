@@ -9,14 +9,16 @@ enum CardFinder {
     private static let side = 360
 
     /// Outlines of everything card-shaped (Vision's corners: 0 to 1, bottom-left origin)
-    static func find(_ cg: CGImage) -> [CardReader.Quad] {
-        let k = CGFloat(side) / CGFloat(max(cg.width, cg.height))
+    /// - Parameter quick: for the live camera, which looks many times a second: smaller, and fewer tries
+    static func find(_ cg: CGImage, quick: Bool = false) -> [CardReader.Quad] {
+        let k = CGFloat(quick ? 240 : side) / CGFloat(max(cg.width, cg.height))
         let w = max(24, Int((CGFloat(cg.width) * k).rounded())), h = max(24, Int((CGFloat(cg.height) * k).rounded()))
         guard let pixels = rgb(cg, w, h), let (away, usual) = distanceFromTable(pixels, w, h) else { return [] }
         var out: [[CGPoint]] = []
         // cut: how thick a finger or shadow touching the card may be before it counts as part of it
-        for cut in [4, 16] {
-            for (times, least) in [(3.5, 14.0), (6, 28), (2.5, 9)] as [(Double, Double)] {
+        let tries: [(Double, Double)] = quick ? [(3.5, 14)] : [(3.5, 14), (6, 28), (2.5, 9)]
+        for cut in quick ? [3] : [4, 16] {
+            for (times, least) in tries {
                 let limit = Float(max(usual * times, least))
                 var mask = away.map { $0 > limit }
                 mask = shrink(grow(mask, w, h, 2), w, h, 2)
@@ -179,11 +181,12 @@ enum CardFinder {
 
     /// The card's corners (0 to 1, top-left origin, going round clockwise from the top left), or nil if it isn't card-shaped
     private static func corners(_ blob: [Int], _ w: Int, _ h: Int) -> [CGPoint]? {
-        let inside = Set(blob)
+        var inside = [Bool](repeating: false, count: w * h)
+        for i in blob { inside[i] = true }
         let rim: [CGPoint] = blob.filter { i in
             let x = i % w, y = i / w
             if x == 0 || y == 0 || x == w - 1 || y == h - 1 { return true }
-            return !(inside.contains(i - 1) && inside.contains(i + 1) && inside.contains(i - w) && inside.contains(i + w))
+            return !(inside[i - 1] && inside[i + 1] && inside[i - w] && inside[i + w])
         }.map { CGPoint(x: Double($0 % w) + 0.5, y: Double($0 / w) + 0.5) }
         let around = hull(rim)
         guard around.count >= 4 else { return nil }
