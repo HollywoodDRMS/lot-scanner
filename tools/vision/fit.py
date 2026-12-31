@@ -98,6 +98,13 @@ def fit(expected, results):
 
 if __name__ == "__main__":
     expected, results = json.load(open(sys.argv[1])), json.load(open(sys.argv[2]))
+    done = {}
+    for r in results:
+        done.setdefault(r["photo"], r["seconds"])
+    print(f"{len(done)} of {len(expected)} photos gave a result, {np.median(list(done.values())):.1f} seconds each (on a virtual iPhone)")
+    if len(done) < len(expected):
+        print(f"NOT COUNTED: {len(expected) - len(done)} photos the test never got to")
+        expected = [e for e in expected if e["photo"] in done]
     report(expected, results)
     if "--fit" in sys.argv:
         fit(expected, results)

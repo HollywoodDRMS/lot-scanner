@@ -594,10 +594,16 @@ final class LotStore: ObservableObject {
                     "price": value(c), "lines": c.read.lines,
                 ])
             }
+            if cards.count == before {
+                report.append(["photo": name, "seconds": Date().timeIntervalSince(started), "options": [[String: Any]](), "chance": 0, "language": "",
+                               "confidence": "none", "name": "", "number": "", "set": "", "id": 0, "readName": "", "readNumbers": [String]()])
+            }
+            // saved after every photo, so a test that runs out of time still counts
+            if let data = try? JSONSerialization.data(withJSONObject: report) {
+                try? data.write(to: docs.appendingPathComponent("test-results.json"), options: .atomic)
+            }
         }
-        if let data = try? JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted]) {
-            try? data.write(to: docs.appendingPathComponent("test-results.json"))
-        }
+        try? "\(names.count) photos".write(to: docs.appendingPathComponent("test-done.txt"), atomically: true, encoding: .utf8)
         if UserDefaults.standard.bool(forKey: "testAsking") { asking = (total * 0.55).rounded() }
     }
 }
