@@ -54,7 +54,7 @@ enum CardReader {
             return q.isEmpty ? [findDocument(ci) ?? Quad.whole] : q
         }
         func score(_ q: Quad) -> Float {
-            guard let look = flatten(ci, q).flatMap({ bestLook(ci, q, $0, pictures, quick: true) }) else { return 0 }
+            guard let look = bestLook(ci, q, pictures, quick: true) else { return 0 }
             guard look.top < 0.6, let hidden = PhotoCheck.map(look.image), hidden.share > 0.03, let clean = PhotoCheck.paintOver(look.image, hidden),
                   let print = CardVision.shared.fingerprint(clean) else { return look.top }
             return max(look.top, pictures.compare(print).max() ?? 0)
@@ -109,7 +109,7 @@ enum CardReader {
             let tries = q.asPartOfACard(aspect: ci.extent.width / max(ci.extent.height, 1))
             var best: (Quad, Float)?
             for t in tries {
-                guard let flat = flatten(ci, t), let look = bestLook(ci, t, flat, pictures, quick: true) else { continue }
+                guard let look = bestLook(ci, t, pictures, quick: true) else { continue }
                 if look.top > best?.1 ?? 0 { best = (t, look.top) }
             }
             // (reading the whole card afterwards has the last word)
@@ -128,11 +128,10 @@ enum CardReader {
     /// One card at one spot in the picture: straighten it, compare its picture, read it, and decide which card it is
     /// - Parameter before: what an earlier camera frame read off the same card, for when glare or a finger hides it now
     static func readCard(_ ci: CIImage, _ q: Quad, index: CardIndex, before: CardText? = nil) -> FoundCard? {
-        guard let flat = flatten(ci, q) else { return nil }
         let corners = [q.topLeft, q.topRight, q.bottomRight, q.bottomLeft].map { CGPoint(x: $0.x, y: 1 - $0.y) }
         let vision = CardVision.shared
-        guard vision.ready, let pictures = vision.index, var look = bestLook(ci, q, flat, pictures) else {
-            return readTextOnly(flat, corners: corners, index: index)
+        guard vision.ready, let pictures = vision.index, var look = bestLook(ci, q, pictures) else {
+            return flatten(ci, q).flatMap { readTextOnly($0, corners: corners, index: index) }
         }
         // hidden spots: compare again without them, and keep that when it fits a card better
         let hidden = Stopwatch.time("glare check") { PhotoCheck.map(look.image) }
@@ -228,30 +227,50 @@ enum CardReader {
     }
 
     /// Tries the card each way up (and, when nothing fits well, cropped a little tighter or wider: sleeves, toploaders
-    /// and cut-off edges) and keeps the one that looks most like a real card
-    private static func bestLook(_ ci: CIImage, _ q: Quad, _ flat: CIImage, _ pictures: CardVision.Index, quick: Bool = false) -> Look? {
-        func look(_ image: CIImage, _ turns: [CGImagePropertyOrientation]) -> (Look, CGImagePropertyOrientation)? {
-            var best: (Look, CGImagePropertyOrientation)?
-            for turn in turns {
-                let turned = image.oriented(turn)
-                let moved = turned.transformed(by: CGAffineTransform(translationX: -turned.extent.minX, y: -turned.extent.minY))
-                guard let cg = Stopwatch.time("flatten", { context.createCGImage(moved, from: moved.extent) }),
+    /// and cut-off edges) and keeps the one that looks most like a real card.
+    /// Small pictures are plenty for comparing; only the winner is made full size, for reading its text.
+    /// - Parameter quick: only find out how much it looks like a card; the picture stays small
+    private static func bestLook(_ ci: CIImage, _ q: Quad, _ pictures: CardVision.Index, quick: Bool = false) -> Look? {
+        typealias Try = (look: Look, turn: CGImagePropertyOrientation, quad: Quad)
+        func look(_ q: Quad, _ turns: [CGImagePropertyOrientation]?) -> Try? {
+            guard let small = Stopwatch.time("small picture", { smallFlat(ci, q) }) else { return nil }
+            var best: Try?
+            for turn in turns ?? (small.width > small.height ? [.right, .left] : [.up, .down]) {
+                guard let cg = turn == .up ? small : turned(CIImage(cgImage: small), turn),
                       let print = Stopwatch.time("fingerprint", { CardVision.shared.fingerprint(cg) }) else { continue }
                 let likeness = Stopwatch.time("compare") { pictures.compare(print) }
                 let top = likeness.max() ?? 0
-                if best == nil || top > best!.0.top { best = (Look(image: cg, likeness: likeness, top: top), turn) }
+                if best == nil || top > best!.look.top { best = (Look(image: cg, likeness: likeness, top: top), turn, q) }
             }
             return best
         }
-        let landscape = flat.extent.width > flat.extent.height
-        guard var best = look(flat, landscape ? [.right, .left] : [.up, .down]) else { return nil }
-        if best.0.top < 0.8, !quick {
+        guard var best = look(q, nil) else { return nil }
+        if quick { return best.look }
+        if best.look.top < 0.8 {
             for change in [-0.03, -0.06, 0.03] {
-                guard let other = flatten(ci, q.resized(by: change)), let l = look(other, [best.1]) else { continue }
-                if l.0.top > best.0.top + 0.01 { best = l }
+                guard let l = look(q.resized(by: change), [best.turn]) else { continue }
+                if l.look.top > best.look.top + 0.01 { best = l }
             }
         }
-        return best.0
+        guard let full = Stopwatch.time("full picture", { flatten(ci, best.quad).flatMap { turned($0, best.turn) } }) else { return nil }
+        return Look(image: full, likeness: best.look.likeness, top: best.look.top)
+    }
+
+    private static func turned(_ image: CIImage, _ turn: CGImagePropertyOrientation) -> CGImage? {
+        let t = image.oriented(turn)
+        let moved = t.transformed(by: CGAffineTransform(translationX: -t.extent.minX, y: -t.extent.minY))
+        return context.createCGImage(moved, from: moved.extent)
+    }
+
+    /// The card straightened, at most 640 pixels tall
+    private static func smallFlat(_ ci: CIImage, _ q: Quad) -> CGImage? {
+        guard let flat = straighten(ci, q) else { return nil }
+        let k = min(1, 640 / max(flat.extent.width, flat.extent.height, 1))
+        let small = flat.transformed(by: CGAffineTransform(translationX: -flat.extent.minX, y: -flat.extent.minY))
+            .transformed(by: CGAffineTransform(scaleX: k, y: k))
+        let size = CGRect(x: 0, y: 0, width: floor(small.extent.width), height: floor(small.extent.height))
+        guard size.width >= 1, size.height >= 1 else { return nil }
+        return context.createCGImage(small, from: size)
     }
 
     /// Reads one strip across the card again, bigger and with more contrast
@@ -495,7 +514,7 @@ enum CardReader {
     }
 
     /// Straightens one card into a flat picture
-    private static func flatten(_ ci: CIImage, _ q: Quad) -> CIImage? {
+    private static func straighten(_ ci: CIImage, _ q: Quad) -> CIImage? {
         let e = ci.extent
         func p(_ v: CGPoint) -> CGPoint { CGPoint(x: e.minX + v.x * e.width, y: e.minY + v.y * e.height) }
         let f = CIFilter.perspectiveCorrection()
@@ -504,7 +523,12 @@ enum CardReader {
         f.topRight = p(q.topRight)
         f.bottomRight = p(q.bottomRight)
         f.bottomLeft = p(q.bottomLeft)
-        guard var out = f.outputImage else { return nil }
+        return f.outputImage
+    }
+
+    /// The same, big enough to read
+    private static func flatten(_ ci: CIImage, _ q: Quad) -> CIImage? {
+        guard var out = straighten(ci, q) else { return nil }
         // small text reads better when the card is at least 1,300 pixels tall
         let tall = max(out.extent.width, out.extent.height)
         if tall < 1300 {
