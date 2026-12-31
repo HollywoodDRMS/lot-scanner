@@ -1,0 +1,7768 @@
+[
+{
+"id": 90696,
+"kind": "en",
+"name": "Yanmega E4",
+"number": "37/111",
+"set": "Rising Rivals",
+"source": "pokemon-tcg-data",
+"same": [
+90696
+]
+},
+{
+"id": 86952,
+"kind": "en",
+"name": "Luxray GL Lv.X",
+"number": "109/111",
+"set": "Rising Rivals",
+"source": "pokemon-tcg-data",
+"same": [
+86952
+]
+},
+{
+"id": 89535,
+"kind": "en",
+"name": "Starmie",
+"number": "50/111",
+"set": "Rising Rivals",
+"source": "pokemon-tcg-data",
+"same": [
+89535
+]
+},
+{
+"id": 85535,
+"kind": "en",
+"name": "Flying Pikachu",
+"number": "113/111",
+"set": "Rising Rivals",
+"source": "pokemon-tcg-data",
+"same": [
+85535
+]
+},
+{
+"id": 684433,
+"kind": "en",
+"name": "Drapion",
+"number": "052/088",
+"set": "ME03: Perfect Order",
+"source": "pokemon-tcg-data",
+"same": [
+684433
+]
+},
+{
+"id": 684353,
+"kind": "en",
+"name": "Antique Jaw Fossil",
+"number": "068/088",
+"set": "ME03: Perfect Order",
+"source": "pokemon-tcg-data",
+"same": [
+684353
+]
+},
+{
+"id": 684404,
+"kind": "en",
+"name": "Fletchinder",
+"number": "013/088",
+"set": "ME03: Perfect Order",
+"source": "pokemon-tcg-data",
+"same": [
+684404
+]
+},
+{
+"id": 684429,
+"kind": "en",
+"name": "Gastly",
+"number": "048/088",
+"set": "ME03: Perfect Order",
+"source": "pokemon-tcg-data",
+"same": [
+684429
+]
+},
+{
+"id": 662246,
+"kind": "en",
+"name": "Zigzagoon",
+"number": "081/094",
+"set": "ME02: Phantasmal Flames",
+"source": "pokemon-tcg-data",
+"same": [
+662246
+]
+},
+{
+"id": 662132,
+"kind": "en",
+"name": "Blowtorch",
+"number": "086/094",
+"set": "ME02: Phantasmal Flames",
+"source": "pokemon-tcg-data",
+"same": [
+662132
+]
+},
+{
+"id": 662152,
+"kind": "en",
+"name": "Dewgong",
+"number": "097/094",
+"set": "ME02: Phantasmal Flames",
+"source": "pokemon-tcg-data",
+"same": [
+662152
+]
+},
+{
+"id": 662229,
+"kind": "en",
+"name": "Suicune",
+"number": "026/094",
+"set": "ME02: Phantasmal Flames",
+"source": "pokemon-tcg-data",
+"same": [
+662229
+]
+},
+{
+"id": 84915,
+"kind": "en",
+"name": "Dragonite",
+"number": "5/20",
+"set": "Dragon Vault",
+"source": "pokemon-tcg-data",
+"same": [
+84915
+]
+},
+{
+"id": 88900,
+"kind": "en",
+"name": "Salamence",
+"number": "8/20",
+"set": "Dragon Vault",
+"source": "pokemon-tcg-data",
+"same": [
+88900
+]
+},
+{
+"id": 88631,
+"kind": "en",
+"name": "Rayquaza",
+"number": "11/20",
+"set": "Dragon Vault",
+"source": "pokemon-tcg-data",
+"same": [
+88631
+]
+},
+{
+"id": 86668,
+"kind": "en",
+"name": "Latios",
+"number": "10/20",
+"set": "Dragon Vault",
+"source": "pokemon-tcg-data",
+"same": [
+86668
+]
+},
+{
+"id": 87581,
+"kind": "en",
+"name": "Mothim",
+"number": "005/017",
+"set": "POP Series 7",
+"source": "pokemon-tcg-data",
+"same": [
+87581
+]
+},
+{
+"id": 87202,
+"kind": "en",
+"name": "Mareep",
+"number": "014/017",
+"set": "POP Series 7",
+"source": "pokemon-tcg-data",
+"same": [
+87202
+]
+},
+{
+"id": 86666,
+"kind": "en",
+"name": "Latios",
+"number": "004/017",
+"set": "POP Series 7",
+"source": "pokemon-tcg-data",
+"same": [
+86666
+]
+},
+{
+"id": 85480,
+"kind": "en",
+"name": "Flaaffy",
+"number": "007/017",
+"set": "POP Series 7",
+"source": "pokemon-tcg-data",
+"same": [
+85480
+]
+},
+{
+"id": 272488,
+"kind": "en",
+"name": "Shadow Rider Calyrex V",
+"number": "TG17/TG30",
+"set": "SWSH10: Astral Radiance Trainer Gallery",
+"source": "pokemon-tcg-data",
+"same": [
+272488
+]
+},
+{
+"id": 272480,
+"kind": "en",
+"name": "Mightyena",
+"number": "TG09/TG30",
+"set": "SWSH10: Astral Radiance Trainer Gallery",
+"source": "pokemon-tcg-data",
+"same": [
+272480
+]
+},
+{
+"id": 272481,
+"kind": "en",
+"name": "Galarian Obstagoon",
+"number": "TG10/TG30",
+"set": "SWSH10: Astral Radiance Trainer Gallery",
+"source": "pokemon-tcg-data",
+"same": [
+272481
+]
+},
+{
+"id": 272484,
+"kind": "en",
+"name": "Starmie V",
+"number": "TG13/TG30",
+"set": "SWSH10: Astral Radiance Trainer Gallery",
+"source": "pokemon-tcg-data",
+"same": [
+272484
+]
+},
+{
+"id": 642604,
+"kind": "en",
+"name": "Unfezant",
+"number": "150/086",
+"set": "SV: Black Bolt",
+"source": "pokemon-tcg-data",
+"same": [
+642604
+]
+},
+{
+"id": 642562,
+"kind": "en",
+"name": "Cubchoo",
+"number": "109/086",
+"set": "SV: Black Bolt",
+"source": "pokemon-tcg-data",
+"same": [
+642562
+]
+},
+{
+"id": 642502,
+"kind": "en",
+"name": "Throh",
+"number": "050/086",
+"set": "SV: Black Bolt",
+"source": "pokemon-tcg-data",
+"same": [
+642502,
+642671,
+642744
+]
+},
+{
+"id": 642544,
+"kind": "en",
+"name": "Foongus",
+"number": "095/086",
+"set": "SV: Black Bolt",
+"source": "pokemon-tcg-data",
+"same": [
+642544
+]
+},
+{
+"id": 726517,
+"kind": "en",
+"name": "Arcanine",
+"number": "019/103",
+"set": "ME06: Delta Reign",
+"source": "pokemon-tcg-data",
+"same": [
+726517
+]
+},
+{
+"id": 726556,
+"kind": "en",
+"name": "Zinnia's Trust",
+"number": "103/103",
+"set": "ME06: Delta Reign",
+"source": "pokemon-tcg-data",
+"same": [
+726556
+]
+},
+{
+"id": 727582,
+"kind": "en",
+"name": "Rotom",
+"number": "034/103",
+"set": "ME06: Delta Reign",
+"source": "pokemon-tcg-data",
+"same": [
+727582
+]
+},
+{
+"id": 728044,
+"kind": "en",
+"name": "Cyclizar",
+"number": "076/103",
+"set": "ME06: Delta Reign",
+"source": "pokemon-tcg-data",
+"same": [
+728044
+]
+},
+{
+"id": 632839,
+"kind": "en",
+"name": "Fomantis",
+"number": "013/182",
+"set": "SV10: Destined Rivals",
+"source": "pokemon-tcg-data",
+"same": [
+632839
+]
+},
+{
+"id": 632892,
+"kind": "en",
+"name": "Team Rocket's Wobbuffet",
+"number": "082/182",
+"set": "SV10: Destined Rivals",
+"source": "pokemon-tcg-data",
+"same": [
+632892
+]
+},
+{
+"id": 632945,
+"kind": "en",
+"name": "Arven's Maschiff",
+"number": "138/182",
+"set": "SV10: Destined Rivals",
+"source": "pokemon-tcg-data",
+"same": [
+632945
+]
+},
+{
+"id": 632949,
+"kind": "en",
+"name": "Steven's Skarmory",
+"number": "142/182",
+"set": "SV10: Destined Rivals",
+"source": "pokemon-tcg-data",
+"same": [
+632949
+]
+},
+{
+"id": 88533,
+"kind": "en",
+"name": "Raikou",
+"number": "003/017",
+"set": "POP Series 2",
+"source": "pokemon-tcg-data",
+"same": [
+88533
+]
+},
+{
+"id": 88032,
+"kind": "en",
+"name": "Pidgeot",
+"number": "002/017",
+"set": "POP Series 2",
+"source": "pokemon-tcg-data",
+"same": [
+88032
+]
+},
+{
+"id": 87586,
+"kind": "en",
+"name": "Mr. Briney's Compassion",
+"number": "008/017",
+"set": "POP Series 2",
+"source": "pokemon-tcg-data",
+"same": [
+87586
+]
+},
+{
+"id": 88081,
+"kind": "en",
+"name": "Pikachu",
+"number": "016/017",
+"set": "POP Series 2",
+"source": "pokemon-tcg-data",
+"same": [
+88081
+]
+},
+{
+"id": 88060,
+"kind": "en",
+"name": "Pignite (17)",
+"number": "17/114",
+"set": "Black and White",
+"source": "pokemon-tcg-data",
+"same": [
+88060
+]
+},
+{
+"id": 86792,
+"kind": "en",
+"name": "Lilligant",
+"number": "10/114",
+"set": "Black and White",
+"source": "pokemon-tcg-data",
+"same": [
+86792
+]
+},
+{
+"id": 84990,
+"kind": "en",
+"name": "Ducklett",
+"number": "36/114",
+"set": "Black and White",
+"source": "pokemon-tcg-data",
+"same": [
+84990
+]
+},
+{
+"id": 86485,
+"kind": "en",
+"name": "Klinklang",
+"number": "76/114",
+"set": "Black and White",
+"source": "pokemon-tcg-data",
+"same": [
+86485
+]
+},
+{
+"id": 130687,
+"kind": "en",
+"name": "Weepinbell",
+"number": "2/145",
+"set": "SM - Guardians Rising",
+"source": "pokemon-tcg-data",
+"same": [
+130687
+]
+},
+{
+"id": 131014,
+"kind": "en",
+"name": "Jangmo-o",
+"number": "98/145",
+"set": "SM - Guardians Rising",
+"source": "pokemon-tcg-data",
+"same": [
+131014
+]
+},
+{
+"id": 131043,
+"kind": "en",
+"name": "Energy Recycler",
+"number": "123/145",
+"set": "SM - Guardians Rising",
+"source": "pokemon-tcg-data",
+"same": [
+131043
+]
+},
+{
+"id": 131009,
+"kind": "en",
+"name": "Comfey",
+"number": "93/145",
+"set": "SM - Guardians Rising",
+"source": "pokemon-tcg-data",
+"same": [
+131009
+]
+},
+{
+"id": 716191,
+"kind": "en",
+"name": "Crobat G",
+"number": "47/127",
+"set": "ME: 30th Celebration Classic Collection",
+"source": "pokemon-tcg-data",
+"same": [
+716191
+]
+},
+{
+"id": 714373,
+"kind": "en",
+"name": "Pikachu & Zekrom GX",
+"number": "33/181",
+"set": "ME: 30th Celebration Classic Collection",
+"source": "pokemon-tcg-data",
+"same": [
+714373
+]
+},
+{
+"id": 716160,
+"kind": "en",
+"name": "Dark Tyranitar",
+"number": "19/109",
+"set": "ME: 30th Celebration Classic Collection",
+"source": "pokemon-tcg-data",
+"same": [
+716160
+]
+},
+{
+"id": 716194,
+"kind": "en",
+"name": "Pikachu",
+"number": "58/102",
+"set": "ME: 30th Celebration Classic Collection",
+"source": "pokemon-tcg-data",
+"same": [
+716194
+]
+},
+{
+"id": 165687,
+"kind": "en",
+"name": "Magnezone",
+"number": "36/131",
+"set": "SM - Forbidden Light",
+"source": "pokemon-tcg-data",
+"same": [
+165687
+]
+},
+{
+"id": 165701,
+"kind": "en",
+"name": "Malamar",
+"number": "51/131",
+"set": "SM - Forbidden Light",
+"source": "pokemon-tcg-data",
+"same": [
+165701
+]
+},
+{
+"id": 165661,
+"kind": "en",
+"name": "Fennekin (14)",
+"number": "14/131",
+"set": "SM - Forbidden Light",
+"source": "pokemon-tcg-data",
+"same": [
+165661
+]
+},
+{
+"id": 165653,
+"kind": "en",
+"name": "Scatterbug (6)",
+"number": "6/131",
+"set": "SM - Forbidden Light",
+"source": "pokemon-tcg-data",
+"same": [
+165653
+]
+},
+{
+"id": 88314,
+"kind": "en",
+"name": "Porygon",
+"number": "72/101",
+"set": "Plasma Blast",
+"source": "pokemon-tcg-data",
+"same": [
+88314
+]
+},
+{
+"id": 85231,
+"kind": "en",
+"name": "Energy Retrieval",
+"number": "80/101",
+"set": "Plasma Blast",
+"source": "pokemon-tcg-data",
+"same": [
+85231
+]
+},
+{
+"id": 86790,
+"kind": "en",
+"name": "Lileep",
+"number": "3/101",
+"set": "Plasma Blast",
+"source": "pokemon-tcg-data",
+"same": [
+86790
+]
+},
+{
+"id": 88319,
+"kind": "en",
+"name": "Porygon-Z (Team Plasma)",
+"number": "74/101",
+"set": "Plasma Blast",
+"source": "pokemon-tcg-data",
+"same": [
+88319
+]
+},
+{
+"id": 127002,
+"kind": "en",
+"name": "Repel",
+"number": "130/149",
+"set": "SM Base Set",
+"source": "pokemon-tcg-data",
+"same": [
+127002
+]
+},
+{
+"id": 126992,
+"kind": "en",
+"name": "Hau",
+"number": "120/149",
+"set": "SM Base Set",
+"source": "pokemon-tcg-data",
+"same": [
+126992
+]
+},
+{
+"id": 127013,
+"kind": "en",
+"name": "Lunala GX (Full Art)",
+"number": "141/149",
+"set": "SM Base Set",
+"source": "pokemon-tcg-data",
+"same": [
+127013
+]
+},
+{
+"id": 126998,
+"kind": "en",
+"name": "Pokemon Catcher",
+"number": "126/149",
+"set": "SM Base Set",
+"source": "pokemon-tcg-data",
+"same": [
+126998
+]
+},
+{
+"id": 246798,
+"kind": "en",
+"name": "Raihan (Secret)",
+"number": "224/203",
+"set": "SWSH07: Evolving Skies",
+"source": "pokemon-tcg-data",
+"same": [
+246798
+]
+},
+{
+"id": 246684,
+"kind": "en",
+"name": "Espeon V",
+"number": "064/203",
+"set": "SWSH07: Evolving Skies",
+"source": "pokemon-tcg-data",
+"same": [
+246684
+]
+},
+{
+"id": 246843,
+"kind": "en",
+"name": "Woobat",
+"number": "068/203",
+"set": "SWSH07: Evolving Skies",
+"source": "pokemon-tcg-data",
+"same": [
+246843
+]
+},
+{
+"id": 246779,
+"kind": "en",
+"name": "Single Strike Scroll of the Fanged Dragon",
+"number": "158/203",
+"set": "SWSH07: Evolving Skies",
+"source": "pokemon-tcg-data",
+"same": [
+246779
+]
+},
+{
+"id": 94674,
+"kind": "en",
+"name": "Target Whistle",
+"number": "106/119",
+"set": "XY - Phantom Forces",
+"source": "pokemon-tcg-data",
+"same": [
+94674
+]
+},
+{
+"id": 94676,
+"kind": "en",
+"name": "Trick Coin",
+"number": "108/119",
+"set": "XY - Phantom Forces",
+"source": "pokemon-tcg-data",
+"same": [
+94676
+]
+},
+{
+"id": 94166,
+"kind": "en",
+"name": "Crobat",
+"number": "33/119",
+"set": "XY - Phantom Forces",
+"source": "pokemon-tcg-data",
+"same": [
+94166
+]
+},
+{
+"id": 94658,
+"kind": "en",
+"name": "Furfrou",
+"number": "90/119",
+"set": "XY - Phantom Forces",
+"source": "pokemon-tcg-data",
+"same": [
+94658
+]
+},
+{
+"id": 284075,
+"kind": "en",
+"name": "Bouffalant",
+"number": "148/196",
+"set": "SWSH11: Lost Origin",
+"source": "pokemon-tcg-data",
+"same": [
+284075
+]
+},
+{
+"id": 283909,
+"kind": "en",
+"name": "Horsea",
+"number": "035/196",
+"set": "SWSH11: Lost Origin",
+"source": "pokemon-tcg-data",
+"same": [
+283909
+]
+},
+{
+"id": 284164,
+"kind": "en",
+"name": "Miss Fortune Sisters (Secret)",
+"number": "209/196",
+"set": "SWSH11: Lost Origin",
+"source": "pokemon-tcg-data",
+"same": [
+284164
+]
+},
+{
+"id": 283942,
+"kind": "en",
+"name": "Mr. Mime",
+"number": "067/196",
+"set": "SWSH11: Lost Origin",
+"source": "pokemon-tcg-data",
+"same": [
+283942
+]
+},
+{
+"id": 241872,
+"kind": "en",
+"name": "Galarian Rapidash V (Alternate Full Art)",
+"number": "168/198",
+"set": "SWSH06: Chilling Reign",
+"source": "pokemon-tcg-data",
+"same": [
+241872
+]
+},
+{
+"id": 241844,
+"kind": "en",
+"name": "Klara",
+"number": "145/198",
+"set": "SWSH06: Chilling Reign",
+"source": "pokemon-tcg-data",
+"same": [
+241844
+]
+},
+{
+"id": 241676,
+"kind": "en",
+"name": "Volcarona",
+"number": "024/198",
+"set": "SWSH06: Chilling Reign",
+"source": "pokemon-tcg-data",
+"same": [
+241676
+]
+},
+{
+"id": 241740,
+"kind": "en",
+"name": "Shadow Rider Calyrex VMAX (Alternate Art Secret)",
+"number": "205/198",
+"set": "SWSH06: Chilling Reign",
+"source": "pokemon-tcg-data",
+"same": [
+241740
+]
+},
+{
+"id": 149074,
+"kind": "en",
+"name": "Primeape",
+"number": "51/111",
+"set": "SM - Crimson Invasion",
+"source": "pokemon-tcg-data",
+"same": [
+149074
+]
+},
+{
+"id": 149062,
+"kind": "en",
+"name": "Misdreavus",
+"number": "39/111",
+"set": "SM - Crimson Invasion",
+"source": "pokemon-tcg-data",
+"same": [
+149062
+]
+},
+{
+"id": 149083,
+"kind": "en",
+"name": "Deino",
+"number": "60/111",
+"set": "SM - Crimson Invasion",
+"source": "pokemon-tcg-data",
+"same": [
+149083
+]
+},
+{
+"id": 149081,
+"kind": "en",
+"name": "Houndour",
+"number": "58/111",
+"set": "SM - Crimson Invasion",
+"source": "pokemon-tcg-data",
+"same": [
+149081
+]
+},
+{
+"id": 170896,
+"kind": "en",
+"name": "Larvitar",
+"number": "74/168",
+"set": "SM - Celestial Storm",
+"source": "pokemon-tcg-data",
+"same": [
+170896
+]
+},
+{
+"id": 170853,
+"kind": "en",
+"name": "Lotad",
+"number": "36/168",
+"set": "SM - Celestial Storm",
+"source": "pokemon-tcg-data",
+"same": [
+170853
+]
+},
+{
+"id": 170810,
+"kind": "en",
+"name": "Scyther",
+"number": "4/168",
+"set": "SM - Celestial Storm",
+"source": "pokemon-tcg-data",
+"same": [
+170810
+]
+},
+{
+"id": 170931,
+"kind": "en",
+"name": "Bagon (104)",
+"number": "104/168",
+"set": "SM - Celestial Storm",
+"source": "pokemon-tcg-data",
+"same": [
+170931
+]
+},
+{
+"id": 90145,
+"kind": "en",
+"name": "Umbreon",
+"number": "10/90",
+"set": "Undaunted",
+"source": "pokemon-tcg-data",
+"same": [
+90145
+]
+},
+{
+"id": 86554,
+"kind": "en",
+"name": "Kyogre & Groudon Legend (Top)",
+"number": "87/90",
+"set": "Undaunted",
+"source": "pokemon-tcg-data",
+"same": [
+86554
+]
+},
+{
+"id": 89333,
+"kind": "en",
+"name": "Slowpoke",
+"number": "66/90",
+"set": "Undaunted",
+"source": "pokemon-tcg-data",
+"same": [
+89333
+]
+},
+{
+"id": 89371,
+"kind": "en",
+"name": "Sneasel",
+"number": "68/90",
+"set": "Undaunted",
+"source": "pokemon-tcg-data",
+"same": [
+89371
+]
+},
+{
+"id": 86509,
+"kind": "en",
+"name": "Koga's Grimer",
+"number": "078/132",
+"set": "Gym Challenge",
+"source": "pokemon-tcg-data",
+"same": [
+86509
+]
+},
+{
+"id": 88717,
+"kind": "en",
+"name": "Resistance Gym",
+"number": "109/132",
+"set": "Gym Challenge",
+"source": "pokemon-tcg-data",
+"same": [
+88717
+]
+},
+{
+"id": 85709,
+"kind": "en",
+"name": "Giovanni (104)",
+"number": "104/132",
+"set": "Gym Challenge",
+"source": "pokemon-tcg-data",
+"same": [
+85709
+]
+},
+{
+"id": 86512,
+"kind": "en",
+"name": "Koga's Koffing (79)",
+"number": "079/132",
+"set": "Gym Challenge",
+"source": "pokemon-tcg-data",
+"same": [
+86512
+]
+},
+{
+"id": 89484,
+"kind": "en",
+"name": "Squirtle",
+"number": "68/82",
+"set": "Team Rocket",
+"source": "pokemon-tcg-data",
+"same": [
+89484
+]
+},
+{
+"id": 85905,
+"kind": "en",
+"name": "Grimer",
+"number": "57/82",
+"set": "Team Rocket",
+"source": "pokemon-tcg-data",
+"same": [
+85905
+]
+},
+{
+"id": 89322,
+"kind": "en",
+"name": "Slowpoke",
+"number": "67/82",
+"set": "Team Rocket",
+"source": "pokemon-tcg-data",
+"same": [
+89322
+]
+},
+{
+"id": 84655,
+"kind": "en",
+"name": "Dark Slowbro (29)",
+"number": "29/82",
+"set": "Team Rocket",
+"source": "pokemon-tcg-data",
+"same": [
+84655
+]
+},
+{
+"id": 84185,
+"kind": "en",
+"name": "Charizard (40)",
+"number": "040/165",
+"set": "Expedition",
+"source": "pokemon-tcg-data",
+"same": [
+84185
+]
+},
+{
+"id": 88229,
+"kind": "en",
+"name": "Pokemon Nurse",
+"number": "145/165",
+"set": "Expedition",
+"source": "pokemon-tcg-data",
+"same": [
+88229
+]
+},
+{
+"id": 90505,
+"kind": "en",
+"name": "Water Energy",
+"number": "165/165",
+"set": "Expedition",
+"source": "pokemon-tcg-data",
+"same": [
+90505
+]
+},
+{
+"id": 87575,
+"kind": "en",
+"name": "Moo-Moo Milk",
+"number": "155/165",
+"set": "Expedition",
+"source": "pokemon-tcg-data",
+"same": [
+87575
+]
+},
+{
+"id": 86007,
+"kind": "en",
+"name": "Happiny",
+"number": "014/017",
+"set": "POP Series 8",
+"source": "pokemon-tcg-data",
+"same": [
+86007
+]
+},
+{
+"id": 87752,
+"kind": "en",
+"name": "Night Maintenance",
+"number": "009/017",
+"set": "POP Series 8",
+"source": "pokemon-tcg-data",
+"same": [
+87752
+]
+},
+{
+"id": 88816,
+"kind": "en",
+"name": "Roseanne's Research",
+"number": "011/017",
+"set": "POP Series 8",
+"source": "pokemon-tcg-data",
+"same": [
+88816
+]
+},
+{
+"id": 84100,
+"kind": "en",
+"name": "Carnivine",
+"number": "007/017",
+"set": "POP Series 8",
+"source": "pokemon-tcg-data",
+"same": [
+84100
+]
+},
+{
+"id": 84426,
+"kind": "en",
+"name": "Copycat",
+"number": "90/123",
+"set": "HeartGold SoulSilver",
+"source": "pokemon-tcg-data",
+"same": [
+84426
+]
+},
+{
+"id": 90621,
+"kind": "en",
+"name": "Wobbuffet",
+"number": "13/123",
+"set": "HeartGold SoulSilver",
+"source": "pokemon-tcg-data",
+"same": [
+90621
+]
+},
+{
+"id": 89363,
+"kind": "en",
+"name": "Smoochum",
+"number": "30/123",
+"set": "HeartGold SoulSilver",
+"source": "pokemon-tcg-data",
+"same": [
+89363
+]
+},
+{
+"id": 89622,
+"kind": "en",
+"name": "Sunkern",
+"number": "85/123",
+"set": "HeartGold SoulSilver",
+"source": "pokemon-tcg-data",
+"same": [
+89622
+]
+},
+{
+"id": 87292,
+"kind": "en",
+"name": "Meganium",
+"number": "13/123",
+"set": "Mysterious Treasures",
+"source": "pokemon-tcg-data",
+"same": [
+87292
+]
+},
+{
+"id": 87063,
+"kind": "en",
+"name": "Magmortar Lv.X",
+"number": "123/123",
+"set": "Mysterious Treasures",
+"source": "pokemon-tcg-data",
+"same": [
+87063
+]
+},
+{
+"id": 86006,
+"kind": "en",
+"name": "Happiny",
+"number": "52/123",
+"set": "Mysterious Treasures",
+"source": "pokemon-tcg-data",
+"same": [
+86006
+]
+},
+{
+"id": 87005,
+"kind": "en",
+"name": "Magby",
+"number": "88/123",
+"set": "Mysterious Treasures",
+"source": "pokemon-tcg-data",
+"same": [
+87005
+]
+},
+{
+"id": 277017,
+"kind": "en",
+"name": "Candela (Secret)",
+"number": "083/078",
+"set": "Pokemon GO",
+"source": "pokemon-tcg-data",
+"same": [
+277017
+]
+},
+{
+"id": 277004,
+"kind": "en",
+"name": "Conkeldurr V (Alternate Full Art)",
+"number": "074/078",
+"set": "Pokemon GO",
+"source": "pokemon-tcg-data",
+"same": [
+277004
+]
+},
+{
+"id": 276971,
+"kind": "en",
+"name": "Ditto",
+"number": "053/078",
+"set": "Pokemon GO",
+"source": "pokemon-tcg-data",
+"same": [
+276971
+]
+},
+{
+"id": 277020,
+"kind": "en",
+"name": "Spark (Secret)",
+"number": "085/078",
+"set": "Pokemon GO",
+"source": "pokemon-tcg-data",
+"same": [
+277020
+]
+},
+{
+"id": 716313,
+"kind": "en",
+"name": "Pikachu",
+"number": "035/128",
+"set": "ME: 30th Celebration",
+"source": "pokemon-tcg-data",
+"same": [
+716313
+]
+},
+{
+"id": 696684,
+"kind": "en",
+"name": "Drifloon",
+"number": "136/128",
+"set": "ME: 30th Celebration",
+"source": "pokemon-tcg-data",
+"same": [
+696684
+]
+},
+{
+"id": 716495,
+"kind": "en",
+"name": "Jirachi ex",
+"number": "102/128",
+"set": "ME: 30th Celebration",
+"source": "pokemon-tcg-data",
+"same": [
+716495
+]
+},
+{
+"id": 716477,
+"kind": "en",
+"name": "Gimmighoul",
+"number": "081/128",
+"set": "ME: 30th Celebration",
+"source": "pokemon-tcg-data",
+"same": [
+716477
+]
+},
+{
+"id": 578863,
+"kind": "en",
+"name": "Basic Fire Energy - 010",
+"number": "010",
+"set": "SVE: Scarlet & Violet Energies",
+"source": "pokemon-tcg-data",
+"same": [
+578863,
+599738
+]
+},
+{
+"id": 578866,
+"kind": "en",
+"name": "Basic Lightning Energy - 012",
+"number": "012",
+"set": "SVE: Scarlet & Violet Energies",
+"source": "pokemon-tcg-data",
+"same": [
+578866,
+599741
+]
+},
+{
+"id": 475429,
+"kind": "en",
+"name": "Basic Psychic Energy - 005",
+"number": "005",
+"set": "SVE: Scarlet & Violet Energies",
+"source": "pokemon-tcg-data",
+"same": [
+475429,
+517181
+]
+},
+{
+"id": 475428,
+"kind": "en",
+"name": "Basic Lightning Energy - 004",
+"number": "004",
+"set": "SVE: Scarlet & Violet Energies",
+"source": "pokemon-tcg-data",
+"same": [
+475428,
+517180
+]
+},
+{
+"id": 87191,
+"kind": "en",
+"name": "Maractus",
+"number": "11/135",
+"set": "Plasma Storm",
+"source": "pokemon-tcg-data",
+"same": [
+87191
+]
+},
+{
+"id": 85332,
+"kind": "en",
+"name": "Ether",
+"number": "121/135",
+"set": "Plasma Storm",
+"source": "pokemon-tcg-data",
+"same": [
+85332
+]
+},
+{
+"id": 90266,
+"kind": "en",
+"name": "Vanillish",
+"number": "36/135",
+"set": "Plasma Storm",
+"source": "pokemon-tcg-data",
+"same": [
+90266
+]
+},
+{
+"id": 90271,
+"kind": "en",
+"name": "Vanillite",
+"number": "35/135",
+"set": "Plasma Storm",
+"source": "pokemon-tcg-data",
+"same": [
+90271
+]
+},
+{
+"id": 89203,
+"kind": "en",
+"name": "Sidney's Stadium",
+"number": "82/108",
+"set": "EX Power Keepers",
+"source": "pokemon-tcg-data",
+"same": [
+89203
+]
+},
+{
+"id": 90369,
+"kind": "en",
+"name": "Vigoroth",
+"number": "41/108",
+"set": "EX Power Keepers",
+"source": "pokemon-tcg-data",
+"same": [
+90369
+]
+},
+{
+"id": 85441,
+"kind": "en",
+"name": "Fighting Energy",
+"number": "108/108",
+"set": "EX Power Keepers",
+"source": "pokemon-tcg-data",
+"same": [
+85441
+]
+},
+{
+"id": 84688,
+"kind": "en",
+"name": "Darkness Energy (Special)",
+"number": "87/108",
+"set": "EX Power Keepers",
+"source": "pokemon-tcg-data",
+"same": [
+84688
+]
+},
+{
+"id": 542933,
+"kind": "en",
+"name": "Salvatore",
+"number": "212/162",
+"set": "SV05: Temporal Forces",
+"source": "pokemon-tcg-data",
+"same": [
+542933
+]
+},
+{
+"id": 542931,
+"kind": "en",
+"name": "Eri",
+"number": "210/162",
+"set": "SV05: Temporal Forces",
+"source": "pokemon-tcg-data",
+"same": [
+542931
+]
+},
+{
+"id": 542678,
+"kind": "en",
+"name": "Deerling",
+"number": "016/162",
+"set": "SV05: Temporal Forces",
+"source": "pokemon-tcg-data",
+"same": [
+542678
+]
+},
+{
+"id": 542922,
+"kind": "en",
+"name": "Morty's Conviction",
+"number": "201/162",
+"set": "SV05: Temporal Forces",
+"source": "pokemon-tcg-data",
+"same": [
+542922
+]
+},
+{
+"id": 477050,
+"kind": "en",
+"name": "Hisuian Zoroark VSTAR",
+"number": "GG56/GG70",
+"set": "SWSH: Crown Zenith: Galarian Gallery",
+"source": "pokemon-tcg-data",
+"same": [
+477050
+]
+},
+{
+"id": 477060,
+"kind": "en",
+"name": "Leafeon VSTAR",
+"number": "GG35/GG70",
+"set": "SWSH: Crown Zenith: Galarian Gallery",
+"source": "pokemon-tcg-data",
+"same": [
+477060
+]
+},
+{
+"id": 478067,
+"kind": "en",
+"name": "Suicune V",
+"number": "GG38/GG70",
+"set": "SWSH: Crown Zenith: Galarian Gallery",
+"source": "pokemon-tcg-data",
+"same": [
+478067
+]
+},
+{
+"id": 475643,
+"kind": "en",
+"name": "Bibarel",
+"number": "GG25/GG70",
+"set": "SWSH: Crown Zenith: Galarian Gallery",
+"source": "pokemon-tcg-data",
+"same": [
+475643
+]
+},
+{
+"id": 98145,
+"kind": "en",
+"name": "Energy Switch",
+"number": "109/108",
+"set": "XY - Roaring Skies",
+"source": "pokemon-tcg-data",
+"same": [
+98145
+]
+},
+{
+"id": 98074,
+"kind": "en",
+"name": "Binacle",
+"number": "38/108",
+"set": "XY - Roaring Skies",
+"source": "pokemon-tcg-data",
+"same": [
+98074
+]
+},
+{
+"id": 98132,
+"kind": "en",
+"name": "Winona",
+"number": "96/108",
+"set": "XY - Roaring Skies",
+"source": "pokemon-tcg-data",
+"same": [
+98132
+]
+},
+{
+"id": 98082,
+"kind": "en",
+"name": "Togekiss (46 Delta)",
+"number": "46/108",
+"set": "XY - Roaring Skies",
+"source": "pokemon-tcg-data",
+"same": [
+98082
+]
+},
+{
+"id": 83535,
+"kind": "en",
+"name": "Ampharos",
+"number": "01/64",
+"set": "Neo Revelation",
+"source": "pokemon-tcg-data",
+"same": [
+83535
+]
+},
+{
+"id": 89164,
+"kind": "en",
+"name": "Shining Gyarados",
+"number": "65/64",
+"set": "Neo Revelation",
+"source": "pokemon-tcg-data",
+"same": [
+89164
+]
+},
+{
+"id": 89166,
+"kind": "en",
+"name": "Shining Magikarp",
+"number": "66/64",
+"set": "Neo Revelation",
+"source": "pokemon-tcg-data",
+"same": [
+89166
+]
+},
+{
+"id": 89411,
+"kind": "en",
+"name": "Snubbull",
+"number": "55/64",
+"set": "Neo Revelation",
+"source": "pokemon-tcg-data",
+"same": [
+89411
+]
+},
+{
+"id": 84796,
+"kind": "en",
+"name": "Dewott",
+"number": "38/113",
+"set": "Legendary Treasures",
+"source": "pokemon-tcg-data",
+"same": [
+84796
+]
+},
+{
+"id": 90092,
+"kind": "en",
+"name": "Tympole",
+"number": "40/113",
+"set": "Legendary Treasures",
+"source": "pokemon-tcg-data",
+"same": [
+90092
+]
+},
+{
+"id": 90628,
+"kind": "en",
+"name": "Woobat",
+"number": "64/113",
+"set": "Legendary Treasures",
+"source": "pokemon-tcg-data",
+"same": [
+90628
+]
+},
+{
+"id": 83653,
+"kind": "en",
+"name": "Articuno",
+"number": "32/113",
+"set": "Legendary Treasures",
+"source": "pokemon-tcg-data",
+"same": [
+83653
+]
+},
+{
+"id": 90190,
+"kind": "en",
+"name": "Unown (W)",
+"number": "W/28",
+"set": "EX Unseen Forces",
+"source": "pokemon-tcg-data",
+"same": [
+90190
+]
+},
+{
+"id": 87842,
+"kind": "en",
+"name": "Oddish",
+"number": "64/115",
+"set": "EX Unseen Forces",
+"source": "pokemon-tcg-data",
+"same": [
+87842
+]
+},
+{
+"id": 89190,
+"kind": "en",
+"name": "Shuckle",
+"number": "47/115",
+"set": "EX Unseen Forces",
+"source": "pokemon-tcg-data",
+"same": [
+89190
+]
+},
+{
+"id": 86605,
+"kind": "en",
+"name": "Lanturn",
+"number": "40/115",
+"set": "EX Unseen Forces",
+"source": "pokemon-tcg-data",
+"same": [
+86605
+]
+},
+{
+"id": 497491,
+"kind": "en",
+"name": "Wattrel",
+"number": "080/193",
+"set": "SV02: Paldea Evolved",
+"source": "pokemon-tcg-data",
+"same": [
+497491
+]
+},
+{
+"id": 497563,
+"kind": "en",
+"name": "Jet Energy",
+"number": "190/193",
+"set": "SV02: Paldea Evolved",
+"source": "pokemon-tcg-data",
+"same": [
+497563
+]
+},
+{
+"id": 497443,
+"kind": "en",
+"name": "Pyroar",
+"number": "032/193",
+"set": "SV02: Paldea Evolved",
+"source": "pokemon-tcg-data",
+"same": [
+497443
+]
+},
+{
+"id": 497502,
+"kind": "en",
+"name": "Mismagius",
+"number": "088/193",
+"set": "SV02: Paldea Evolved",
+"source": "pokemon-tcg-data",
+"same": [
+497502
+]
+},
+{
+"id": 90614,
+"kind": "en",
+"name": "Wobbuffet (35)",
+"number": "35/75",
+"set": "Neo Discovery",
+"source": "pokemon-tcg-data",
+"same": [
+90614
+]
+},
+{
+"id": 88845,
+"kind": "en",
+"name": "Ruin Wall",
+"number": "74/75",
+"set": "Neo Discovery",
+"source": "pokemon-tcg-data",
+"same": [
+88845
+]
+},
+{
+"id": 88994,
+"kind": "en",
+"name": "Scyther",
+"number": "46/75",
+"set": "Neo Discovery",
+"source": "pokemon-tcg-data",
+"same": [
+88994
+]
+},
+{
+"id": 86257,
+"kind": "en",
+"name": "Igglybuff",
+"number": "40/75",
+"set": "Neo Discovery",
+"source": "pokemon-tcg-data",
+"same": [
+86257
+]
+},
+{
+"id": 85592,
+"kind": "en",
+"name": "Furret",
+"number": "33/92",
+"set": "EX Legend Maker",
+"source": "pokemon-tcg-data",
+"same": [
+85592
+]
+},
+{
+"id": 88355,
+"kind": "en",
+"name": "Power Tree",
+"number": "76/92",
+"set": "EX Legend Maker",
+"source": "pokemon-tcg-data",
+"same": [
+88355
+]
+},
+{
+"id": 87858,
+"kind": "en",
+"name": "Omanyte",
+"number": "60/92",
+"set": "EX Legend Maker",
+"source": "pokemon-tcg-data",
+"same": [
+87858
+]
+},
+{
+"id": 89574,
+"kind": "en",
+"name": "Strange Cave",
+"number": "77/92",
+"set": "EX Legend Maker",
+"source": "pokemon-tcg-data",
+"same": [
+89574
+]
+},
+{
+"id": 111632,
+"kind": "en",
+"name": "Gyarados Spirit Link",
+"number": "101/122",
+"set": "XY - BREAKpoint",
+"source": "pokemon-tcg-data",
+"same": [
+111632
+]
+},
+{
+"id": 111643,
+"kind": "en",
+"name": "Ho-Oh EX (Full Art)",
+"number": "121/122",
+"set": "XY - BREAKpoint",
+"source": "pokemon-tcg-data",
+"same": [
+111643
+]
+},
+{
+"id": 111549,
+"kind": "en",
+"name": "Electabuzz",
+"number": "42/122",
+"set": "XY - BREAKpoint",
+"source": "pokemon-tcg-data",
+"same": [
+111549
+]
+},
+{
+"id": 111611,
+"kind": "en",
+"name": "Shiftry",
+"number": "73/122",
+"set": "XY - BREAKpoint",
+"source": "pokemon-tcg-data",
+"same": [
+111611
+]
+},
+{
+"id": 87007,
+"kind": "en",
+"name": "Magby",
+"number": "46/95",
+"set": "Call of Legends",
+"source": "pokemon-tcg-data",
+"same": [
+87007
+]
+},
+{
+"id": 86096,
+"kind": "en",
+"name": "Hitmonchan",
+"number": "57/95",
+"set": "Call of Legends",
+"source": "pokemon-tcg-data",
+"same": [
+86096
+]
+},
+{
+"id": 86829,
+"kind": "en",
+"name": "Lost Remover",
+"number": "80/95",
+"set": "Call of Legends",
+"source": "pokemon-tcg-data",
+"same": [
+86829
+]
+},
+{
+"id": 90256,
+"kind": "en",
+"name": "Ursaring",
+"number": "37/95",
+"set": "Call of Legends",
+"source": "pokemon-tcg-data",
+"same": [
+90256
+]
+},
+{
+"id": 642278,
+"kind": "en",
+"name": "Hydreigon ex",
+"number": "161/086",
+"set": "SV: White Flare",
+"source": "pokemon-tcg-data",
+"same": [
+642278
+]
+},
+{
+"id": 642189,
+"kind": "en",
+"name": "Stoutland",
+"number": "076/086",
+"set": "SV: White Flare",
+"source": "pokemon-tcg-data",
+"same": [
+642189,
+642358,
+642430
+]
+},
+{
+"id": 642196,
+"kind": "en",
+"name": "Antique Plume Fossil",
+"number": "079/086",
+"set": "SV: White Flare",
+"source": "pokemon-tcg-data",
+"same": [
+642196,
+645192
+]
+},
+{
+"id": 642140,
+"kind": "en",
+"name": "Vanillish",
+"number": "028/086",
+"set": "SV: White Flare",
+"source": "pokemon-tcg-data",
+"same": [
+642140,
+642312,
+642384
+]
+},
+{
+"id": 84715,
+"kind": "en",
+"name": "Darmanitan",
+"number": "60/99",
+"set": "Next Destinies",
+"source": "pokemon-tcg-data",
+"same": [
+84715
+]
+},
+{
+"id": 84316,
+"kind": "en",
+"name": "Cilan",
+"number": "86/99",
+"set": "Next Destinies",
+"source": "pokemon-tcg-data",
+"same": [
+84316
+]
+},
+{
+"id": 83779,
+"kind": "en",
+"name": "Beheeyem",
+"number": "62/99",
+"set": "Next Destinies",
+"source": "pokemon-tcg-data",
+"same": [
+83779
+]
+},
+{
+"id": 85184,
+"kind": "en",
+"name": "Emboar",
+"number": "100/99",
+"set": "Next Destinies",
+"source": "pokemon-tcg-data",
+"same": [
+85184
+]
+},
+{
+"id": 83896,
+"kind": "en",
+"name": "Blastoise",
+"number": "31/149",
+"set": "Boundaries Crossed",
+"source": "pokemon-tcg-data",
+"same": [
+83896
+]
+},
+{
+"id": 86071,
+"kind": "en",
+"name": "Herdier",
+"number": "121/149",
+"set": "Boundaries Crossed",
+"source": "pokemon-tcg-data",
+"same": [
+86071
+]
+},
+{
+"id": 90010,
+"kind": "en",
+"name": "Toxicroak",
+"number": "66/149",
+"set": "Boundaries Crossed",
+"source": "pokemon-tcg-data",
+"same": [
+90010
+]
+},
+{
+"id": 85837,
+"kind": "en",
+"name": "Golurk",
+"number": "150/149",
+"set": "Boundaries Crossed",
+"source": "pokemon-tcg-data",
+"same": [
+85837
+]
+},
+{
+"id": 89672,
+"kind": "en",
+"name": "Swalot",
+"number": "11/100",
+"set": "EX Crystal Guardians",
+"source": "pokemon-tcg-data",
+"same": [
+89672
+]
+},
+{
+"id": 89476,
+"kind": "en",
+"name": "Spoink",
+"number": "62/100",
+"set": "EX Crystal Guardians",
+"source": "pokemon-tcg-data",
+"same": [
+89476
+]
+},
+{
+"id": 84156,
+"kind": "en",
+"name": "Celio's Network",
+"number": "73/100",
+"set": "EX Crystal Guardians",
+"source": "pokemon-tcg-data",
+"same": [
+84156
+]
+},
+{
+"id": 85930,
+"kind": "en",
+"name": "Groudon ex",
+"number": "93/100",
+"set": "EX Crystal Guardians",
+"source": "pokemon-tcg-data",
+"same": [
+85930
+]
+},
+{
+"id": 201342,
+"kind": "en",
+"name": "Cynthia & Caitlin (Full Art)",
+"number": "228/236",
+"set": "SM - Cosmic Eclipse",
+"source": "pokemon-tcg-data",
+"same": [
+201342
+]
+},
+{
+"id": 201163,
+"kind": "en",
+"name": "Kricketot",
+"number": "13/236",
+"set": "SM - Cosmic Eclipse",
+"source": "pokemon-tcg-data",
+"same": [
+201163
+]
+},
+{
+"id": 201643,
+"kind": "en",
+"name": "Wishiwashi GX",
+"number": "63/236",
+"set": "SM - Cosmic Eclipse",
+"source": "pokemon-tcg-data",
+"same": [
+201643
+]
+},
+{
+"id": 201146,
+"kind": "en",
+"name": "Drilbur",
+"number": "114/236",
+"set": "SM - Cosmic Eclipse",
+"source": "pokemon-tcg-data",
+"same": [
+201146
+]
+},
+{
+"id": 45124,
+"kind": "en",
+"name": "Venomoth (13)",
+"number": "13/64",
+"set": "Jungle",
+"source": "pokemon-tcg-data",
+"same": [
+45124
+]
+},
+{
+"id": 106989,
+"kind": "en",
+"name": "Snorlax (27)",
+"number": "27/64",
+"set": "Jungle",
+"source": "pokemon-tcg-data",
+"same": [
+106989
+]
+},
+{
+"id": 45120,
+"kind": "en",
+"name": "Clefable (1)",
+"number": "01/64",
+"set": "Jungle",
+"source": "pokemon-tcg-data",
+"same": [
+45120
+]
+},
+{
+"id": 45165,
+"kind": "en",
+"name": "Spearow",
+"number": "62/64",
+"set": "Jungle",
+"source": "pokemon-tcg-data",
+"same": [
+45165
+]
+},
+{
+"id": 86428,
+"kind": "en",
+"name": "Kecleon",
+"number": "18/100",
+"set": "EX Sandstorm",
+"source": "pokemon-tcg-data",
+"same": [
+86428
+]
+},
+{
+"id": 86786,
+"kind": "en",
+"name": "Lileep",
+"number": "43/100",
+"set": "EX Sandstorm",
+"source": "pokemon-tcg-data",
+"same": [
+86786
+]
+},
+{
+"id": 83631,
+"kind": "en",
+"name": "Aron",
+"number": "56/100",
+"set": "EX Sandstorm",
+"source": "pokemon-tcg-data",
+"same": [
+83631
+]
+},
+{
+"id": 86804,
+"kind": "en",
+"name": "Linoone",
+"number": "44/100",
+"set": "EX Sandstorm",
+"source": "pokemon-tcg-data",
+"same": [
+86804
+]
+},
+{
+"id": 84762,
+"kind": "en",
+"name": "Deoxys (Delta Species - Defense Forme)",
+"number": "4/110",
+"set": "EX Holon Phantoms",
+"source": "pokemon-tcg-data",
+"same": [
+84762
+]
+},
+{
+"id": 87258,
+"kind": "en",
+"name": "Mawile",
+"number": "23/110",
+"set": "EX Holon Phantoms",
+"source": "pokemon-tcg-data",
+"same": [
+87258
+]
+},
+{
+"id": 83714,
+"kind": "en",
+"name": "Baltoy",
+"number": "59/110",
+"set": "EX Holon Phantoms",
+"source": "pokemon-tcg-data",
+"same": [
+83714
+]
+},
+{
+"id": 88635,
+"kind": "en",
+"name": "Rayquaza - 026/110 (Delta Species)",
+"number": "26/110",
+"set": "EX Holon Phantoms",
+"source": "pokemon-tcg-data",
+"same": [
+88635
+]
+},
+{
+"id": 85125,
+"kind": "en",
+"name": "Electivire FB",
+"number": "4",
+"set": "Supreme Victors",
+"source": "pokemon-tcg-data",
+"same": [
+85125
+]
+},
+{
+"id": 84396,
+"kind": "en",
+"name": "Combee",
+"number": "99",
+"set": "Supreme Victors",
+"source": "pokemon-tcg-data",
+"same": [
+84396
+]
+},
+{
+"id": 89517,
+"kind": "en",
+"name": "Staravia",
+"number": "85",
+"set": "Supreme Victors",
+"source": "pokemon-tcg-data",
+"same": [
+89517
+]
+},
+{
+"id": 84097,
+"kind": "en",
+"name": "Camerupt G",
+"number": "19",
+"set": "Supreme Victors",
+"source": "pokemon-tcg-data",
+"same": [
+84097
+]
+},
+{
+"id": 97048,
+"kind": "en",
+"name": "Team Magma's Camerupt",
+"number": "2/34",
+"set": "Double Crisis",
+"source": "pokemon-tcg-data",
+"same": [
+97048
+]
+},
+{
+"id": 97060,
+"kind": "en",
+"name": "Team Magma's Aggron",
+"number": "14/34",
+"set": "Double Crisis",
+"source": "pokemon-tcg-data",
+"same": [
+97060
+]
+},
+{
+"id": 97055,
+"kind": "en",
+"name": "Team Aqua's Seviper",
+"number": "9/34",
+"set": "Double Crisis",
+"source": "pokemon-tcg-data",
+"same": [
+97055
+]
+},
+{
+"id": 97079,
+"kind": "en",
+"name": "Double Aqua Energy",
+"number": "33/34",
+"set": "Double Crisis",
+"source": "pokemon-tcg-data",
+"same": [
+97079
+]
+},
+{
+"id": 87245,
+"kind": "en",
+"name": "Masquerain",
+"number": "007/017",
+"set": "POP Series 1",
+"source": "pokemon-tcg-data",
+"same": [
+87245
+]
+},
+{
+"id": 88163,
+"kind": "en",
+"name": "Plusle",
+"number": "013/017",
+"set": "POP Series 1",
+"source": "pokemon-tcg-data",
+"same": [
+88163
+]
+},
+{
+"id": 86636,
+"kind": "en",
+"name": "Larvitar",
+"number": "011/017",
+"set": "POP Series 1",
+"source": "pokemon-tcg-data",
+"same": [
+86636
+]
+},
+{
+"id": 89677,
+"kind": "en",
+"name": "Swampert",
+"number": "005/017",
+"set": "POP Series 1",
+"source": "pokemon-tcg-data",
+"same": [
+89677
+]
+},
+{
+"id": 120992,
+"kind": "en",
+"name": "Hoppip",
+"number": "3/114",
+"set": "XY - Steam Siege",
+"source": "pokemon-tcg-data",
+"same": [
+120992
+]
+},
+{
+"id": 121129,
+"kind": "en",
+"name": "Ampharos",
+"number": "40/114",
+"set": "XY - Steam Siege",
+"source": "pokemon-tcg-data",
+"same": [
+121129
+]
+},
+{
+"id": 121234,
+"kind": "en",
+"name": "Magearna EX (Full Art)",
+"number": "110/114",
+"set": "XY - Steam Siege",
+"source": "pokemon-tcg-data",
+"same": [
+121234
+]
+},
+{
+"id": 121135,
+"kind": "en",
+"name": "Drifloon",
+"number": "46/114",
+"set": "XY - Steam Siege",
+"source": "pokemon-tcg-data",
+"same": [
+121135
+]
+},
+{
+"id": 85656,
+"kind": "en",
+"name": "Gastly",
+"number": "63/102",
+"set": "Triumphant",
+"source": "pokemon-tcg-data",
+"same": [
+85656
+]
+},
+{
+"id": 88327,
+"kind": "en",
+"name": "Porygon2",
+"number": "49/102",
+"set": "Triumphant",
+"source": "pokemon-tcg-data",
+"same": [
+88327
+]
+},
+{
+"id": 84148,
+"kind": "en",
+"name": "Celebi (Prime)",
+"number": "92/102",
+"set": "Triumphant",
+"source": "pokemon-tcg-data",
+"same": [
+84148
+]
+},
+{
+"id": 85123,
+"kind": "en",
+"name": "Electivire",
+"number": "20/102",
+"set": "Triumphant",
+"source": "pokemon-tcg-data",
+"same": [
+85123
+]
+},
+{
+"id": 157707,
+"kind": "en",
+"name": "Dusk Mane Necrozma GX",
+"number": "90/156",
+"set": "SM - Ultra Prism",
+"source": "pokemon-tcg-data",
+"same": [
+157707
+]
+},
+{
+"id": 157752,
+"kind": "en",
+"name": "Super Boost Energy Prism Star",
+"number": "136/156",
+"set": "SM - Ultra Prism",
+"source": "pokemon-tcg-data",
+"same": [
+157752
+]
+},
+{
+"id": 157783,
+"kind": "en",
+"name": "Escape Board (Secret Rare)",
+"number": "167/156",
+"set": "SM - Ultra Prism",
+"source": "pokemon-tcg-data",
+"same": [
+157783
+]
+},
+{
+"id": 157726,
+"kind": "en",
+"name": "Purugly",
+"number": "109/156",
+"set": "SM - Ultra Prism",
+"source": "pokemon-tcg-data",
+"same": [
+157726
+]
+},
+{
+"id": 89212,
+"kind": "en",
+"name": "Silcoon",
+"number": "63/130",
+"set": "Diamond and Pearl",
+"source": "pokemon-tcg-data",
+"same": [
+89212
+]
+},
+{
+"id": 86873,
+"kind": "en",
+"name": "Lucario",
+"number": "6/130",
+"set": "Diamond and Pearl",
+"source": "pokemon-tcg-data",
+"same": [
+86873
+]
+},
+{
+"id": 85171,
+"kind": "en",
+"name": "Elekid",
+"number": "48/130",
+"set": "Diamond and Pearl",
+"source": "pokemon-tcg-data",
+"same": [
+85171
+]
+},
+{
+"id": 85227,
+"kind": "en",
+"name": "Energy Restore",
+"number": "106/130",
+"set": "Diamond and Pearl",
+"source": "pokemon-tcg-data",
+"same": [
+85227
+]
+},
+{
+"id": 232468,
+"kind": "en",
+"name": "Morpeko (035)",
+"number": "035/072",
+"set": "Shining Fates",
+"source": "pokemon-tcg-data",
+"same": [
+232468
+]
+},
+{
+"id": 232526,
+"kind": "en",
+"name": "Ditto VMAX",
+"number": "051/072",
+"set": "Shining Fates",
+"source": "pokemon-tcg-data",
+"same": [
+232526
+]
+},
+{
+"id": 232490,
+"kind": "en",
+"name": "Trapinch",
+"number": "040/072",
+"set": "Shining Fates",
+"source": "pokemon-tcg-data",
+"same": [
+232490
+]
+},
+{
+"id": 232519,
+"kind": "en",
+"name": "Yveltal",
+"number": "046/072",
+"set": "Shining Fates",
+"source": "pokemon-tcg-data",
+"same": [
+232519
+]
+},
+{
+"id": 523655,
+"kind": "en",
+"name": "Tsareena ex",
+"number": "046/182",
+"set": "SV04: Paradox Rift",
+"source": "pokemon-tcg-data",
+"same": [
+523655
+]
+},
+{
+"id": 523928,
+"kind": "en",
+"name": "Tapu Koko ex",
+"number": "247/182",
+"set": "SV04: Paradox Rift",
+"source": "pokemon-tcg-data",
+"same": [
+523928
+]
+},
+{
+"id": 523791,
+"kind": "en",
+"name": "Garbodor",
+"number": "117/182",
+"set": "SV04: Paradox Rift",
+"source": "pokemon-tcg-data",
+"same": [
+523791
+]
+},
+{
+"id": 523618,
+"kind": "en",
+"name": "Wo-Chien",
+"number": "018/182",
+"set": "SV04: Paradox Rift",
+"source": "pokemon-tcg-data",
+"same": [
+523618
+]
+},
+{
+"id": 83629,
+"kind": "en",
+"name": "Aron",
+"number": "49/109",
+"set": "EX Ruby and Sapphire",
+"source": "pokemon-tcg-data",
+"same": [
+83629
+]
+},
+{
+"id": 88545,
+"kind": "en",
+"name": "Rainbow Energy",
+"number": "95/109",
+"set": "EX Ruby and Sapphire",
+"source": "pokemon-tcg-data",
+"same": [
+88545
+]
+},
+{
+"id": 86010,
+"kind": "en",
+"name": "Hariyama",
+"number": "8/109",
+"set": "EX Ruby and Sapphire",
+"source": "pokemon-tcg-data",
+"same": [
+86010
+]
+},
+{
+"id": 84683,
+"kind": "en",
+"name": "Darkness Energy (Special)",
+"number": "93/109",
+"set": "EX Ruby and Sapphire",
+"source": "pokemon-tcg-data",
+"same": [
+84683
+]
+},
+{
+"id": 84582,
+"kind": "en",
+"name": "Dark Dragonair",
+"number": "31/109",
+"set": "EX Team Rocket Returns",
+"source": "pokemon-tcg-data",
+"same": [
+84582
+]
+},
+{
+"id": 88796,
+"kind": "en",
+"name": "Rocket's Snorlax ex",
+"number": "104/109",
+"set": "EX Team Rocket Returns",
+"source": "pokemon-tcg-data",
+"same": [
+88796
+]
+},
+{
+"id": 84605,
+"kind": "en",
+"name": "Dark Golduck",
+"number": "35/109",
+"set": "EX Team Rocket Returns",
+"source": "pokemon-tcg-data",
+"same": [
+84605
+]
+},
+{
+"id": 89728,
+"kind": "en",
+"name": "Swoop! Teleporter",
+"number": "92/109",
+"set": "EX Team Rocket Returns",
+"source": "pokemon-tcg-data",
+"same": [
+89728
+]
+},
+{
+"id": 46478,
+"kind": "en",
+"name": "Togepi",
+"number": "04/18",
+"set": "Southern Islands",
+"source": "pokemon-tcg-data",
+"same": [
+46478
+]
+},
+{
+"id": 46480,
+"kind": "en",
+"name": "Raticate",
+"number": "06/18",
+"set": "Southern Islands",
+"source": "pokemon-tcg-data",
+"same": [
+46480
+]
+},
+{
+"id": 46471,
+"kind": "en",
+"name": "Slowking",
+"number": "14/18",
+"set": "Southern Islands",
+"source": "pokemon-tcg-data",
+"same": [
+46471
+]
+},
+{
+"id": 46482,
+"kind": "en",
+"name": "Jigglypuff",
+"number": "08/18",
+"set": "Southern Islands",
+"source": "pokemon-tcg-data",
+"same": [
+46482
+]
+},
+{
+"id": 509744,
+"kind": "en",
+"name": "Heatmor",
+"number": "039/197",
+"set": "SV03: Obsidian Flames",
+"source": "pokemon-tcg-data",
+"same": [
+509744
+]
+},
+{
+"id": 509836,
+"kind": "en",
+"name": "Diggersby",
+"number": "113/197",
+"set": "SV03: Obsidian Flames",
+"source": "pokemon-tcg-data",
+"same": [
+509836
+]
+},
+{
+"id": 510900,
+"kind": "en",
+"name": "Capsakid",
+"number": "024/197",
+"set": "SV03: Obsidian Flames",
+"source": "pokemon-tcg-data",
+"same": [
+510900
+]
+},
+{
+"id": 509832,
+"kind": "en",
+"name": "Tynamo",
+"number": "067/197",
+"set": "SV03: Obsidian Flames",
+"source": "pokemon-tcg-data",
+"same": [
+509832
+]
+},
+{
+"id": 42438,
+"kind": "en",
+"name": "Potion",
+"number": "094/102",
+"set": "Base Set",
+"source": "pokemon-tcg-data",
+"same": [
+42438
+]
+},
+{
+"id": 42392,
+"kind": "en",
+"name": "Drowzee",
+"number": "049/102",
+"set": "Base Set",
+"source": "pokemon-tcg-data",
+"same": [
+42392
+]
+},
+{
+"id": 42372,
+"kind": "en",
+"name": "Ivysaur",
+"number": "030/102",
+"set": "Base Set",
+"source": "pokemon-tcg-data",
+"same": [
+42372
+]
+},
+{
+"id": 42359,
+"kind": "en",
+"name": "Dugtrio",
+"number": "019/102",
+"set": "Base Set",
+"source": "pokemon-tcg-data",
+"same": [
+42359
+]
+},
+{
+"id": 452032,
+"kind": "en",
+"name": "Corviknight V",
+"number": "TG18/TG30",
+"set": "SWSH12: Silver Tempest Trainer Gallery",
+"source": "pokemon-tcg-data",
+"same": [
+452032
+]
+},
+{
+"id": 452035,
+"kind": "en",
+"name": "Duraludon VMAX",
+"number": "TG21/TG30",
+"set": "SWSH12: Silver Tempest Trainer Gallery",
+"source": "pokemon-tcg-data",
+"same": [
+452035
+]
+},
+{
+"id": 452027,
+"kind": "en",
+"name": "Altaria",
+"number": "TG11/TG30",
+"set": "SWSH12: Silver Tempest Trainer Gallery",
+"source": "pokemon-tcg-data",
+"same": [
+452027
+]
+},
+{
+"id": 452015,
+"kind": "en",
+"name": "Braixen",
+"number": "TG01/TG30",
+"set": "SWSH12: Silver Tempest Trainer Gallery",
+"source": "pokemon-tcg-data",
+"same": [
+452015
+]
+},
+{
+"id": 101434,
+"kind": "en",
+"name": "Combee",
+"number": "9/98",
+"set": "XY - Ancient Origins",
+"source": "pokemon-tcg-data",
+"same": [
+101434
+]
+},
+{
+"id": 101487,
+"kind": "en",
+"name": "Porygon2",
+"number": "65/98",
+"set": "XY - Ancient Origins",
+"source": "pokemon-tcg-data",
+"same": [
+101487
+]
+},
+{
+"id": 101440,
+"kind": "en",
+"name": "Magikarp",
+"number": "19/98",
+"set": "XY - Ancient Origins",
+"source": "pokemon-tcg-data",
+"same": [
+101440
+]
+},
+{
+"id": 101490,
+"kind": "en",
+"name": "Lugia EX",
+"number": "68/98",
+"set": "XY - Ancient Origins",
+"source": "pokemon-tcg-data",
+"same": [
+101490
+]
+},
+{
+"id": 206048,
+"kind": "en",
+"name": "Victini V",
+"number": "025/202",
+"set": "SWSH01: Sword & Shield Base Set",
+"source": "pokemon-tcg-data",
+"same": [
+206048
+]
+},
+{
+"id": 208486,
+"kind": "en",
+"name": "Energy Retrieval",
+"number": "160/202",
+"set": "SWSH01: Sword & Shield Base Set",
+"source": "pokemon-tcg-data",
+"same": [
+208486
+]
+},
+{
+"id": 208304,
+"kind": "en",
+"name": "Heatmor",
+"number": "026/202",
+"set": "SWSH01: Sword & Shield Base Set",
+"source": "pokemon-tcg-data",
+"same": [
+208304
+]
+},
+{
+"id": 208482,
+"kind": "en",
+"name": "Bede (Full Art)",
+"number": "199/202",
+"set": "SWSH01: Sword & Shield Base Set",
+"source": "pokemon-tcg-data",
+"same": [
+208482
+]
+},
+{
+"id": 89744,
+"kind": "en",
+"name": "Tangela",
+"number": "87/106",
+"set": "Great Encounters",
+"source": "pokemon-tcg-data",
+"same": [
+89744
+]
+},
+{
+"id": 86807,
+"kind": "en",
+"name": "Linoone",
+"number": "43/106",
+"set": "Great Encounters",
+"source": "pokemon-tcg-data",
+"same": [
+86807
+]
+},
+{
+"id": 90212,
+"kind": "en",
+"name": "Unown [H]",
+"number": "29/106",
+"set": "Great Encounters",
+"source": "pokemon-tcg-data",
+"same": [
+90212
+]
+},
+{
+"id": 86618,
+"kind": "en",
+"name": "Lapras",
+"number": "21/106",
+"set": "Great Encounters",
+"source": "pokemon-tcg-data",
+"same": [
+86618
+]
+},
+{
+"id": 88454,
+"kind": "en",
+"name": "Pupitar (39)",
+"number": "39/95",
+"set": "Unleashed",
+"source": "pokemon-tcg-data",
+"same": [
+88454
+]
+},
+{
+"id": 85399,
+"kind": "en",
+"name": "Fearow",
+"number": "15/95",
+"set": "Unleashed",
+"source": "pokemon-tcg-data",
+"same": [
+85399
+]
+},
+{
+"id": 88538,
+"kind": "en",
+"name": "Raikou & Suicune Legend (Bottom)",
+"number": "93/95",
+"set": "Unleashed",
+"source": "pokemon-tcg-data",
+"same": [
+88538
+]
+},
+{
+"id": 89506,
+"kind": "en",
+"name": "Stantler",
+"number": "64/95",
+"set": "Unleashed",
+"source": "pokemon-tcg-data",
+"same": [
+89506
+]
+},
+{
+"id": 87411,
+"kind": "en",
+"name": "Mew EX",
+"number": "46/124",
+"set": "Dragons Exalted",
+"source": "pokemon-tcg-data",
+"same": [
+87411
+]
+},
+{
+"id": 89581,
+"kind": "en",
+"name": "Stunfisk",
+"number": "70/124",
+"set": "Dragons Exalted",
+"source": "pokemon-tcg-data",
+"same": [
+89581
+]
+},
+{
+"id": 88630,
+"kind": "en",
+"name": "Rayquaza",
+"number": "128/124",
+"set": "Dragons Exalted",
+"source": "pokemon-tcg-data",
+"same": [
+88630
+]
+},
+{
+"id": 87762,
+"kind": "en",
+"name": "Nincada",
+"number": "10/124",
+"set": "Dragons Exalted",
+"source": "pokemon-tcg-data",
+"same": [
+87762
+]
+},
+{
+"id": 87493,
+"kind": "en",
+"name": "Minun",
+"number": "40/108",
+"set": "Dark Explorers",
+"source": "pokemon-tcg-data",
+"same": [
+87493
+]
+},
+{
+"id": 86629,
+"kind": "en",
+"name": "Larvesta (20)",
+"number": "20/108",
+"set": "Dark Explorers",
+"source": "pokemon-tcg-data",
+"same": [
+86629
+]
+},
+{
+"id": 86538,
+"kind": "en",
+"name": "Krokorok",
+"number": "65/108",
+"set": "Dark Explorers",
+"source": "pokemon-tcg-data",
+"same": [
+86538
+]
+},
+{
+"id": 89147,
+"kind": "en",
+"name": "Shelmet",
+"number": "10/108",
+"set": "Dark Explorers",
+"source": "pokemon-tcg-data",
+"same": [
+89147
+]
+},
+{
+"id": 589876,
+"kind": "en",
+"name": "Blitzle",
+"number": "062/191",
+"set": "SV08: Surging Sparks",
+"source": "pokemon-tcg-data",
+"same": [
+589876
+]
+},
+{
+"id": 590060,
+"kind": "en",
+"name": "Snorlax",
+"number": "144/191",
+"set": "SV08: Surging Sparks",
+"source": "pokemon-tcg-data",
+"same": [
+590060
+]
+},
+{
+"id": 589977,
+"kind": "en",
+"name": "Kilowattrel ex",
+"number": "068/191",
+"set": "SV08: Surging Sparks",
+"source": "pokemon-tcg-data",
+"same": [
+589977
+]
+},
+{
+"id": 589943,
+"kind": "en",
+"name": "Feebas",
+"number": "041/191",
+"set": "SV08: Surging Sparks",
+"source": "pokemon-tcg-data",
+"same": [
+589943
+]
+},
+{
+"id": 90023,
+"kind": "en",
+"name": "Trapinch",
+"number": "115/132",
+"set": "Secret Wonders",
+"source": "pokemon-tcg-data",
+"same": [
+90023
+]
+},
+{
+"id": 90247,
+"kind": "en",
+"name": "Unown [Z]",
+"number": "72/132",
+"set": "Secret Wonders",
+"source": "pokemon-tcg-data",
+"same": [
+90247
+]
+},
+{
+"id": 85643,
+"kind": "en",
+"name": "Gardevoir LV.X",
+"number": "131/132",
+"set": "Secret Wonders",
+"source": "pokemon-tcg-data",
+"same": [
+85643
+]
+},
+{
+"id": 88041,
+"kind": "en",
+"name": "Pidgeotto",
+"number": "58/132",
+"set": "Secret Wonders",
+"source": "pokemon-tcg-data",
+"same": [
+88041
+]
+},
+{
+"id": 84000,
+"kind": "en",
+"name": "Bronzong G",
+"number": "41/127",
+"set": "Platinum",
+"source": "pokemon-tcg-data",
+"same": [
+84000
+]
+},
+{
+"id": 84811,
+"kind": "en",
+"name": "Dialga G LV.X",
+"number": "122/127",
+"set": "Platinum",
+"source": "pokemon-tcg-data",
+"same": [
+84811
+]
+},
+{
+"id": 86528,
+"kind": "en",
+"name": "Kricketot",
+"number": "78/127",
+"set": "Platinum",
+"source": "pokemon-tcg-data",
+"same": [
+86528
+]
+},
+{
+"id": 86937,
+"kind": "en",
+"name": "Luvdisc",
+"number": "35/127",
+"set": "Platinum",
+"source": "pokemon-tcg-data",
+"same": [
+86937
+]
+},
+{
+"id": 83826,
+"kind": "en",
+"name": "Bidoof",
+"number": "011/017",
+"set": "POP Series 6",
+"source": "pokemon-tcg-data",
+"same": [
+83826
+]
+},
+{
+"id": 87898,
+"kind": "en",
+"name": "Pachirisu",
+"number": "004/017",
+"set": "POP Series 6",
+"source": "pokemon-tcg-data",
+"same": [
+87898
+]
+},
+{
+"id": 84283,
+"kind": "en",
+"name": "Chimchar",
+"number": "014/017",
+"set": "POP Series 6",
+"source": "pokemon-tcg-data",
+"same": [
+84283
+]
+},
+{
+"id": 88752,
+"kind": "en",
+"name": "Riolu",
+"number": "008/017",
+"set": "POP Series 6",
+"source": "pokemon-tcg-data",
+"same": [
+88752
+]
+},
+{
+"id": 478054,
+"kind": "en",
+"name": "Yanma",
+"number": "008/159",
+"set": "SWSH: Crown Zenith",
+"source": "pokemon-tcg-data",
+"same": [
+478054
+]
+},
+{
+"id": 478186,
+"kind": "en",
+"name": "Hop",
+"number": "133/159",
+"set": "SWSH: Crown Zenith",
+"source": "pokemon-tcg-data",
+"same": [
+478186
+]
+},
+{
+"id": 477469,
+"kind": "en",
+"name": "Zacian VSTAR",
+"number": "096/159",
+"set": "SWSH: Crown Zenith",
+"source": "pokemon-tcg-data",
+"same": [
+477469
+]
+},
+{
+"id": 478112,
+"kind": "en",
+"name": "Water Energy (Texture Full Art)",
+"number": "154/159",
+"set": "SWSH: Crown Zenith",
+"source": "pokemon-tcg-data",
+"same": [
+478112
+]
+},
+{
+"id": 92195,
+"kind": "en",
+"name": "Seismitoad EX",
+"number": "20/111",
+"set": "XY - Furious Fists",
+"source": "pokemon-tcg-data",
+"same": [
+92195
+]
+},
+{
+"id": 92208,
+"kind": "en",
+"name": "Thundurus",
+"number": "33/111",
+"set": "XY - Furious Fists",
+"source": "pokemon-tcg-data",
+"same": [
+92208
+]
+},
+{
+"id": 92241,
+"kind": "en",
+"name": "Hawlucha EX",
+"number": "64/111",
+"set": "XY - Furious Fists",
+"source": "pokemon-tcg-data",
+"same": [
+92241
+]
+},
+{
+"id": 92278,
+"kind": "en",
+"name": "Korrina (111 Full Art)",
+"number": "111/111",
+"set": "XY - Furious Fists",
+"source": "pokemon-tcg-data",
+"same": [
+92278
+]
+},
+{
+"id": 88628,
+"kind": "must",
+"name": "Rayquaza",
+"number": "20/95",
+"set": "Call of Legends",
+"source": "tcgplayer-large",
+"same": [
+88628
+]
+},
+{
+"id": 731750,
+"kind": "must",
+"name": "Saint Gunko (060) (Super Leader Alternate Art)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"source": "tcgplayer-large",
+"same": [
+731750
+]
+},
+{
+"id": 718690,
+"kind": "must",
+"name": "Saint Gunko (060)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"source": "tcgplayer-large",
+"same": [
+718690
+]
+},
+{
+"id": 117701,
+"kind": "must",
+"name": "Gyarados EX",
+"number": "XY106",
+"set": "XY Promos",
+"source": "tcgplayer-large",
+"same": [
+117701
+]
+},
+{
+"id": 731746,
+"kind": "must",
+"name": "Saint Gunko (060) (Alternate Art)",
+"number": "OP18-060",
+"set": "OP18: The Dominance of God",
+"source": "tcgplayer-large",
+"same": [
+731746
+]
+},
+{
+"id": 708253,
+"kind": "ja",
+"name": "Basic Water Energy (Mewtwo Stamped) (#11)",
+"number": "WAT",
+"set": "smL: Sun & Moon Family Pokemon Card Game",
+"source": "tcgplayer-large",
+"same": [
+708253
+]
+},
+{
+"id": 568386,
+"kind": "ja",
+"name": "Koraidon",
+"number": "052/071",
+"set": "SV5K: Wild Force",
+"source": "tcgplayer-large",
+"same": [
+568386
+]
+},
+{
+"id": 674435,
+"kind": "ja",
+"name": "Jacinthe",
+"number": "116/080",
+"set": "M3: Nihil Zero",
+"source": "tcgplayer-large",
+"same": [
+674435
+]
+},
+{
+"id": 572560,
+"kind": "ja",
+"name": "Staryu",
+"number": "026/095",
+"set": "SM9: Tag Bolt",
+"source": "tcgplayer-large",
+"same": [
+572560
+]
+},
+{
+"id": 630799,
+"kind": "ja",
+"name": "Pryce's Delibird",
+"number": "045/141",
+"set": "Pokemon VS",
+"source": "tcgplayer-large",
+"same": [
+630799
+]
+},
+{
+"id": 566080,
+"kind": "ja",
+"name": "Cramorant",
+"number": "025/066",
+"set": "SV5a: Crimson Haze",
+"source": "tcgplayer-large",
+"same": [
+566080
+]
+},
+{
+"id": 614078,
+"kind": "ja",
+"name": "Bill",
+"number": "20",
+"set": "Intro Pack Neo (Chikorita)",
+"source": "tcgplayer-large",
+"same": [
+614078
+]
+},
+{
+"id": 611357,
+"kind": "ja",
+"name": "Golbat",
+"number": "004/086",
+"set": "Holon Research Tower",
+"source": "tcgplayer-large",
+"same": [
+611357
+]
+},
+{
+"id": 608408,
+"kind": "ja",
+"name": "Nidorina",
+"number": "032/080",
+"set": "L3: Clash at the Summit",
+"source": "tcgplayer-large",
+"same": [
+608408
+]
+},
+{
+"id": 569107,
+"kind": "ja",
+"name": "Korrina's Focus",
+"number": "066/070",
+"set": "S5R: Rapid Strike Master",
+"source": "tcgplayer-large",
+"same": [
+569107
+]
+},
+{
+"id": 569998,
+"kind": "ja",
+"name": "Drapion VSTAR",
+"number": "067/100",
+"set": "S11: Lost Abyss",
+"source": "tcgplayer-large",
+"same": [
+569998
+]
+},
+{
+"id": 568757,
+"kind": "ja",
+"name": "Spinarak",
+"number": "051/100",
+"set": "S3: Infinity Zone",
+"source": "tcgplayer-large",
+"same": [
+568757
+]
+},
+{
+"id": 588921,
+"kind": "ja",
+"name": "Wugtrio",
+"number": "031/139",
+"set": "SV: ex Start Decks",
+"source": "tcgplayer-large",
+"same": [
+588921
+]
+},
+{
+"id": 595588,
+"kind": "ja",
+"name": "Torkoal",
+"number": "058/414",
+"set": "SI: Start Deck 100",
+"source": "tcgplayer-large",
+"same": [
+595588
+]
+},
+{
+"id": 606105,
+"kind": "ja",
+"name": "Farfetch'd",
+"number": "066/087",
+"set": "CP6: Expansion Pack 20th Anniversary",
+"source": "tcgplayer-large",
+"same": [
+606105
+]
+},
+{
+"id": 574062,
+"kind": "ja",
+"name": "Goomy",
+"number": "066/094",
+"set": "SM6: Forbidden Light",
+"source": "tcgplayer-large",
+"same": [
+574062
+]
+},
+{
+"id": 568708,
+"kind": "ja",
+"name": "Carnivine",
+"number": "003/100",
+"set": "S3: Infinity Zone",
+"source": "tcgplayer-large",
+"same": [
+568708
+]
+},
+{
+"id": 622575,
+"kind": "ja",
+"name": "Whitney's Persian",
+"number": "016/141",
+"set": "Pokemon VS",
+"source": "tcgplayer-large",
+"same": [
+622575
+]
+},
+{
+"id": 669525,
+"kind": "ja",
+"name": "Hop's Snorlax",
+"number": "569/742",
+"set": "MC: Start Deck 100 Battle Collection",
+"source": "tcgplayer-large",
+"same": [
+669525
+]
+},
+{
+"id": 571419,
+"kind": "ja",
+"name": "Path to the Peak",
+"number": "167/184",
+"set": "S8b: VMAX Climax",
+"source": "tcgplayer-large",
+"same": [
+571419
+]
+},
+{
+"id": 669876,
+"kind": "ja",
+"name": "Raboot",
+"number": "138/742",
+"set": "MC: Start Deck 100 Battle Collection",
+"source": "tcgplayer-large",
+"same": [
+669876
+]
+},
+{
+"id": 604201,
+"kind": "ja",
+"name": "Skorupi",
+"number": "036/080",
+"set": "XY9: Rage of the Broken Heavens",
+"source": "tcgplayer-large",
+"same": [
+604201
+]
+},
+{
+"id": 596578,
+"kind": "ja",
+"name": "Golem",
+"number": "010/031",
+"set": "smK: Trainer Battle Decks",
+"source": "tcgplayer-large",
+"same": [
+596578
+]
+},
+{
+"id": 607231,
+"kind": "ja",
+"name": "Mow Rotom",
+"number": "035/090",
+"set": "Pt2: Bonds to the End of Time",
+"source": "tcgplayer-large",
+"same": [
+607231
+]
+},
+{
+"id": 709135,
+"kind": "ja",
+"name": "Morpeko",
+"number": "008/019",
+"set": "MEZ: Starter Set ex Zoroark ex",
+"source": "tcgplayer-large",
+"same": [
+709135
+]
+},
+{
+"id": 571289,
+"kind": "ja",
+"name": "Sobble",
+"number": "036/184",
+"set": "S8b: VMAX Climax",
+"source": "tcgplayer-large",
+"same": [
+571289
+]
+},
+{
+"id": 695074,
+"kind": "ja",
+"name": "Manectric",
+"number": "023/081",
+"set": "M5: Abyss Eye",
+"source": "tcgplayer-large",
+"same": [
+695074
+]
+},
+{
+"id": 608781,
+"kind": "ja",
+"name": "Rhyperior E4",
+"number": "008/018",
+"set": "Infernape vs Gallade SP Deck Kit (Infernape)",
+"source": "tcgplayer-large",
+"same": [
+608781
+]
+},
+{
+"id": 593407,
+"kind": "ja",
+"name": "Eevee",
+"number": "045/066",
+"set": "Battle Academy",
+"source": "tcgplayer-large",
+"same": [
+593407
+]
+},
+{
+"id": 611852,
+"kind": "ja",
+"name": "Unown",
+"number": "048/106",
+"set": "Golden Sky, Silvery Ocean",
+"source": "tcgplayer-large",
+"same": [
+611852
+]
+},
+{
+"id": 591911,
+"kind": "ja",
+"name": "Charizard",
+"number": "003/032",
+"set": "Pokemon TCG Classic: Charizard",
+"source": "tcgplayer-large",
+"same": [
+591911
+]
+},
+{
+"id": 595777,
+"kind": "ja",
+"name": "Onix",
+"number": "212/414",
+"set": "SI: Start Deck 100",
+"source": "tcgplayer-large",
+"same": [
+595777
+]
+},
+{
+"id": 607723,
+"kind": "ja",
+"name": "Swalot",
+"number": "045/090",
+"set": "Pt4: Advent of Arceus",
+"source": "tcgplayer-large",
+"same": [
+607723
+]
+},
+{
+"id": 683684,
+"kind": "ja",
+"name": "Deoxys",
+"number": "033/083",
+"set": "M4: Ninja Spinner",
+"source": "tcgplayer-large",
+"same": [
+683684
+]
+},
+{
+"id": 569578,
+"kind": "ja",
+"name": "Sliggoo",
+"number": "077/100",
+"set": "S8: Fusion Arts",
+"source": "tcgplayer-large",
+"same": [
+569578
+]
+},
+{
+"id": 614991,
+"kind": "ja",
+"name": "Lillie's Clefairy ex",
+"number": "115/100",
+"set": "SV9: Battle Partners",
+"source": "tcgplayer-large",
+"same": [
+614991
+]
+},
+{
+"id": 612946,
+"kind": "ja",
+"name": "Gulpin",
+"number": "003/019",
+"set": "Emerald Gift Box (Deoxys)",
+"source": "tcgplayer-large",
+"same": [
+612946
+]
+},
+{
+"id": 611375,
+"kind": "ja",
+"name": "Dragonite (Delta Species)",
+"number": "039/086",
+"set": "Holon Research Tower",
+"source": "tcgplayer-large",
+"same": [
+611375
+]
+},
+{
+"id": 572828,
+"kind": "ja",
+"name": "Wishiwashi GX",
+"number": "174/173",
+"set": "SM12a: TAG TEAM GX: Tag All Stars",
+"source": "tcgplayer-large",
+"same": [
+572828
+]
+},
+{
+"id": 570230,
+"kind": "ja",
+"name": "Falinks",
+"number": "047/070",
+"set": "S1a: VMAX Rising",
+"source": "tcgplayer-large",
+"same": [
+570230
+]
+},
+{
+"id": 570074,
+"kind": "ja",
+"name": "Torracat",
+"number": "016/098",
+"set": "S12: Paradigm Trigger",
+"source": "tcgplayer-large",
+"same": [
+570074
+]
+},
+{
+"id": 566140,
+"kind": "ja",
+"name": "Caretaker",
+"number": "085/066",
+"set": "SV5a: Crimson Haze",
+"source": "tcgplayer-large",
+"same": [
+566140
+]
+},
+{
+"id": 574629,
+"kind": "ja",
+"name": "Slugma",
+"number": "010/150",
+"set": "SM8b: GX Ultra Shiny",
+"source": "tcgplayer-large",
+"same": [
+574629
+]
+},
+{
+"id": 588814,
+"kind": "ja",
+"name": "Vitality Band",
+"number": "125/139",
+"set": "SV: ex Start Decks",
+"source": "tcgplayer-large",
+"same": [
+588814
+]
+},
+{
+"id": 572852,
+"kind": "ja",
+"name": "Mina",
+"number": "198/173",
+"set": "SM12a: TAG TEAM GX: Tag All Stars",
+"source": "tcgplayer-large",
+"same": [
+572852
+]
+},
+{
+"id": 608768,
+"kind": "ja",
+"name": "Gallade E4",
+"number": "008/018",
+"set": "Infernape vs Gallade SP Deck Kit (Gallade)",
+"source": "tcgplayer-large",
+"same": [
+608768
+]
+},
+{
+"id": 576175,
+"kind": "ja",
+"name": "Dunsparce",
+"number": "067/088",
+"set": "Split Earth",
+"source": "tcgplayer-large",
+"same": [
+576175
+]
+},
+{
+"id": 709288,
+"kind": "ja",
+"name": "Sandshrew",
+"number": "035/076",
+"set": "M6: Storm Emeralda",
+"source": "tcgplayer-large",
+"same": [
+709288
+]
+},
+{
+"id": 568164,
+"kind": "ja",
+"name": "Tinkatink",
+"number": "041/073",
+"set": "SV1a: Triplet Beat",
+"source": "tcgplayer-large",
+"same": [
+568164
+]
+},
+{
+"id": 567699,
+"kind": "ja",
+"name": "Grafaiai",
+"number": "298/190",
+"set": "SV4a: Shiny Treasure ex",
+"source": "tcgplayer-large",
+"same": [
+567699
+]
+},
+{
+"id": 596196,
+"kind": "ja",
+"name": "Arrokuda (Pikachu Stamped)",
+"number": "017/053",
+"set": "sH: Sword & Shield Family Pokemon Card Game",
+"source": "tcgplayer-large",
+"same": [
+596196
+]
+},
+{
+"id": 570890,
+"kind": "ja",
+"name": "Meowstic (Poke Ball Pattern)",
+"number": "042/068",
+"set": "S11a: Incandescent Arcana",
+"source": "tcgplayer-large",
+"same": [
+570890
+]
+},
+{
+"id": 613331,
+"kind": "ja",
+"name": "Bronzong - 077/DP-P",
+"number": "077/DP-P",
+"set": "DP-P Promotional cards",
+"source": "tcgplayer-large",
+"same": [
+613331
+]
+},
+{
+"id": 669906,
+"kind": "ja",
+"name": "Croconaw",
+"number": "166/742",
+"set": "MC: Start Deck 100 Battle Collection",
+"source": "tcgplayer-large",
+"same": [
+669906
+]
+},
+{
+"id": 566026,
+"kind": "ja",
+"name": "Tulip",
+"number": "066/066",
+"set": "SV4M: Future Flash",
+"source": "tcgplayer-large",
+"same": [
+566026
+]
+},
+{
+"id": 573570,
+"kind": "ja",
+"name": "Naganadel GX",
+"number": "065/054",
+"set": "SM10b: Sky Legend",
+"source": "tcgplayer-large",
+"same": [
+573570
+]
+},
+{
+"id": 574594,
+"kind": "ja",
+"name": "Pal Pad",
+"number": "091/094",
+"set": "SM11: Miracle Twin",
+"source": "tcgplayer-large",
+"same": [
+574594
+]
+},
+{
+"id": 636384,
+"kind": "ja",
+"name": "Cryogonal",
+"number": "030/086",
+"set": "SV11B: Black Bolt",
+"source": "tcgplayer-large",
+"same": [
+636384
+]
+},
+{
+"id": 588730,
+"kind": "ja",
+"name": "Ancient Booster Energy Capsule",
+"number": "035/053",
+"set": "SV: Ancient Koraidon ex Starter Deck & Build Set",
+"source": "tcgplayer-large",
+"same": [
+588730
+]
+},
+{
+"id": 670054,
+"kind": "ja",
+"name": "Duskull",
+"number": "308/742",
+"set": "MC: Start Deck 100 Battle Collection",
+"source": "tcgplayer-large",
+"same": [
+670054
+]
+},
+{
+"id": 574799,
+"kind": "ja",
+"name": "Sudowoodo",
+"number": "180/150",
+"set": "SM8b: GX Ultra Shiny",
+"source": "tcgplayer-large",
+"same": [
+574799
+]
+},
+{
+"id": 596509,
+"kind": "ja",
+"name": "Clefable",
+"number": "030/051",
+"set": "smL: Sun & Moon Family Pokemon Card Game",
+"source": "tcgplayer-large",
+"same": [
+596509
+]
+},
+{
+"id": 588913,
+"kind": "ja",
+"name": "Drampa",
+"number": "091/139",
+"set": "SV: ex Start Decks",
+"source": "tcgplayer-large",
+"same": [
+588913
+]
+},
+{
+"id": 601945,
+"kind": "ja",
+"name": "Spheal - 040/XY-P",
+"number": "040/XY-P",
+"set": "XY-P: XY Promos",
+"source": "tcgplayer-large",
+"same": [
+601945
+]
+},
+{
+"id": 612269,
+"kind": "ja",
+"name": "Boost Energy",
+"number": "082/082",
+"set": "Clash of the Blue Sky",
+"source": "tcgplayer-large",
+"same": [
+612269
+]
+},
+{
+"id": 601935,
+"kind": "ja",
+"name": "Charizard EX - 030/XY-P",
+"number": "030/XY-P",
+"set": "XY-P: XY Promos",
+"source": "tcgplayer-large",
+"same": [
+601935
+]
+},
+{
+"id": 573370,
+"kind": "ja",
+"name": "Rare Candy",
+"number": "082/096",
+"set": "SM7: Sky-Splitting Charisma",
+"source": "tcgplayer-large",
+"same": [
+573370
+]
+},
+{
+"id": 573508,
+"kind": "ja",
+"name": "Porygon2",
+"number": "043/051",
+"set": "SM3N: Darkness that Consumes Light",
+"source": "tcgplayer-large",
+"same": [
+573508
+]
+},
+{
+"id": 613653,
+"kind": "ja",
+"name": "Bill's Teleporter",
+"number": "015/048",
+"set": "Pokemon Web",
+"source": "tcgplayer-large",
+"same": [
+613653
+]
+},
+{
+"id": 566968,
+"kind": "ja",
+"name": "Vulpix",
+"number": "014/108",
+"set": "SV3: Ruler of the Black Flame",
+"source": "tcgplayer-large",
+"same": [
+566968
+]
+},
+{
+"id": 598914,
+"kind": "ja",
+"name": "Professor Sycamore",
+"number": "149/171",
+"set": "SM: The Best of XY",
+"source": "tcgplayer-large",
+"same": [
+598914
+]
+},
+{
+"id": 599274,
+"kind": "ja",
+"name": "Hawlucha",
+"number": "058/131",
+"set": "smH: GX Starter Decks",
+"source": "tcgplayer-large",
+"same": [
+599274
+]
+},
+{
+"id": 605532,
+"kind": "ja",
+"name": "Greninja",
+"number": "035/131",
+"set": "CP4: Premium Champion Pack",
+"source": "tcgplayer-large",
+"same": [
+605532
+]
+},
+{
+"id": 599269,
+"kind": "ja",
+"name": "Gligar",
+"number": "053/131",
+"set": "smH: GX Starter Decks",
+"source": "tcgplayer-large",
+"same": [
+599269
+]
+},
+{
+"id": 593946,
+"kind": "ja",
+"name": "Switch",
+"number": "015/022",
+"set": "sGI: Inteleon VMAX High-Class Deck",
+"source": "tcgplayer-large",
+"same": [
+593946
+]
+},
+{
+"id": 716830,
+"kind": "ja",
+"name": "Pikachu",
+"number": "028/103",
+"set": "M6a: MEGA Expansion 30th Celebration",
+"source": "tcgplayer-large",
+"same": [
+716830
+]
+},
+{
+"id": 602686,
+"kind": "ja",
+"name": "Raging Bolt ex",
+"number": "222/187",
+"set": "SV8a: Terastal Fest ex",
+"source": "tcgplayer-large",
+"same": [
+602686
+]
+},
+{
+"id": 647255,
+"kind": "ja",
+"name": "Delibird",
+"number": "052/063",
+"set": "m1S: Mega Symphonia",
+"source": "tcgplayer-large",
+"same": [
+647255
+]
+},
+{
+"id": 709117,
+"kind": "ja",
+"name": "Pawmi",
+"number": "003/019",
+"set": "MEE: Starter Set ex Eevee ex",
+"source": "tcgplayer-large",
+"same": [
+709117
+]
+},
+{
+"id": 695048,
+"kind": "ja",
+"name": "Misty's Spirit",
+"number": "108/081",
+"set": "M5: Abyss Eye",
+"source": "tcgplayer-large",
+"same": [
+695048
+]
+},
+{
+"id": 607391,
+"kind": "ja",
+"name": "Sandshrew",
+"number": "052/100",
+"set": "Pt3: Beat of the Frontier",
+"source": "tcgplayer-large",
+"same": [
+607391
+]
+},
+{
+"id": 576182,
+"kind": "ja",
+"name": "Girafarig",
+"number": "048/088",
+"set": "Split Earth",
+"source": "tcgplayer-large",
+"same": [
+576182
+]
+},
+{
+"id": 572022,
+"kind": "ja",
+"name": "Stufful",
+"number": "026/050",
+"set": "SM4A: Ultradimensional Beasts",
+"source": "tcgplayer-large",
+"same": [
+572022
+]
+},
+{
+"id": 613799,
+"kind": "ja",
+"name": "Samiya's Buizel",
+"number": "004/019",
+"set": "Movie Commemoration VS Pack: Sea's Manaphy",
+"source": "tcgplayer-large",
+"same": [
+613799
+]
+},
+{
+"id": 566447,
+"kind": "ja",
+"name": "Exeggcute",
+"number": "102/165",
+"set": "SV2a: Pokemon Card 151",
+"source": "tcgplayer-large",
+"same": [
+566447
+]
+},
+{
+"id": 573341,
+"kind": "ja",
+"name": "Beldum",
+"number": "053/096",
+"set": "SM7: Sky-Splitting Charisma",
+"source": "tcgplayer-large",
+"same": [
+573341
+]
+},
+{
+"id": 572641,
+"kind": "ja",
+"name": "Erika's Hospitality",
+"number": "107/095",
+"set": "SM9: Tag Bolt",
+"source": "tcgplayer-large",
+"same": [
+572641
+]
+},
+{
+"id": 574182,
+"kind": "ja",
+"name": "Lampent",
+"number": "006/054",
+"set": "SM10a: GG End",
+"source": "tcgplayer-large",
+"same": [
+574182
+]
+},
+{
+"id": 569365,
+"kind": "ja",
+"name": "Deino",
+"number": "042/067",
+"set": "S7D: Skyscraping Perfection",
+"source": "tcgplayer-large",
+"same": [
+569365
+]
+},
+{
+"id": 566386,
+"kind": "ja",
+"name": "Zubat",
+"number": "041/165",
+"set": "SV2a: Pokemon Card 151",
+"source": "tcgplayer-large",
+"same": [
+566386
+]
+},
+{
+"id": 600845,
+"kind": "ja",
+"name": "Alomomola",
+"number": "016/053",
+"set": "BW1: White Collection",
+"source": "tcgplayer-large",
+"same": [
+600845
+]
+},
+{
+"id": 572100,
+"kind": "ja",
+"name": "Bronzong",
+"number": "041/066",
+"set": "SM5S: Ultra Sun",
+"source": "tcgplayer-large",
+"same": [
+572100
+]
+},
+{
+"id": 569217,
+"kind": "ja",
+"name": "Ice Rider Calyrex VMAX",
+"number": "085/070",
+"set": "S6H: Silver Lance",
+"source": "tcgplayer-large",
+"same": [
+569217
+]
+},
+{
+"id": 566295,
+"kind": "ja",
+"name": "Axew",
+"number": "044/064",
+"set": "SV6a: Night Wanderer",
+"source": "tcgplayer-large",
+"same": [
+566295
+]
+},
+{
+"id": 588566,
+"kind": "ja",
+"name": "Counter Catcher",
+"number": "013/044",
+"set": "SV: Stellar Miracle Deck Build Box",
+"source": "tcgplayer-large",
+"same": [
+588566
+]
+},
+{
+"id": 602960,
+"kind": "ja",
+"name": "N",
+"number": "076/078",
+"set": "XY10: Awakening Psychic King",
+"source": "tcgplayer-large",
+"same": [
+602960
+]
+},
+{
+"id": 569209,
+"kind": "ja",
+"name": "Liepard V",
+"number": "077/070",
+"set": "S6H: Silver Lance",
+"source": "tcgplayer-large",
+"same": [
+569209
+]
+},
+{
+"id": 571410,
+"kind": "ja",
+"name": "Boss's Orders",
+"number": "158/184",
+"set": "S8b: VMAX Climax",
+"source": "tcgplayer-large",
+"same": [
+571410
+]
+},
+{
+"id": 602500,
+"kind": "ja",
+"name": "Beldum",
+"number": "106/187",
+"set": "SV8a: Terastal Fest ex",
+"source": "tcgplayer-large",
+"same": [
+602500
+]
+},
+{
+"id": 572642,
+"kind": "ja",
+"name": "Brock's Grit",
+"number": "108/095",
+"set": "SM9: Tag Bolt",
+"source": "tcgplayer-large",
+"same": [
+572642
+]
+},
+{
+"id": 597754,
+"kind": "ja",
+"name": "Araquanid",
+"number": "018/051",
+"set": "sm1+: Enhanced Expansion Pack Sun & Moon",
+"source": "tcgplayer-large",
+"same": [
+597754
+]
+},
+{
+"id": 570752,
+"kind": "ja",
+"name": "Gallade V",
+"number": "089/071",
+"set": "S10a: Dark Phantasma",
+"source": "tcgplayer-large",
+"same": [
+570752
+]
+},
+{
+"id": 571088,
+"kind": "ja",
+"name": "Piers",
+"number": "173/190",
+"set": "S4a: Shiny Star V",
+"source": "tcgplayer-large",
+"same": [
+571088
+]
+},
+{
+"id": 605537,
+"kind": "ja",
+"name": "Magnezone",
+"number": "040/131",
+"set": "CP4: Premium Champion Pack",
+"source": "tcgplayer-large",
+"same": [
+605537
+]
+},
+{
+"id": 577090,
+"kind": "ja",
+"name": "Paras (Mirror Holofoil)",
+"number": "001/071",
+"set": "S10a: Dark Phantasma",
+"source": "tcgplayer-large",
+"same": [
+577090
+]
+},
+{
+"id": 572613,
+"kind": "ja",
+"name": "Unidentified Fossil",
+"number": "079/095",
+"set": "SM9: Tag Bolt",
+"source": "tcgplayer-large",
+"same": [
+572613
+]
+},
+{
+"id": 574548,
+"kind": "ja",
+"name": "Aerodactyl GX",
+"number": "045/094",
+"set": "SM11: Miracle Twin",
+"source": "tcgplayer-large",
+"same": [
+574548
+]
+},
+{
+"id": 609090,
+"kind": "ja",
+"name": "Miltank",
+"number": "008/014",
+"set": "Giratina vs Dialga Deck Kit (Giratina)",
+"source": "tcgplayer-large",
+"same": [
+609090
+]
+},
+{
+"id": 598347,
+"kind": "ja",
+"name": "Red's Pikachu - 270/SM-P",
+"number": "270/SM-P",
+"set": "SM-P: Sun & Moon Promos",
+"source": "tcgplayer-large",
+"same": [
+598347
+]
+},
+{
+"id": 572890,
+"kind": "ja",
+"name": "Jumpluff",
+"number": "011/095",
+"set": "SM8: Super-Burst Impact",
+"source": "tcgplayer-large",
+"same": [
+572890
+]
+},
+{
+"id": 577469,
+"kind": "ja",
+"name": "Riolu - 076/172 (Mirror Holofoil)",
+"number": "076/172",
+"set": "S12a: VSTAR Universe",
+"source": "tcgplayer-large",
+"same": [
+577469
+]
+},
+{
+"id": 571816,
+"kind": "ja",
+"name": "Flying Pikachu VMAX",
+"number": "024/028",
+"set": "S8a: 25th Anniversary Collection",
+"source": "tcgplayer-large",
+"same": [
+571816
+]
+},
+{
+"id": 636564,
+"kind": "ja",
+"name": "Tepig",
+"number": "011/086",
+"set": "SV11W: White Flare",
+"source": "tcgplayer-large",
+"same": [
+636564
+]
+},
+{
+"id": 636580,
+"kind": "ja",
+"name": "Keldeo ex",
+"number": "027/086",
+"set": "SV11W: White Flare",
+"source": "tcgplayer-large",
+"same": [
+636580
+]
+},
+{
+"id": 588518,
+"kind": "ja",
+"name": "Ho-Oh",
+"number": "003/022",
+"set": "SV: Ceruledge ex Stellar Tera Type Starter Set",
+"source": "tcgplayer-large",
+"same": [
+588518
+]
+},
+{
+"id": 574340,
+"kind": "ja",
+"name": "Multi Switch",
+"number": "095/114",
+"set": "SM4+: GX Battle Boost",
+"source": "tcgplayer-large",
+"same": [
+574340
+]
+},
+{
+"id": 608982,
+"kind": "ja",
+"name": "Drifblim",
+"number": "007/015",
+"set": "DPt Gift Box (Piplup)",
+"source": "tcgplayer-large",
+"same": [
+608982
+]
+},
+{
+"id": 573604,
+"kind": "ja",
+"name": "Venomoth",
+"number": "006/095",
+"set": "SM10: Double Blaze",
+"source": "tcgplayer-large",
+"same": [
+573604
+]
+},
+{
+"id": 603919,
+"kind": "ja",
+"name": "Flareon",
+"number": "013/081",
+"set": "XY7: Bandit Ring",
+"source": "tcgplayer-large",
+"same": [
+603919
+]
+},
+{
+"id": 603695,
+"kind": "ja",
+"name": "Rhyhorn",
+"number": "029/070",
+"set": "XY5-Bg: Gaia Volcano",
+"source": "tcgplayer-large",
+"same": [
+603695
+]
+},
+{
+"id": 606183,
+"kind": "ja",
+"name": "Bisharp",
+"number": "020/039",
+"set": "XY Beginning Set",
+"source": "tcgplayer-large",
+"same": [
+606183
+]
+},
+{
+"id": 609454,
+"kind": "ja",
+"name": "Torterra",
+"number": "004/010",
+"set": "Battle Starter Deck (Torterra)",
+"source": "tcgplayer-large",
+"same": [
+609454
+]
+},
+{
+"id": 595755,
+"kind": "ja",
+"name": "Sandygast",
+"number": "195/414",
+"set": "SI: Start Deck 100",
+"source": "tcgplayer-large",
+"same": [
+595755
+]
+},
+{
+"id": 647125,
+"kind": "ja",
+"name": "Raboot",
+"number": "016/063",
+"set": "m1L: Mega Brave",
+"source": "tcgplayer-large",
+"same": [
+647125
+]
+},
+{
+"id": 571223,
+"kind": "ja",
+"name": "Rookidee",
+"number": "300/190",
+"set": "S4a: Shiny Star V",
+"source": "tcgplayer-large",
+"same": [
+571223
+]
+},
+{
+"id": 573623,
+"kind": "ja",
+"name": "Dewgong",
+"number": "025/095",
+"set": "SM10: Double Blaze",
+"source": "tcgplayer-large",
+"same": [
+573623
+]
+},
+{
+"id": 669914,
+"kind": "ja",
+"name": "Mantine",
+"number": "173/742",
+"set": "MC: Start Deck 100 Battle Collection",
+"source": "tcgplayer-large",
+"same": [
+669914
+]
+},
+{
+"id": 589073,
+"kind": "ja",
+"name": "Basic Psychic Energy (Terastal Pattern)",
+"number": "PSY",
+"set": "Scarlet & Violet Era Unnumbered Energies",
+"source": "tcgplayer-large",
+"same": [
+589073
+]
+},
+{
+"id": 573493,
+"kind": "ja",
+"name": "Rhydon",
+"number": "028/051",
+"set": "SM3N: Darkness that Consumes Light",
+"source": "tcgplayer-large",
+"same": [
+573493
+]
+},
+{
+"id": 614524,
+"kind": "ja",
+"name": "Quilava",
+"number": "015/029",
+"set": "Pokemon-e Starter Deck",
+"source": "tcgplayer-large",
+"same": [
+614524
+]
+},
+{
+"id": 568830,
+"kind": "ja",
+"name": "Nincada",
+"number": "004/100",
+"set": "S4: Amazing Volt Tackle",
+"source": "tcgplayer-large",
+"same": [
+568830
+]
+},
+{
+"id": 574700,
+"kind": "ja",
+"name": "Heatran",
+"number": "081/150",
+"set": "SM8b: GX Ultra Shiny",
+"source": "tcgplayer-large",
+"same": [
+574700
+]
+},
+{
+"id": 573225,
+"kind": "ja",
+"name": "Arcanine",
+"number": "010/060",
+"set": "SM1S: Collection Sun",
+"source": "tcgplayer-large",
+"same": [
+573225
+]
+},
+{
+"id": 572698,
+"kind": "ja",
+"name": "Raikou",
+"number": "044/173",
+"set": "SM12a: TAG TEAM GX: Tag All Stars",
+"source": "tcgplayer-large",
+"same": [
+572698
+]
+},
+{
+"id": 573816,
+"kind": "ja",
+"name": "Murkrow",
+"number": "035/049",
+"set": "SM2+: Facing a New Trial",
+"source": "tcgplayer-large",
+"same": [
+573816
+]
+},
+{
+"id": 566255,
+"kind": "ja",
+"name": "Dartrix",
+"number": "004/064",
+"set": "SV6a: Night Wanderer",
+"source": "tcgplayer-large",
+"same": [
+566255
+]
+},
+{
+"id": 573380,
+"kind": "ja",
+"name": "Lillie",
+"number": "092/096",
+"set": "SM7: Sky-Splitting Charisma",
+"source": "tcgplayer-large",
+"same": [
+573380
+]
+},
+{
+"id": 574931,
+"kind": "ja",
+"name": "Slugma",
+"number": "004/049",
+"set": "SM11b: Dream League",
+"source": "tcgplayer-large",
+"same": [
+574931
+]
+},
+{
+"id": 607222,
+"kind": "ja",
+"name": "Underground Expedition",
+"number": "078/090",
+"set": "Pt2: Bonds to the End of Time",
+"source": "tcgplayer-large",
+"same": [
+607222
+]
+},
+{
+"id": 611577,
+"kind": "ja",
+"name": "Loudred",
+"number": "056/075",
+"set": "Miracle Crystal",
+"source": "tcgplayer-large",
+"same": [
+611577
+]
+},
+{
+"id": 656228,
+"kind": "op",
+"name": "Lim (Pirate Foil)",
+"number": "P-079",
+"set": "PRB02: Premium Booster -The Best- Vol. 2",
+"source": "tcgplayer-large",
+"same": [
+656228
+]
+},
+{
+"id": 426237,
+"kind": "op",
+"name": "Lead Performer \"Disaster\"",
+"number": "ST04-014",
+"set": "ST-04: Starter Deck 4 Animal Kingdom Pirates (Super Pre-Release Edition)",
+"source": "tcgplayer-large",
+"same": [
+426237
+]
+},
+{
+"id": 594335,
+"kind": "op",
+"name": "Charlotte Smoothie (Reprint)",
+"number": "OP03-110",
+"set": "PRB01: Premium Booster -The Best-",
+"source": "tcgplayer-large",
+"same": [
+594335
+]
+},
+{
+"id": 656005,
+"kind": "op",
+"name": "Gum-Gum Rain (Reprint)",
+"number": "OP02-068",
+"set": "PRB02: Premium Booster -The Best- Vol. 2",
+"source": "tcgplayer-large",
+"same": [
+656005
+]
+},
+{
+"id": 617139,
+"kind": "op",
+"name": "Brook (091)",
+"number": "OP10-091",
+"set": "OP10: Royal Blood",
+"source": "tcgplayer-large",
+"same": [
+617139
+]
+},
+{
+"id": 558144,
+"kind": "op",
+"name": "Jewelry Bonney (Parallel)",
+"number": "OP08-105",
+"set": "OP08: Two Legends",
+"source": "tcgplayer-large",
+"same": [
+558144
+]
+},
+{
+"id": 735318,
+"kind": "op",
+"name": "Vinsmoke Reiju (Gift Collection -ONE PIECE Heroines- Set)",
+"number": "OP12-063",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+735318
+]
+},
+{
+"id": 634505,
+"kind": "op",
+"name": "Morgan",
+"number": "OP11-094",
+"set": "OP11: A Fist of Divine Speed Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+634505
+]
+},
+{
+"id": 596939,
+"kind": "op",
+"name": "Lucky.Roux",
+"number": "OP09-015",
+"set": "OP09: Emperors in the New World",
+"source": "tcgplayer-large",
+"same": [
+596939
+]
+},
+{
+"id": 632389,
+"kind": "op",
+"name": "Bulge-Eyed Neptunian",
+"number": "OP11-027",
+"set": "OP11: A Fist of Divine Speed",
+"source": "tcgplayer-large",
+"same": [
+632389
+]
+},
+{
+"id": 531486,
+"kind": "op",
+"name": "Monkey.D.Luffy (041)",
+"number": "P-041",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+531486
+]
+},
+{
+"id": 510994,
+"kind": "op",
+"name": "Rebecca (039) (Alternate Art)",
+"number": "OP04-039",
+"set": "OP04: Kingdoms of Intrigue",
+"source": "tcgplayer-large",
+"same": [
+510994
+]
+},
+{
+"id": 501663,
+"kind": "op",
+"name": "Merry",
+"number": "OP03-052",
+"set": "OP03: Pillars of Strength Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+501663
+]
+},
+{
+"id": 686293,
+"kind": "op",
+"name": "Kyros (Dash Pack)",
+"number": "OP15-042",
+"set": "OP15-EB04: Adventure on Kami's Island",
+"source": "tcgplayer-large",
+"same": [
+686293
+]
+},
+{
+"id": 599817,
+"kind": "op",
+"name": "Ulti",
+"number": "ST04-002",
+"set": "Revision Pack Cards",
+"source": "tcgplayer-large",
+"same": [
+599817
+]
+},
+{
+"id": 643780,
+"kind": "op",
+"name": "Jango",
+"number": "OP12-045",
+"set": "OP12: Legacy of the Master",
+"source": "tcgplayer-large",
+"same": [
+643780
+]
+},
+{
+"id": 536169,
+"kind": "op",
+"name": "Makino (Japanese 1st Anniversary Set)",
+"number": "OP02-015",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+536169
+]
+},
+{
+"id": 485267,
+"kind": "op",
+"name": "Tony Tony.Chopper - ST01-006 (Alternate Art)",
+"number": "ST01-006",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+485267
+]
+},
+{
+"id": 499883,
+"kind": "op",
+"name": "Thatch",
+"number": "OP03-005",
+"set": "OP03: Pillars of Strength",
+"source": "tcgplayer-large",
+"same": [
+499883
+]
+},
+{
+"id": 671408,
+"kind": "op",
+"name": "Machvise",
+"number": "OP14-073",
+"set": "OP14-EB04: The Azure Sea's Seven",
+"source": "tcgplayer-large",
+"same": [
+671408
+]
+},
+{
+"id": 501656,
+"kind": "op",
+"name": "Buggy (032)",
+"number": "OP03-032",
+"set": "OP03: Pillars of Strength Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+501656
+]
+},
+{
+"id": 723150,
+"kind": "op",
+"name": "Nojiko (Alternate Art)",
+"number": "EB05-057",
+"set": "EB05: Extra Booster One Piece Heroines Edition Vol. 2",
+"source": "tcgplayer-large",
+"same": [
+723150
+]
+},
+{
+"id": 541718,
+"kind": "op",
+"name": "Raizo",
+"number": "OP06-112",
+"set": "OP06: Wings of the Captain Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+541718
+]
+},
+{
+"id": 620769,
+"kind": "op",
+"name": "Sai",
+"number": "OP10-048",
+"set": "OP10: Royal Blood Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+620769
+]
+},
+{
+"id": 685448,
+"kind": "op",
+"name": "Roronoa Zoro (OP15-094)",
+"number": "OP15-094",
+"set": "OP15-EB04: Adventure on Kami's Island",
+"source": "tcgplayer-large",
+"same": [
+685448
+]
+},
+{
+"id": 643803,
+"kind": "op",
+"name": "Vergo",
+"number": "OP12-064",
+"set": "OP12: Legacy of the Master",
+"source": "tcgplayer-large",
+"same": [
+643803
+]
+},
+{
+"id": 600742,
+"kind": "op",
+"name": "Thousand Sunny",
+"number": "OP09-080",
+"set": "OP09: Emperors in the New World Release Event Cards (2nd Anniversary Tournament)",
+"source": "tcgplayer-large",
+"same": [
+600742
+]
+},
+{
+"id": 712662,
+"kind": "op",
+"name": "Maser Saber",
+"number": "OP17-117",
+"set": "OP17: The World's Strongest Warriors",
+"source": "tcgplayer-large",
+"same": [
+712662
+]
+},
+{
+"id": 671418,
+"kind": "op",
+"name": "Miss Doublefinger(Zala)",
+"number": "OP14-086",
+"set": "OP14-EB04: The Azure Sea's Seven",
+"source": "tcgplayer-large",
+"same": [
+671418
+]
+},
+{
+"id": 415805,
+"kind": "op",
+"name": "Trafalgar Law",
+"number": "ST02-009",
+"set": "ST-02: Starter Deck 2 Worst Generation (Super Pre-Release Edition)",
+"source": "tcgplayer-large",
+"same": [
+415805
+]
+},
+{
+"id": 620807,
+"kind": "op",
+"name": "Cavendish (105)",
+"number": "OP10-105",
+"set": "OP10: Royal Blood Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+620807
+]
+},
+{
+"id": 696049,
+"kind": "op",
+"name": "Younger Brother Marine",
+"number": "OP16-062",
+"set": "OP16: The Time of Battle",
+"source": "tcgplayer-large",
+"same": [
+696049
+]
+},
+{
+"id": 483159,
+"kind": "op",
+"name": "Black Maria (Tournament Pack Vol. 2)",
+"number": "ST04-011",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+483159
+]
+},
+{
+"id": 499988,
+"kind": "op",
+"name": "Three Thousand Worlds",
+"number": "OP03-057",
+"set": "OP03: Pillars of Strength",
+"source": "tcgplayer-large",
+"same": [
+499988
+]
+},
+{
+"id": 685436,
+"kind": "op",
+"name": "Dr. Hogback",
+"number": "OP15-084",
+"set": "OP15-EB04: Adventure on Kami's Island",
+"source": "tcgplayer-large",
+"same": [
+685436
+]
+},
+{
+"id": 671853,
+"kind": "op",
+"name": "Cavendish",
+"number": "OP14-004",
+"set": "OP14-EB04: The Azure Sea's Seven Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+671853
+]
+},
+{
+"id": 516888,
+"kind": "op",
+"name": "Chinjao",
+"number": "OP04-086",
+"set": "OP04: Kingdoms of Intrigue Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+516888
+]
+},
+{
+"id": 657269,
+"kind": "op",
+"name": "Makino",
+"number": "OP13-015",
+"set": "OP13: Carrying On His Will",
+"source": "tcgplayer-large",
+"same": [
+657269
+]
+},
+{
+"id": 541693,
+"kind": "op",
+"name": "Tokikake",
+"number": "OP06-052",
+"set": "OP06: Wings of the Captain Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+541693
+]
+},
+{
+"id": 718682,
+"kind": "op",
+"name": "Gloriosa",
+"number": "EB05-052",
+"set": "EB05: Extra Booster One Piece Heroines Edition Vol. 2",
+"source": "tcgplayer-large",
+"same": [
+718682
+]
+},
+{
+"id": 525683,
+"kind": "op",
+"name": "Basil Hawkins (CS 2023 Top Players Pack)",
+"number": "ST02-010",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+525683
+]
+},
+{
+"id": 671867,
+"kind": "op",
+"name": "Dellinger",
+"number": "OP14-067",
+"set": "OP14-EB04: The Azure Sea's Seven Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+671867
+]
+},
+{
+"id": 552085,
+"kind": "op",
+"name": "Kalifa",
+"number": "OP07-081",
+"set": "OP07: 500 Years in the Future Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+552085
+]
+},
+{
+"id": 558025,
+"kind": "op",
+"name": "Twenty Doctors",
+"number": "OP08-003",
+"set": "OP08: Two Legends",
+"source": "tcgplayer-large",
+"same": [
+558025
+]
+},
+{
+"id": 620772,
+"kind": "op",
+"name": "Bartolomeo",
+"number": "OP10-052",
+"set": "OP10: Royal Blood Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+620772
+]
+},
+{
+"id": 497407,
+"kind": "op",
+"name": "Nefeltari Vivi (OP-03 Pre-Release Tournament) [Participant]",
+"number": "ST01-009",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+497407
+]
+},
+{
+"id": 655969,
+"kind": "op",
+"name": "Shachi & Penguin (Tournament Pack 2025 Vol. 4)",
+"number": "ST10-008",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+655969
+]
+},
+{
+"id": 597005,
+"kind": "op",
+"name": "Jinbe",
+"number": "OP09-067",
+"set": "OP09: Emperors in the New World",
+"source": "tcgplayer-large",
+"same": [
+597005
+]
+},
+{
+"id": 686362,
+"kind": "op",
+"name": "Higuma",
+"number": "OP15-015",
+"set": "OP15-EB04: Adventure on Kami's Island Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+686362
+]
+},
+{
+"id": 732599,
+"kind": "op",
+"name": "Monkey.D.Luffy (022) (Alternate Art)",
+"number": "OP18-022",
+"set": "OP18: The Dominance of God",
+"source": "tcgplayer-large",
+"same": [
+732599
+]
+},
+{
+"id": 597032,
+"kind": "op",
+"name": "Vasco Shot",
+"number": "OP09-091",
+"set": "OP09: Emperors in the New World",
+"source": "tcgplayer-large",
+"same": [
+597032
+]
+},
+{
+"id": 483178,
+"kind": "op",
+"name": "Koby (Offline Regional 2023) [Participant]",
+"number": "OP02-098",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+483178
+]
+},
+{
+"id": 581010,
+"kind": "op",
+"name": "Bartholomew Kuma",
+"number": "OP02-057",
+"set": "ST-17: Starter Deck 17 BLUE Donquixote Doflamingo",
+"source": "tcgplayer-large",
+"same": [
+581010
+]
+},
+{
+"id": 643726,
+"kind": "op",
+"name": "Crocus",
+"number": "OP12-003",
+"set": "OP12: Legacy of the Master",
+"source": "tcgplayer-large",
+"same": [
+643726
+]
+},
+{
+"id": 498063,
+"kind": "op",
+"name": "Arlong",
+"number": "OP03-022",
+"set": "OP03: Pillars of Strength",
+"source": "tcgplayer-large",
+"same": [
+498063
+]
+},
+{
+"id": 685391,
+"kind": "op",
+"name": "Sabo (Alternate Art)",
+"number": "OP15-046",
+"set": "OP15-EB04: Adventure on Kami's Island",
+"source": "tcgplayer-large",
+"same": [
+685391
+]
+},
+{
+"id": 643773,
+"kind": "op",
+"name": "Kuzan (040) (Alternate Art)",
+"number": "OP12-040",
+"set": "OP12: Legacy of the Master",
+"source": "tcgplayer-large",
+"same": [
+643773
+]
+},
+{
+"id": 707257,
+"kind": "op",
+"name": "Jinbe (Round 1 Promo)",
+"number": "ST29-005",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+707257
+]
+},
+{
+"id": 576453,
+"kind": "op",
+"name": "Hiking Bear",
+"number": "OP08-010",
+"set": "OP08: Two Legends Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+576453
+]
+},
+{
+"id": 656125,
+"kind": "op",
+"name": "Ama no Murakumo Sword (Reprint)",
+"number": "OP06-056",
+"set": "PRB02: Premium Booster -The Best- Vol. 2",
+"source": "tcgplayer-large",
+"same": [
+656125
+]
+},
+{
+"id": 732962,
+"kind": "op",
+"name": "Pincers",
+"number": "OP18-012",
+"set": "OP18: The Dominance of God",
+"source": "tcgplayer-large",
+"same": [
+732962
+]
+},
+{
+"id": 671860,
+"kind": "op",
+"name": "I Never Bother to Remember the Faces of Trash",
+"number": "OP14-038",
+"set": "OP14-EB04: The Azure Sea's Seven Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+671860
+]
+},
+{
+"id": 594236,
+"kind": "op",
+"name": "Koby (Reprint)",
+"number": "P-014",
+"set": "PRB01: Premium Booster -The Best-",
+"source": "tcgplayer-large",
+"same": [
+594236
+]
+},
+{
+"id": 712736,
+"kind": "op",
+"name": "Charlotte Brulee",
+"number": "OP17-108",
+"set": "OP17: The World's Strongest Warriors Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+712736
+]
+},
+{
+"id": 739360,
+"kind": "op",
+"name": "Nami (Full Art)",
+"number": "ST37-005",
+"set": "ST-37: Starter Deck 37 The Desert Princess and the Pirates",
+"source": "tcgplayer-large",
+"same": [
+739360
+]
+},
+{
+"id": 516770,
+"kind": "op",
+"name": "Rokki",
+"number": "OP04-054",
+"set": "OP04: Kingdoms of Intrigue",
+"source": "tcgplayer-large",
+"same": [
+516770
+]
+},
+{
+"id": 544533,
+"kind": "op",
+"name": "Yamato",
+"number": "EB01-007",
+"set": "EB01: Extra Booster Memorial Collection",
+"source": "tcgplayer-large",
+"same": [
+544533
+]
+},
+{
+"id": 671392,
+"kind": "op",
+"name": "Fisher Tiger",
+"number": "OP14-054",
+"set": "OP14-EB04: The Azure Sea's Seven",
+"source": "tcgplayer-large",
+"same": [
+671392
+]
+},
+{
+"id": 669240,
+"kind": "op",
+"name": "Rosinante & Law (Alternate Art)",
+"number": "EB04-038",
+"set": "OP14-EB04: The Azure Sea's Seven",
+"source": "tcgplayer-large",
+"same": [
+669240
+]
+},
+{
+"id": 617096,
+"kind": "op",
+"name": "Blue Gilly",
+"number": "OP10-054",
+"set": "OP10: Royal Blood",
+"source": "tcgplayer-large",
+"same": [
+617096
+]
+},
+{
+"id": 580982,
+"kind": "op",
+"name": "Speed Jil",
+"number": "OP03-006",
+"set": "ST-15: Starter Deck 15 RED Edward.Newgate",
+"source": "tcgplayer-large",
+"same": [
+580982
+]
+},
+{
+"id": 734011,
+"kind": "op",
+"name": "Monkey.D.Luffy (118) (Alternate Art)",
+"number": "OP18-118",
+"set": "OP18: The Dominance of God",
+"source": "tcgplayer-large",
+"same": [
+734011
+]
+},
+{
+"id": 671839,
+"kind": "op",
+"name": "Miss.MerryChristmas(Drophy)",
+"number": "OP14-088",
+"set": "OP14-EB04: The Azure Sea's Seven Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+671839
+]
+},
+{
+"id": 583748,
+"kind": "op",
+"name": "Mansherry (Judge Pack Vol. 4)",
+"number": "OP05-088",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+583748
+]
+},
+{
+"id": 596973,
+"kind": "op",
+"name": "Izo",
+"number": "OP09-044",
+"set": "OP09: Emperors in the New World",
+"source": "tcgplayer-large",
+"same": [
+596973
+]
+},
+{
+"id": 558135,
+"kind": "op",
+"name": "Kalgara (098)",
+"number": "OP08-098",
+"set": "OP08: Two Legends",
+"source": "tcgplayer-large",
+"same": [
+558135
+]
+},
+{
+"id": 695325,
+"kind": "op",
+"name": "Charlotte Katakuri (SP)",
+"number": "OP11-067",
+"set": "OP16: The Time of Battle",
+"source": "tcgplayer-large",
+"same": [
+695325
+]
+},
+{
+"id": 671562,
+"kind": "op",
+"name": "Stussy",
+"number": "ST29-006",
+"set": "ST-29: Starter Deck 29 Egghead",
+"source": "tcgplayer-large",
+"same": [
+671562
+]
+},
+{
+"id": 632462,
+"kind": "op",
+"name": "Shu",
+"number": "OP11-088",
+"set": "OP11: A Fist of Divine Speed",
+"source": "tcgplayer-large",
+"same": [
+632462
+]
+},
+{
+"id": 528660,
+"kind": "op",
+"name": "Enel (098)",
+"number": "OP05-098",
+"set": "OP05: Awakening of the New Era",
+"source": "tcgplayer-large",
+"same": [
+528660
+]
+},
+{
+"id": 586197,
+"kind": "op",
+"name": "Gum-Gum Red Roc (Alternate Art)",
+"number": "OP04-056",
+"set": "PRB01: Premium Booster -The Best-",
+"source": "tcgplayer-large",
+"same": [
+586197
+]
+},
+{
+"id": 486480,
+"kind": "op",
+"name": "Strawberry",
+"number": "OP02-101",
+"set": "OP02: Paramount War",
+"source": "tcgplayer-large",
+"same": [
+486480
+]
+},
+{
+"id": 528659,
+"kind": "op",
+"name": "Mary Geoise",
+"number": "OP05-097",
+"set": "OP05: Awakening of the New Era",
+"source": "tcgplayer-large",
+"same": [
+528659
+]
+},
+{
+"id": 681982,
+"kind": "op",
+"name": "Luffy Is the Man Who Will Become the King of Pirates!!! (Japanese Version 3rd Anniversary Set)",
+"number": "OP12-039",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+681982
+]
+},
+{
+"id": 544594,
+"kind": "op",
+"name": "Charlotte Flampe",
+"number": "EB01-056",
+"set": "EB01: Extra Booster Memorial Collection",
+"source": "tcgplayer-large",
+"same": [
+544594
+]
+},
+{
+"id": 658339,
+"kind": "op",
+"name": "Kid & Killer (CS 25-26 Regionals Textured Chase Promo)",
+"number": "EB01-003",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+658339
+]
+},
+{
+"id": 541714,
+"kind": "op",
+"name": "Kawamatsu",
+"number": "OP06-103",
+"set": "OP06: Wings of the Captain Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+541714
+]
+},
+{
+"id": 656022,
+"kind": "op",
+"name": "Bad Manners Kick Course (Alternate Art)",
+"number": "OP04-016",
+"set": "PRB02: Premium Booster -The Best- Vol. 2",
+"source": "tcgplayer-large",
+"same": [
+656022
+]
+},
+{
+"id": 593585,
+"kind": "op",
+"name": "Boa Hancock (ST03-013) (Full Art)",
+"number": "ST03-013",
+"set": "PRB01: Premium Booster -The Best-",
+"source": "tcgplayer-large",
+"same": [
+593585
+]
+},
+{
+"id": 668752,
+"kind": "op",
+"name": "Foxy (Alternate Art)",
+"number": "EB04-036",
+"set": "OP14-EB04: The Azure Sea's Seven",
+"source": "tcgplayer-large",
+"same": [
+668752
+]
+},
+{
+"id": 486640,
+"kind": "op",
+"name": "Dobon",
+"number": "OP02-080",
+"set": "OP02: Paramount War Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+486640
+]
+},
+{
+"id": 657386,
+"kind": "op",
+"name": "Jewelry Bonney (108)",
+"number": "OP13-108",
+"set": "OP13: Carrying On His Will",
+"source": "tcgplayer-large",
+"same": [
+657386
+]
+},
+{
+"id": 510995,
+"kind": "op",
+"name": "Issho",
+"number": "OP04-020",
+"set": "OP04: Kingdoms of Intrigue",
+"source": "tcgplayer-large",
+"same": [
+510995
+]
+},
+{
+"id": 525304,
+"kind": "op",
+"name": "Monkey.D.Luffy (CS 2023 Event Pack)",
+"number": "P-033",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+525304
+]
+},
+{
+"id": 634274,
+"kind": "op",
+"name": "Monster (Reprint)",
+"number": "OP09-012",
+"set": "ST-23: Starter Deck 23 RED Shanks",
+"source": "tcgplayer-large",
+"same": [
+634274
+]
+},
+{
+"id": 503020,
+"kind": "op",
+"name": "Nico Robin (Store Championship 2023 Participation Pack Vol.1)",
+"number": "OP01-017",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+503020
+]
+},
+{
+"id": 575926,
+"kind": "op",
+"name": "Miyagi",
+"number": "OP08-031",
+"set": "OP08: Two Legends Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+575926
+]
+},
+{
+"id": 546713,
+"kind": "op",
+"name": "Dracule Mihawk (Premium Card Collection -Live Action Edition-)",
+"number": "P-052",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+546713
+]
+},
+{
+"id": 501710,
+"kind": "op",
+"name": "Boodle",
+"number": "OP03-050",
+"set": "OP03: Pillars of Strength Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+501710
+]
+},
+{
+"id": 657343,
+"kind": "op",
+"name": "Oro Jackson",
+"number": "OP13-078",
+"set": "OP13: Carrying On His Will",
+"source": "tcgplayer-large",
+"same": [
+657343
+]
+},
+{
+"id": 643826,
+"kind": "op",
+"name": "Emporio.Ivankov (084)",
+"number": "OP12-084",
+"set": "OP12: Legacy of the Master",
+"source": "tcgplayer-large",
+"same": [
+643826
+]
+},
+{
+"id": 661404,
+"kind": "op",
+"name": "Saint Jalmac",
+"number": "OP13-085",
+"set": "OP13: Carrying On His Will Release Event Cards (3rd Anniversary Tournament)",
+"source": "tcgplayer-large",
+"same": [
+661404
+]
+},
+{
+"id": 593888,
+"kind": "op",
+"name": "Three Thousand Worlds (Textured Foil)",
+"number": "OP03-057",
+"set": "PRB01: Premium Booster -The Best-",
+"source": "tcgplayer-large",
+"same": [
+593888
+]
+},
+{
+"id": 721093,
+"kind": "op",
+"name": "Boa Hancock (Treasure Cup August 2026)",
+"number": "OP16-032",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+721093
+]
+},
+{
+"id": 558166,
+"kind": "op",
+"name": "Gecko Moria (SP)",
+"number": "ST03-004",
+"set": "OP08: Two Legends",
+"source": "tcgplayer-large",
+"same": [
+558166
+]
+},
+{
+"id": 643833,
+"kind": "op",
+"name": "Hack",
+"number": "OP12-089",
+"set": "OP12: Legacy of the Master",
+"source": "tcgplayer-large",
+"same": [
+643833
+]
+},
+{
+"id": 685478,
+"kind": "op",
+"name": "Enel (OP15-118) (Alternate Art)",
+"number": "OP15-118",
+"set": "OP15-EB04: Adventure on Kami's Island",
+"source": "tcgplayer-large",
+"same": [
+685478
+]
+},
+{
+"id": 450301,
+"kind": "op",
+"name": "Monkey.D.Luffy (Super Pre-Release) [Winner]",
+"number": "P-001",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+450301
+]
+},
+{
+"id": 685008,
+"kind": "op",
+"name": "Enel (SP)",
+"number": "EB02-052",
+"set": "OP15-EB04: Adventure on Kami's Island",
+"source": "tcgplayer-large",
+"same": [
+685008
+]
+},
+{
+"id": 546670,
+"kind": "op",
+"name": "Charlotte Amande (Premium Card Collection -Best Selection Vol. 1-)",
+"number": "OP04-105",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+546670
+]
+},
+{
+"id": 634600,
+"kind": "op",
+"name": "Urouge (Reprint)",
+"number": "OP07-021",
+"set": "ST-24: Starter Deck 24 GREEN Jewelry Bonney",
+"source": "tcgplayer-large",
+"same": [
+634600
+]
+},
+{
+"id": 656186,
+"kind": "op",
+"name": "Hina (Pirate Foil)",
+"number": "ST06-008",
+"set": "PRB02: Premium Booster -The Best- Vol. 2",
+"source": "tcgplayer-large",
+"same": [
+656186
+]
+},
+{
+"id": 501726,
+"kind": "op",
+"name": "Ikoku Sovereignty",
+"number": "OP03-118",
+"set": "OP03: Pillars of Strength Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+501726
+]
+},
+{
+"id": 711499,
+"kind": "op",
+"name": "Edward.Newgate (005)",
+"number": "OP17-005",
+"set": "OP17: The World's Strongest Warriors",
+"source": "tcgplayer-large",
+"same": [
+711499
+]
+},
+{
+"id": 686413,
+"kind": "op",
+"name": "I Find It Embarrassing as a Human Being",
+"number": "OP15-097",
+"set": "OP15-EB04: Adventure on Kami's Island Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+686413
+]
+},
+{
+"id": 671430,
+"kind": "op",
+"name": "Disappointed?",
+"number": "OP14-099",
+"set": "OP14-EB04: The Azure Sea's Seven",
+"source": "tcgplayer-large",
+"same": [
+671430
+]
+},
+{
+"id": 499892,
+"kind": "op",
+"name": "Lim",
+"number": "OP03-015",
+"set": "OP03: Pillars of Strength",
+"source": "tcgplayer-large",
+"same": [
+499892
+]
+},
+{
+"id": 686284,
+"kind": "op",
+"name": "Hack (Regional Participation Pack 2026 Vol.1)",
+"number": "OP12-089",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+686284
+]
+},
+{
+"id": 501669,
+"kind": "op",
+"name": "Chimney & Gonbe",
+"number": "OP03-065",
+"set": "OP03: Pillars of Strength Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+501669
+]
+},
+{
+"id": 503019,
+"kind": "op",
+"name": "Hitokiri Kamazo (Store Championship 2023 Participation Pack Vol.1)",
+"number": "OP01-108",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+503019
+]
+},
+{
+"id": 712087,
+"kind": "op",
+"name": "Shiki (048) (Alternate Art)",
+"number": "OP17-048",
+"set": "OP17: The World's Strongest Warriors",
+"source": "tcgplayer-large",
+"same": [
+712087
+]
+},
+{
+"id": 545884,
+"kind": "op",
+"name": "Hattori",
+"number": "OP07-088",
+"set": "OP07: 500 Years in the Future",
+"source": "tcgplayer-large",
+"same": [
+545884
+]
+},
+{
+"id": 579989,
+"kind": "op",
+"name": "Kouzuki Momonosuke (CS 2024 Event Pack)",
+"number": "P-064",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+579989
+]
+},
+{
+"id": 738559,
+"kind": "op",
+"name": "Mr.0(Crocodile) (008)",
+"number": "ST38-008",
+"set": "ST-38: Starter Deck 38 Baroque Works",
+"source": "tcgplayer-large",
+"same": [
+738559
+]
+},
+{
+"id": 543607,
+"kind": "op",
+"name": "Emporio.Ivankov",
+"number": "ST13-005",
+"set": "ST-13: Ultra Deck The Three Brothers",
+"source": "tcgplayer-large",
+"same": [
+543607
+]
+},
+{
+"id": 617054,
+"kind": "op",
+"name": "Divine Departure (Parallel)",
+"number": "OP10-019",
+"set": "OP10: Royal Blood",
+"source": "tcgplayer-large",
+"same": [
+617054
+]
+},
+{
+"id": 656177,
+"kind": "op",
+"name": "Jinbe - P-063 (Reprint)",
+"number": "P-063",
+"set": "PRB02: Premium Booster -The Best- Vol. 2",
+"source": "tcgplayer-large",
+"same": [
+656177
+]
+},
+{
+"id": 516885,
+"kind": "op",
+"name": "Gyats",
+"number": "OP04-080",
+"set": "OP04: Kingdoms of Intrigue Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+516885
+]
+},
+{
+"id": 514037,
+"kind": "op",
+"name": "Kuroobi (Online Regional 2023) [Finalist]",
+"number": "OP03-026",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+514037
+]
+},
+{
+"id": 671403,
+"kind": "op",
+"name": "Dellinger",
+"number": "OP14-067",
+"set": "OP14-EB04: The Azure Sea's Seven",
+"source": "tcgplayer-large",
+"same": [
+671403
+]
+},
+{
+"id": 501690,
+"kind": "op",
+"name": "Charlotte Chiffon",
+"number": "OP03-109",
+"set": "OP03: Pillars of Strength Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+501690
+]
+},
+{
+"id": 545814,
+"kind": "op",
+"name": "Pappag",
+"number": "OP07-030",
+"set": "OP07: 500 Years in the Future",
+"source": "tcgplayer-large",
+"same": [
+545814
+]
+},
+{
+"id": 422877,
+"kind": "op",
+"name": "Bartholomew Kuma",
+"number": "ST03-010",
+"set": "ST-03: Starter Deck 3 The Seven Warlords of The Sea (Super Pre-Release Edition)",
+"source": "tcgplayer-large",
+"same": [
+422877
+]
+},
+{
+"id": 485262,
+"kind": "op",
+"name": "Roronoa Zoro - OP01-001 (Alternate Art)",
+"number": "OP01-001",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+485262
+]
+},
+{
+"id": 671454,
+"kind": "op",
+"name": "Buggy - OP09-051 (SP)",
+"number": "OP09-051",
+"set": "OP14-EB04: The Azure Sea's Seven",
+"source": "tcgplayer-large",
+"same": [
+671454
+]
+},
+{
+"id": 545860,
+"kind": "op",
+"name": "Hamburg",
+"number": "OP07-068",
+"set": "OP07: 500 Years in the Future",
+"source": "tcgplayer-large",
+"same": [
+545860
+]
+},
+{
+"id": 454577,
+"kind": "op",
+"name": "Raizo",
+"number": "OP01-052",
+"set": "OP01: Romance Dawn",
+"source": "tcgplayer-large",
+"same": [
+454577
+]
+},
+{
+"id": 668167,
+"kind": "op",
+"name": "Morley (Tournament Pack 2026 Vol. 1)",
+"number": "OP12-093",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+668167
+]
+},
+{
+"id": 546671,
+"kind": "op",
+"name": "Blast Breath (Premium Card Collection -Best Selection Vol. 1-)",
+"number": "ST04-016",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+546671
+]
+},
+{
+"id": 656194,
+"kind": "op",
+"name": "Bartolomeo (Pirate Foil)",
+"number": "OP07-031",
+"set": "PRB02: Premium Booster -The Best- Vol. 2",
+"source": "tcgplayer-large",
+"same": [
+656194
+]
+},
+{
+"id": 557287,
+"kind": "op",
+"name": "Brook (English Version 1st Anniversary Set)",
+"number": "ST01-011",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+557287
+]
+},
+{
+"id": 634511,
+"kind": "op",
+"name": "Long-Jaw Neptunian",
+"number": "OP11-103",
+"set": "OP11: A Fist of Divine Speed Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+634511
+]
+},
+{
+"id": 710733,
+"kind": "op",
+"name": "Monkey.D.Dragon (Regionals Finalist Card Set 26-27 Vol.2)",
+"number": "OP07-015",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+710733
+]
+},
+{
+"id": 532115,
+"kind": "op",
+"name": "Monkey.D.Luffy (Starter Deck 11: Uta Deck Battle)",
+"number": "P-061",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+532115
+]
+},
+{
+"id": 552082,
+"kind": "op",
+"name": "Monda",
+"number": "OP07-074",
+"set": "OP07: 500 Years in the Future Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+552082
+]
+},
+{
+"id": 602810,
+"kind": "op",
+"name": "Cavendish",
+"number": "OP01-008",
+"set": "One Piece Demo Deck Cards",
+"source": "tcgplayer-large",
+"same": [
+602810
+]
+},
+{
+"id": 541655,
+"kind": "op",
+"name": "Raizo",
+"number": "OP06-112",
+"set": "OP06: Wings of the Captain",
+"source": "tcgplayer-large",
+"same": [
+541655
+]
+},
+{
+"id": 617043,
+"kind": "op",
+"name": "Chadros.Higelyges (Brownbeard)",
+"number": "OP10-010",
+"set": "OP10: Royal Blood",
+"source": "tcgplayer-large",
+"same": [
+617043
+]
+},
+{
+"id": 712886,
+"kind": "op",
+"name": "Nico Robin (010)",
+"number": "EB05-010",
+"set": "EB05: Extra Booster One Piece Heroines Edition Vol. 2",
+"source": "tcgplayer-large",
+"same": [
+712886
+]
+},
+{
+"id": 632459,
+"kind": "op",
+"name": "Kurozumi Orochi",
+"number": "OP11-085",
+"set": "OP11: A Fist of Divine Speed",
+"source": "tcgplayer-large",
+"same": [
+632459
+]
+},
+{
+"id": 596995,
+"kind": "op",
+"name": "Emptee Bluffs Island",
+"number": "OP09-060",
+"set": "OP09: Emperors in the New World",
+"source": "tcgplayer-large",
+"same": [
+596995
+]
+},
+{
+"id": 656063,
+"kind": "op",
+"name": "Monet (Reprint)",
+"number": "OP05-036",
+"set": "PRB02: Premium Booster -The Best- Vol. 2",
+"source": "tcgplayer-large",
+"same": [
+656063
+]
+},
+{
+"id": 648105,
+"kind": "op",
+"name": "Buggy (Seven Warlords of the Sea Binder Set)",
+"number": "ST17-003",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+648105
+]
+},
+{
+"id": 593302,
+"kind": "op",
+"name": "Ice Age (Jolly Roger Foil)",
+"number": "OP02-117",
+"set": "PRB01: Premium Booster -The Best-",
+"source": "tcgplayer-large",
+"same": [
+593302
+]
+},
+{
+"id": 693827,
+"kind": "op",
+"name": "Marco",
+"number": "OP16-014",
+"set": "OP16: The Time of Battle",
+"source": "tcgplayer-large",
+"same": [
+693827
+]
+},
+{
+"id": 649307,
+"kind": "op",
+"name": "Buggy (049)",
+"number": "OP12-049",
+"set": "OP12: Legacy of the Master Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+649307
+]
+},
+{
+"id": 718678,
+"kind": "op",
+"name": "Shirahoshi",
+"number": "EB05-014",
+"set": "EB05: Extra Booster One Piece Heroines Edition Vol. 2",
+"source": "tcgplayer-large",
+"same": [
+718678
+]
+},
+{
+"id": 528315,
+"kind": "op",
+"name": "Kaido (118) (Alternate Art)",
+"number": "OP05-118",
+"set": "OP05: Awakening of the New Era",
+"source": "tcgplayer-large",
+"same": [
+528315
+]
+},
+{
+"id": 716667,
+"kind": "op",
+"name": "Ramba (Ace Deck)",
+"number": "OP16-016",
+"set": "SD01: Set Sail Deck Set",
+"source": "tcgplayer-large",
+"same": [
+716667
+]
+},
+{
+"id": 686353,
+"kind": "op",
+"name": "Pacifista",
+"number": "EB04-056",
+"set": "OP15-EB04: Adventure on Kami's Island Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+686353
+]
+},
+{
+"id": 416671,
+"kind": "op",
+"name": "Tony Tony.Chopper",
+"number": "ST01-006",
+"set": "ST-01: Starter Deck 1 Straw Hat Crew (Super Pre-Release Edition)",
+"source": "tcgplayer-large",
+"same": [
+416671
+]
+},
+{
+"id": 602806,
+"kind": "op",
+"name": "Monkey.D.Luffy (003)",
+"number": "OP01-003",
+"set": "One Piece Demo Deck Cards",
+"source": "tcgplayer-large",
+"same": [
+602806
+]
+},
+{
+"id": 482216,
+"kind": "op",
+"name": "Smoker (Pre-Release) [Winner]",
+"number": "P-025",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+482216
+]
+},
+{
+"id": 500065,
+"kind": "op",
+"name": "Bobbin the Disposer",
+"number": "OP03-103",
+"set": "OP03: Pillars of Strength",
+"source": "tcgplayer-large",
+"same": [
+500065
+]
+},
+{
+"id": 615587,
+"kind": "op",
+"name": "Brook (Parallel)",
+"number": "ST21-012",
+"set": "ST-21: Starter Deck 21 EX Gear 5",
+"source": "tcgplayer-large",
+"same": [
+615587
+]
+},
+{
+"id": 544589,
+"kind": "op",
+"name": "Viola",
+"number": "EB01-052",
+"set": "EB01: Extra Booster Memorial Collection",
+"source": "tcgplayer-large",
+"same": [
+544589
+]
+},
+{
+"id": 685321,
+"kind": "op",
+"name": "Emet",
+"number": "EB04-051",
+"set": "OP15-EB04: Adventure on Kami's Island",
+"source": "tcgplayer-large",
+"same": [
+685321
+]
+},
+{
+"id": 486452,
+"kind": "op",
+"name": "Magellan (085)",
+"number": "OP02-085",
+"set": "OP02: Paramount War",
+"source": "tcgplayer-large",
+"same": [
+486452
+]
+},
+{
+"id": 528612,
+"kind": "op",
+"name": "X.Barrels",
+"number": "OP05-056",
+"set": "OP05: Awakening of the New Era",
+"source": "tcgplayer-large",
+"same": [
+528612
+]
+},
+{
+"id": 653858,
+"kind": "op",
+"name": "Boa Hancock (Alternate Art)",
+"number": "PRB02-017",
+"set": "PRB02: Premium Booster -The Best- Vol. 2",
+"source": "tcgplayer-large",
+"same": [
+653858
+]
+},
+{
+"id": 693117,
+"kind": "op",
+"name": "Sanji (Welcome Pack 2026 Vol.1)",
+"number": "ST21-003",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+693117
+]
+},
+{
+"id": 539285,
+"kind": "op",
+"name": "Uta (Alternate Art)",
+"number": "OP06-001",
+"set": "OP06: Wings of the Captain",
+"source": "tcgplayer-large",
+"same": [
+539285
+]
+},
+{
+"id": 499283,
+"kind": "op",
+"name": "Zeff",
+"number": "OP03-047",
+"set": "OP03: Pillars of Strength",
+"source": "tcgplayer-large",
+"same": [
+499283
+]
+},
+{
+"id": 722644,
+"kind": "op",
+"name": "Nico Robin (010) (Heroine Leader)",
+"number": "EB05-010",
+"set": "EB05: Extra Booster One Piece Heroines Edition Vol. 2",
+"source": "tcgplayer-large",
+"same": [
+722644
+]
+},
+{
+"id": 477321,
+"kind": "op",
+"name": "Shiki",
+"number": "ST05-008",
+"set": "ST-05: Starter Deck 5 Film Edition",
+"source": "tcgplayer-large",
+"same": [
+477321
+]
+},
+{
+"id": 657443,
+"kind": "op",
+"name": "Shanks - OP09-004 (SP) (Silver)",
+"number": "OP09-004",
+"set": "OP13: Carrying On His Will",
+"source": "tcgplayer-large",
+"same": [
+657443
+]
+},
+{
+"id": 671336,
+"kind": "op",
+"name": "Issho - EB04-022",
+"number": "EB04-022",
+"set": "OP14-EB04: The Azure Sea's Seven",
+"source": "tcgplayer-large",
+"same": [
+671336
+]
+},
+{
+"id": 541050,
+"kind": "op",
+"name": "Tashigi",
+"number": "OP06-050",
+"set": "OP06: Wings of the Captain",
+"source": "tcgplayer-large",
+"same": [
+541050
+]
+},
+{
+"id": 686367,
+"kind": "op",
+"name": "Purinpurin",
+"number": "OP15-031",
+"set": "OP15-EB04: Adventure on Kami's Island Release Event Cards",
+"source": "tcgplayer-large",
+"same": [
+686367
+]
+},
+{
+"id": 661439,
+"kind": "op",
+"name": "Terry Gilteo",
+"number": "OP13-088",
+"set": "OP13: Carrying On His Will Release Event Cards (3rd Anniversary Tournament)",
+"source": "tcgplayer-large",
+"same": [
+661439
+]
+},
+{
+"id": 558040,
+"kind": "op",
+"name": "Dr.Hiriluk",
+"number": "OP08-016",
+"set": "OP08: Two Legends",
+"source": "tcgplayer-large",
+"same": [
+558040
+]
+},
+{
+"id": 643864,
+"kind": "op",
+"name": "Slam Gibson",
+"number": "OP12-117",
+"set": "OP12: Legacy of the Master",
+"source": "tcgplayer-large",
+"same": [
+643864
+]
+},
+{
+"id": 714558,
+"kind": "op",
+"name": "Speed",
+"number": "EB05-035",
+"set": "EB05: Extra Booster One Piece Heroines Edition Vol. 2",
+"source": "tcgplayer-large",
+"same": [
+714558
+]
+},
+{
+"id": 486481,
+"kind": "op",
+"name": "Smoker (102)",
+"number": "OP02-102",
+"set": "OP02: Paramount War",
+"source": "tcgplayer-large",
+"same": [
+486481
+]
+},
+{
+"id": 632486,
+"kind": "op",
+"name": "Neptune",
+"number": "OP11-108",
+"set": "OP11: A Fist of Divine Speed",
+"source": "tcgplayer-large",
+"same": [
+632486
+]
+},
+{
+"id": 706316,
+"kind": "op",
+"name": "Brook",
+"number": "ST31-003",
+"set": "ST-31: Starter Deck 31 RED Monkey.D.Luffy",
+"source": "tcgplayer-large",
+"same": [
+706316
+]
+},
+{
+"id": 685441,
+"kind": "op",
+"name": "Pirates Docking Six",
+"number": "OP15-088",
+"set": "OP15-EB04: Adventure on Kami's Island",
+"source": "tcgplayer-large",
+"same": [
+685441
+]
+},
+{
+"id": 454606,
+"kind": "op",
+"name": "Bellamy",
+"number": "OP01-076",
+"set": "OP01: Romance Dawn",
+"source": "tcgplayer-large",
+"same": [
+454606
+]
+},
+{
+"id": 634617,
+"kind": "op",
+"name": "Kid & Killer",
+"number": "ST24-002",
+"set": "ST-24: Starter Deck 24 GREEN Jewelry Bonney",
+"source": "tcgplayer-large",
+"same": [
+634617
+]
+},
+{
+"id": 516741,
+"kind": "op",
+"name": "Roronoa Zoro",
+"number": "OP04-015",
+"set": "OP04: Kingdoms of Intrigue",
+"source": "tcgplayer-large",
+"same": [
+516741
+]
+},
+{
+"id": 732989,
+"kind": "op",
+"name": "The Franky Family",
+"number": "OP18-072",
+"set": "OP18: The Dominance of God",
+"source": "tcgplayer-large",
+"same": [
+732989
+]
+},
+{
+"id": 503232,
+"kind": "op",
+"name": "Nefeltari Vivi",
+"number": "ST08-007",
+"set": "ST-08: Starter Deck 8 Monkey.D.Luffy",
+"source": "tcgplayer-large",
+"same": [
+503232
+]
+},
+{
+"id": 486331,
+"kind": "op",
+"name": "Navy HQ",
+"number": "ST06-017",
+"set": "ST-06: Starter Deck 6 Absolute Justice",
+"source": "tcgplayer-large",
+"same": [
+486331
+]
+},
+{
+"id": 657382,
+"kind": "op",
+"name": "Kouzuki Hiyori",
+"number": "OP13-104",
+"set": "OP13: Carrying On His Will",
+"source": "tcgplayer-large",
+"same": [
+657382
+]
+},
+{
+"id": 450305,
+"kind": "op",
+"name": "Kaido (Promotion Pack 2022)",
+"number": "P-005",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+450305
+]
+},
+{
+"id": 725859,
+"kind": "op",
+"name": "Pink Hornet",
+"number": "EB05-039",
+"set": "EB05: Extra Booster One Piece Heroines Edition Vol. 2",
+"source": "tcgplayer-large",
+"same": [
+725859
+]
+},
+{
+"id": 497406,
+"kind": "op",
+"name": "Monkey.D.Luffy (Pirates Party Vol. 3)",
+"number": "P-035",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+497406
+]
+},
+{
+"id": 617146,
+"kind": "op",
+"name": "Liberation",
+"number": "OP10-098",
+"set": "OP10: Royal Blood",
+"source": "tcgplayer-large",
+"same": [
+617146
+]
+},
+{
+"id": 454617,
+"kind": "op",
+"name": "Overheat",
+"number": "OP01-086",
+"set": "OP01: Romance Dawn",
+"source": "tcgplayer-large",
+"same": [
+454617
+]
+},
+{
+"id": 581050,
+"kind": "op",
+"name": "Monkey.D.Garp",
+"number": "ST19-005",
+"set": "ST-19: Starter Deck 19 BLACK Smoker",
+"source": "tcgplayer-large",
+"same": [
+581050
+]
+},
+{
+"id": 486330,
+"kind": "op",
+"name": "White Out",
+"number": "ST06-016",
+"set": "ST-06: Starter Deck 6 Absolute Justice",
+"source": "tcgplayer-large",
+"same": [
+486330
+]
+},
+{
+"id": 672775,
+"kind": "op",
+"name": "Insolent Fool!! Stand Down!!",
+"number": "EB03-029",
+"set": "EB03: Extra Booster One Piece Heroines Edition",
+"source": "tcgplayer-large",
+"same": [
+672775
+]
+},
+{
+"id": 544525,
+"kind": "op",
+"name": "Izo",
+"number": "EB01-002",
+"set": "EB01: Extra Booster Memorial Collection",
+"source": "tcgplayer-large",
+"same": [
+544525
+]
+},
+{
+"id": 617105,
+"kind": "op",
+"name": "Violet",
+"number": "OP10-062",
+"set": "OP10: Royal Blood",
+"source": "tcgplayer-large",
+"same": [
+617105
+]
+},
+{
+"id": 454574,
+"kind": "op",
+"name": "Penguin",
+"number": "OP01-050",
+"set": "OP01: Romance Dawn",
+"source": "tcgplayer-large",
+"same": [
+454574
+]
+},
+{
+"id": 727895,
+"kind": "op",
+"name": "Nefeltari Vivi (Pirates Party 2026 Vol. 4)",
+"number": "P-160",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+727895
+]
+},
+{
+"id": 635313,
+"kind": "op",
+"name": "Izo",
+"number": "ST28-002",
+"set": "ST-28: Starter Deck 28 GREEN/YELLOW Yamato",
+"source": "tcgplayer-large",
+"same": [
+635313
+]
+},
+{
+"id": 632455,
+"kind": "op",
+"name": "Aramaki",
+"number": "OP11-082",
+"set": "OP11: A Fist of Divine Speed",
+"source": "tcgplayer-large",
+"same": [
+632455
+]
+},
+{
+"id": 685351,
+"kind": "op",
+"name": "Pearl",
+"number": "OP15-011",
+"set": "OP15-EB04: Adventure on Kami's Island",
+"source": "tcgplayer-large",
+"same": [
+685351
+]
+},
+{
+"id": 454568,
+"kind": "op",
+"name": "Shachi",
+"number": "OP01-044",
+"set": "OP01: Romance Dawn",
+"source": "tcgplayer-large",
+"same": [
+454568
+]
+},
+{
+"id": 617133,
+"kind": "op",
+"name": "Shiryu",
+"number": "OP10-086",
+"set": "OP10: Royal Blood",
+"source": "tcgplayer-large",
+"same": [
+617133
+]
+},
+{
+"id": 643734,
+"kind": "op",
+"name": "Jinbe",
+"number": "OP12-009",
+"set": "OP12: Legacy of the Master",
+"source": "tcgplayer-large",
+"same": [
+643734
+]
+},
+{
+"id": 454596,
+"kind": "op",
+"name": "Gecko Moria",
+"number": "OP01-068",
+"set": "OP01: Romance Dawn",
+"source": "tcgplayer-large",
+"same": [
+454596
+]
+},
+{
+"id": 457038,
+"kind": "op",
+"name": "Benn.Beckman (One Piece Film Red)",
+"number": "P-021",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+457038
+]
+},
+{
+"id": 706334,
+"kind": "op",
+"name": "Smoker",
+"number": "ST33-003",
+"set": "ST-33: Starter Deck 33 BLUE Kuzan",
+"source": "tcgplayer-large",
+"same": [
+706334
+]
+},
+{
+"id": 685384,
+"kind": "op",
+"name": "Viola",
+"number": "OP15-040",
+"set": "OP15-EB04: Adventure on Kami's Island",
+"source": "tcgplayer-large",
+"same": [
+685384
+]
+},
+{
+"id": 696074,
+"kind": "op",
+"name": "Nami",
+"number": "OP16-091",
+"set": "OP16: The Time of Battle",
+"source": "tcgplayer-large",
+"same": [
+696074
+]
+},
+{
+"id": 629098,
+"kind": "op",
+"name": "The Peak",
+"number": "EB02-008",
+"set": "EB02: Extra Booster Anime 25th Collection",
+"source": "tcgplayer-large",
+"same": [
+629098
+]
+},
+{
+"id": 542113,
+"kind": "op",
+"name": "Yosaku & Johnny",
+"number": "ST12-006",
+"set": "ST-12: Starter Deck 12 Zoro and Sanji",
+"source": "tcgplayer-large",
+"same": [
+542113
+]
+},
+{
+"id": 672759,
+"kind": "op",
+"name": "Jewelry Bonney",
+"number": "EB03-017",
+"set": "EB03: Extra Booster One Piece Heroines Edition",
+"source": "tcgplayer-large",
+"same": [
+672759
+]
+},
+{
+"id": 629105,
+"kind": "op",
+"name": "Carrot",
+"number": "EB02-013",
+"set": "EB02: Extra Booster Anime 25th Collection",
+"source": "tcgplayer-large",
+"same": [
+629105
+]
+},
+{
+"id": 712623,
+"kind": "op",
+"name": "There's No Authority in the World That Lasts Forever!!!",
+"number": "OP17-055",
+"set": "OP17: The World's Strongest Warriors",
+"source": "tcgplayer-large",
+"same": [
+712623
+]
+},
+{
+"id": 715605,
+"kind": "op",
+"name": "Otohime",
+"number": "EB05-011",
+"set": "EB05: Extra Booster One Piece Heroines Edition Vol. 2",
+"source": "tcgplayer-large",
+"same": [
+715605
+]
+},
+{
+"id": 457036,
+"kind": "op",
+"name": "Helmeppo (One Piece Film Red)",
+"number": "P-020",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+457036
+]
+},
+{
+"id": 539151,
+"kind": "op",
+"name": "Roronoa Zoro & Sanji",
+"number": "ST12-001",
+"set": "ST-12: Starter Deck 12 Zoro and Sanji",
+"source": "tcgplayer-large",
+"same": [
+539151
+]
+},
+{
+"id": 617097,
+"kind": "op",
+"name": "Marco",
+"number": "OP10-055",
+"set": "OP10: Royal Blood",
+"source": "tcgplayer-large",
+"same": [
+617097
+]
+},
+{
+"id": 454620,
+"kind": "op",
+"name": "Crescent Cutlass",
+"number": "OP01-089",
+"set": "OP01: Romance Dawn",
+"source": "tcgplayer-large",
+"same": [
+454620
+]
+},
+{
+"id": 528656,
+"kind": "op",
+"name": "Haute Couture Patch Work",
+"number": "OP05-094",
+"set": "OP05: Awakening of the New Era",
+"source": "tcgplayer-large",
+"same": [
+528656
+]
+},
+{
+"id": 486324,
+"kind": "op",
+"name": "Fullbody",
+"number": "ST06-009",
+"set": "ST-06: Starter Deck 6 Absolute Justice",
+"source": "tcgplayer-large",
+"same": [
+486324
+]
+},
+{
+"id": 671386,
+"kind": "op",
+"name": "Shirahoshi",
+"number": "OP14-047",
+"set": "OP14-EB04: The Azure Sea's Seven",
+"source": "tcgplayer-large",
+"same": [
+671386
+]
+},
+{
+"id": 629123,
+"kind": "op",
+"name": "Vista",
+"number": "EB02-027",
+"set": "EB02: Extra Booster Anime 25th Collection",
+"source": "tcgplayer-large",
+"same": [
+629123
+]
+},
+{
+"id": 479846,
+"kind": "op",
+"name": "Gordon",
+"number": "ST05-007",
+"set": "ST-05: Starter Deck 5 Film Edition",
+"source": "tcgplayer-large",
+"same": [
+479846
+]
+},
+{
+"id": 672753,
+"kind": "op",
+"name": "Otama",
+"number": "EB03-012",
+"set": "EB03: Extra Booster One Piece Heroines Edition",
+"source": "tcgplayer-large",
+"same": [
+672753
+]
+},
+{
+"id": 541074,
+"kind": "op",
+"name": "Black Bug",
+"number": "OP06-077",
+"set": "OP06: Wings of the Captain",
+"source": "tcgplayer-large",
+"same": [
+541074
+]
+},
+{
+"id": 454250,
+"kind": "op",
+"name": "I'm Gonna Be King of the Pirates!!",
+"number": "P-024",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+454250
+]
+},
+{
+"id": 544554,
+"kind": "op",
+"name": "Hamlet",
+"number": "EB01-024",
+"set": "EB01: Extra Booster Memorial Collection",
+"source": "tcgplayer-large",
+"same": [
+544554
+]
+},
+{
+"id": 672764,
+"kind": "op",
+"name": "Alvida",
+"number": "EB03-021",
+"set": "EB03: Extra Booster One Piece Heroines Edition",
+"source": "tcgplayer-large",
+"same": [
+672764
+]
+},
+{
+"id": 690672,
+"kind": "op",
+"name": "Usopp - P-136 (Premium Card Collection -Live Action Edition Vol.2 Straw Hat Crew-)",
+"number": "P-136",
+"set": "One Piece Promotion Cards",
+"source": "tcgplayer-large",
+"same": [
+690672
+]
+},
+{
+"id": 733009,
+"kind": "op",
+"name": "Spandam (105)",
+"number": "OP18-105",
+"set": "OP18: The Dominance of God",
+"source": "tcgplayer-large",
+"same": [
+733009
+]
+},
+{
+"id": 721369,
+"kind": "op",
+"name": "Little Sadi",
+"number": "EB05-024",
+"set": "EB05: Extra Booster One Piece Heroines Edition Vol. 2",
+"source": "tcgplayer-large",
+"same": [
+721369
+]
+}
+]
