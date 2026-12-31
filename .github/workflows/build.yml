@@ -212,8 +212,9 @@ jobs:
 
       - name: Save screenshots to the screenshots branch
         continue-on-error: true
-        if: github.ref == 'refs/heads/main'
         run: |
+          # a test version gets its own branch, so the real app's screenshots stay
+          to=${{ github.ref == 'refs/heads/main' && 'screenshots' || format('screenshots-{0}', github.ref_name) }}
           cp -R shots /tmp/shots
           for f in /tmp/shots/*.mp4; do
             [ -f "$f" ] || continue
@@ -224,14 +225,14 @@ jobs:
           done
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git checkout --orphan screenshots
+          git checkout --orphan "$to"
           git rm -rf --quiet . || true
           cp -R /tmp/shots/. .
           git add -- $(ls *.png *.txt *.json *.jpg 2>/dev/null) crops 2>/dev/null || git add -- $(ls *.png *.txt *.json *.jpg 2>/dev/null)
           git commit -m "Screenshots from build ${{ github.run_number }}"
-          git push -f origin screenshots
+          git push -f origin "$to"
           for v in $(ls *.mp4 2>/dev/null); do
             git add -- "$v"
             git commit -qm "Video $v from build ${{ github.run_number }}"
-            git push origin screenshots || true
+            git push origin "$to" || true
           done
