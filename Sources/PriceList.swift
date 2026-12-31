@@ -483,7 +483,7 @@ struct CardText: Codable, Hashable {
     }
 
     static func isVariantSet(_ name: String) -> Bool {
-        name.range(of: "shadowless|1st edition|celebrations|trick or trade|mcdonald|prize pack|world championship|jumbo|deck exclusives|league",
+        name.range(of: "shadowless|1st edition|celebrations|trick or trade|mcdonald|prize pack|world championship|release event|pre-release|tournament|jumbo|deck exclusives|league",
                    options: [.regularExpression, .caseInsensitive]) != nil
     }
 }

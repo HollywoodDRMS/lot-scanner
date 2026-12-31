@@ -586,6 +586,7 @@ final class LotStore: ObservableObject {
                 report.append([
                     "options": options, "chance": c.chance ?? 0, "language": language(c), "printingOpen": printingOpen(c),
                     "readNumbers": (c.read.numbers ?? []).map(\.printed), "year": c.read.year ?? 0,
+                    "corners": c.corners.map { [Double($0.x), Double($0.y)] },
                     "photo": name, "seconds": Date().timeIntervalSince(started),
                     "readName": c.read.name, "readNumber": c.read.number?.printed ?? "", "readCode": c.read.setCode ?? "",
                     "readHP": c.read.hp, "japanese": c.read.japanese, "confidence": c.confidence.rawValue,

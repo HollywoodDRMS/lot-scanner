@@ -108,6 +108,41 @@ final class IdentifyTests: XCTestCase {
         XCTAssertTrue(turned.asPartOfACard(aspect: 1).contains { abs($0.box.minX - 0.2) < 0.001 && abs($0.box.height - 0.56) < 0.001 })
     }
 
+    /// A tilted card with a big frame printed on it, on a table that's lighter on one side: the card's own edge must win
+    func testOutlinesTheCardNotItsFrame() {
+        let f = UIGraphicsImageRendererFormat()
+        f.scale = 1
+        let size = CGSize(width: 900, height: 1200)
+        let img = UIGraphicsImageRenderer(size: size, format: f).image { c in
+            let g = CGGradient(colorsSpace: nil, colors: [UIColor(red: 0.45, green: 0.3, blue: 0.2, alpha: 1).cgColor,
+                                                          UIColor(red: 0.6, green: 0.42, blue: 0.3, alpha: 1).cgColor] as CFArray, locations: nil)!
+            c.cgContext.drawLinearGradient(g, start: .zero, end: CGPoint(x: 900, y: 0), options: [])
+            c.cgContext.translateBy(x: 450, y: 600)
+            c.cgContext.rotate(by: 0.12)
+            UIColor.yellow.setFill()
+            UIBezierPath(roundedRect: CGRect(x: -250, y: -350, width: 500, height: 700), cornerRadius: 22).fill()
+            UIColor.blue.setFill()
+            c.fill(CGRect(x: -200, y: -270, width: 400, height: 270))
+        }
+        let found = CardOutline.find(img.cgImage!)
+        XCTAssertEqual(found.count, 1)
+        guard let q = found.first else { return }
+        // where the card's top left corner really is (Vision counts from the bottom)
+        let x = 450 - 250 * cos(0.12) + 350 * sin(0.12), y = 600 - 250 * sin(0.12) - 350 * cos(0.12)
+        XCTAssertEqual(q.topLeft.x, x / 900, accuracy: 0.012)
+        XCTAssertEqual(1 - q.topLeft.y, y / 1200, accuracy: 0.012)
+        XCTAssertEqual(hypot((q.topRight.x - q.topLeft.x) * 900, (q.topRight.y - q.topLeft.y) * 1200), 500, accuracy: 15)
+        XCTAssertEqual(hypot((q.bottomLeft.x - q.topLeft.x) * 900, (q.bottomLeft.y - q.topLeft.y) * 1200), 700, accuracy: 15)
+    }
+
+    func testEmptyTableHasNoCards() {
+        let img = UIGraphicsImageRenderer(size: CGSize(width: 600, height: 800)).image { c in
+            UIColor.brown.setFill()
+            c.fill(CGRect(x: 0, y: 0, width: 600, height: 800))
+        }
+        XCTAssertTrue(CardOutline.find(img.cgImage!).isEmpty)
+    }
+
     func testArtworkPicksBetweenCardsWithTheSameNumber() {
         // the three Gunko leaders all say OP18-060
         let cards = [card(1, "Saint Gunko", "OP18-060", game: .onepiece), card(2, "Saint Gunko (Alternate Art)", "OP18-060", game: .onepiece),

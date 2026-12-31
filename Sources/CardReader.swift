@@ -23,12 +23,9 @@ enum CardReader {
     static func read(_ photo: UIImage, index: CardIndex) -> [FoundCard] {
         guard let cg = upright(photo, maxSide: 4032) else { return [] }
         let ci = CIImage(cgImage: cg)
-        var quads = findRectangles(ci)
-        // look again with more contrast: finds light cards on light tables and cards in shadow
-        if let strong = contrast(ci) { quads = tidy(quads + findRectangles(strong), aspectFix: ci.extent.width / max(ci.extent.height, 1)) }
-        // nothing card-shaped found: try the document finder, then treat the whole photo as one card
-        if quads.isEmpty, let q = findDocument(ci) { quads = [q] }
-        if quads.isEmpty { quads = [Quad.whole] }
+        // every box that could be a card, from different finders (more contrast finds light cards on light tables)
+        let boxes = findRectangles(ci) + (contrast(ci).map { findRectangles($0) } ?? []) + CardOutline.find(cg)
+        let quads = mostCardLike(ci, boxes)
         let read = quads.compactMap { q in readCard(ci, q, index: index).map { (q, $0) } }
         var found = wholeCards(ci, read, index: index).filter { card in
             // looks like no card at all and has no readable text: probably not a card
@@ -41,6 +38,45 @@ enum CardReader {
             let ax = a.corners.map(\.x).reduce(0, +) / 4, bx = b.corners.map(\.x).reduce(0, +) / 4
             return abs(ay - by) > 0.08 ? ay < by : ax < bx
         }
+    }
+
+    /// Keeps the boxes whose inside looks most like a real card. Boxes around a part of a card, or around several cards,
+    /// look like no card at all, so the picture itself decides which finder was right.
+    private static func mostCardLike(_ ci: CIImage, _ boxes: [Quad]) -> [Quad] {
+        let aspect = ci.extent.width / max(ci.extent.height, 1)
+        guard CardVision.shared.ready, let pictures = CardVision.shared.index else {
+            let q = tidy(boxes, aspectFix: aspect)
+            return q.isEmpty ? [findDocument(ci) ?? Quad.whole] : q
+        }
+        func score(_ q: Quad) -> Float {
+            flatten(ci, q).flatMap { bestLook(ci, q, $0, pictures, quick: true) }?.top ?? 0
+        }
+        var different: [Quad] = []
+        for q in boxes where !different.contains(where: { $0.nearlySame(as: q) }) { different.append(q) }
+        var scored = different.map { ($0, score($0)) }
+        if !scored.contains(where: { $0.1 > 0.6 }) {
+            // nothing looks like a card yet: the outline of a page, and the whole photo
+            for q in [findDocument(ci), Quad.whole].compactMap({ $0 }) { scored.append((q, score(q))) }
+        }
+        var kept: [Quad] = []
+        for (q, like) in scored.sorted(by: { $0.1 > $1.1 }) where like > 0.55 && !kept.contains(where: { overlap($0.box, q.box) > 0.4 }) {
+            kept.append(q)
+        }
+        // boxes that look like no known card stay too, unless they belong to a card that was found or go around one
+        let rest = tidy(scored.filter { s in s.1 <= 0.55 && !kept.contains { overlap($0.box, s.0.box) > 0.4 } }.map(\.0), aspectFix: aspect)
+        let all = kept + (kept.isEmpty ? rest : rest.filter { $0.box != Quad.whole.box })
+        return all.isEmpty ? [Quad.whole] : all
+    }
+
+    /// Fast, for the live camera: both finders, sorted out by their shape alone
+    static func findCards(_ ci: CIImage, minimumSize: Float) -> [Quad] {
+        let e = ci.extent
+        let k = 360 / max(e.width, e.height, 1)
+        let small = ci.transformed(by: CGAffineTransform(translationX: -e.minX, y: -e.minY)).transformed(by: CGAffineTransform(scaleX: k, y: k))
+        let outlines = context.createCGImage(small, from: small.extent.integral).map(CardOutline.find) ?? []
+        let least = CGFloat(minimumSize)
+        return tidy(findRectangles(ci, minimumSize: minimumSize) + outlines.filter { min($0.box.width, $0.box.height) >= least },
+                    aspectFix: e.width / max(e.height, 1))
     }
 
     private static func likeness(_ card: FoundCard) -> Double {
@@ -57,8 +93,7 @@ enum CardReader {
         for (q, card) in read where weak(card) {
             // part of a card that was already put together
             if done.contains(where: { $0.0.box.contains(q.center) }) { continue }
-            var tries = q.asPartOfACard(aspect: ci.extent.width / max(ci.extent.height, 1))
-            if read.count == 1 { tries += [findDocument(ci), Quad.whole].compactMap { $0 } }
+            let tries = q.asPartOfACard(aspect: ci.extent.width / max(ci.extent.height, 1))
             var best: (Quad, Float)?
             for t in tries {
                 guard let flat = flatten(ci, t), let look = bestLook(ci, t, flat, pictures, quick: true) else { continue }
@@ -116,7 +151,7 @@ enum CardReader {
     static func flatCard(_ photo: UIImage) -> CGImage? {
         guard let cg = upright(photo, maxSide: 4032) else { return nil }
         let ci = CIImage(cgImage: cg)
-        guard let q = findRectangles(ci, minimumSize: 0.3).first ?? findDocument(ci), let flat = flatten(ci, q) else { return nil }
+        guard let q = findCards(ci, minimumSize: 0.3).first ?? findDocument(ci), let flat = flatten(ci, q) else { return nil }
         let up = flat.extent.width > flat.extent.height ? flat.oriented(.right) : flat
         return context.createCGImage(up, from: up.extent)
     }
@@ -282,6 +317,10 @@ enum CardReader {
             return CGRect(x: xs.min()!, y: ys.min()!, width: xs.max()! - xs.min()!, height: ys.max()! - ys.min()!)
         }
         var center: CGPoint { CGPoint(x: box.midX, y: box.midY) }
+        func nearlySame(as o: Quad) -> Bool {
+            let a = box, b = o.box
+            return max(abs(a.minX - b.minX), abs(a.maxX - b.maxX), abs(a.minY - b.minY), abs(a.maxY - b.maxY)) < 0.006
+        }
         /// Every corner moved away from (or towards) the middle
         func resized(by change: CGFloat) -> Quad {
             let c = CGPoint(x: (topLeft.x + topRight.x + bottomRight.x + bottomLeft.x) / 4,
@@ -434,6 +473,7 @@ enum CardReader {
 
     private static let skipWords = ["basic", "stage", "trainer", "supporter", "item", "stadium", "evolves",
                                     "pokemon tool", "pokémon tool", "energy", "put ", "level-up", "restored", "tera",
+                                    "counter", "sample", "character", "leader", "don!!",
                                     "たね", "進化", "1進化", "2進化", "サポート", "グッズ", "スタジアム", "ポケモンのどうぐ"]
 
     /// - Parameter anyTurn: the picture is known to be the right way up (so a number near the top is fine to ignore)

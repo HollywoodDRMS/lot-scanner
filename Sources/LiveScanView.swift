@@ -141,7 +141,7 @@ final class LiveEngine: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
     private func process(_ ci: CIImage) {
         let now = Date()
         let size = ci.extent.size
-        var quads = CardReader.findRectangles(ci, minimumSize: mode == .stack ? 0.3 : 0.1)
+        var quads = CardReader.findCards(ci, minimumSize: mode == .stack ? 0.3 : 0.1)
         if mode == .stack {
             quads = Array(quads.sorted { $0.box.width * $0.box.height > $1.box.width * $1.box.height }.prefix(1))
             processStack(ci, quads.first, now: now)
