@@ -146,7 +146,11 @@ enum CardReader {
         // which language? Only worth the time when the picture could be either, or nothing English was read
         let close = look.likeness.indices.sorted { look.likeness[$0] > look.likeness[$1] }.prefix(8)
             .compactMap { index.card(pictures.ids[$0]) }
-        let couldBeJapanese = close.contains { $0.set.japanese || $0.set.game == .onepiece } || text.name.isEmpty
+        // an English name that fits one of those cards, plus its number, can only be read off an English card
+        let plainEnglish = CardText.japaneseLetters(text.lines) == 0 && close.contains { c in
+            (text.numbers ?? []).contains { Identifier.compare($0, c) == 1 } && CardText.nameScore(text.name, c.name) >= 0.85
+        }
+        let couldBeJapanese = !plainEnglish && (close.contains { $0.set.japanese || $0.set.game == .onepiece } || text.name.isEmpty)
         var languageKnown = !text.name.isEmpty && text.number != nil && !couldBeJapanese
         if couldBeJapanese {
             let (jp, _) = readText(look.image, languages: ["ja-JP", "en-US"], anyTurn: true)
