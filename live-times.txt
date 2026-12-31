@@ -1,0 +1,13 @@
+173 frames, 0.04 s each; 6 cards read, 4.88 s each
+text en-US: 6 x 1.929 s = 11.6 s
+boxes: 173 x 0.044 s = 7.6 s
+text: 6 x 1.167 s = 7.0 s
+small picture: 9 x 0.687 s = 6.2 s
+full picture: 6 x 0.900 s = 5.4 s
+fingerprint: 15 x 0.218 s = 3.3 s
+identify: 6 x 0.043 s = 0.3 s
+compare: 15 x 0.011 s = 0.2 s
+glare check: 6 x 0.014 s = 0.1 s
+photo problems: 6 x 0.013 s = 0.1 s
+sort: 6 x 0.006 s = 0.0 s
+centering: 6 x 0.002 s = 0.0 s
