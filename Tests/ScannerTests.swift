@@ -128,7 +128,8 @@ final class IdentifyTests: XCTestCase {
         XCTAssertEqual(found.count, 1)
         guard let q = found.first else { return }
         // where the card's top left corner really is (Vision counts from the bottom)
-        let x = 450 - 250 * cos(0.12) + 350 * sin(0.12), y = 600 - 250 * sin(0.12) - 350 * cos(0.12)
+        let t: CGFloat = 0.12
+        let x: CGFloat = 450 - 250 * cos(t) + 350 * sin(t), y: CGFloat = 600 - 250 * sin(t) - 350 * cos(t)
         XCTAssertEqual(q.topLeft.x, x / 900, accuracy: 0.012)
         XCTAssertEqual(1 - q.topLeft.y, y / 1200, accuracy: 0.012)
         XCTAssertEqual(hypot((q.topRight.x - q.topLeft.x) * 900, (q.topRight.y - q.topLeft.y) * 1200), 500, accuracy: 15)
