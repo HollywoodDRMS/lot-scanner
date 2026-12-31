@@ -141,7 +141,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete latest --yes --cleanup-tag || true
-          gh release create latest LotScanner.ipa --target main --title "Lot Scanner (latest build)" --notes "Download LotScanner.ipa and install it with Sideloadly."
+          gh release create latest LotScanner.ipa --target main --title "Lot Scanner (latest build)" --notes "Download LotScanner.ipa and install it with Signulous or Sideloadly."
 
       - name: Scan the test photos on a virtual iPhone
         continue-on-error: true
@@ -174,7 +174,11 @@ jobs:
             xcrun simctl terminate "$udid" $app || true
           }
           # 1) scan the test photos (cards on a table, scattered, binder page, Japanese cards)
-          rec_run scan 200 -testLot 1 -testAsking 1
+          xcrun simctl launch "$udid" $app -testLot 1 -testAsking 1
+          for i in $(seq 1 150); do sleep 10; [ -f "$docs/test-done.txt" ] && break; done
+          echo "test photos finished: $(cat "$docs/test-done.txt" 2>/dev/null || echo no)"
+          sleep 3; shot scan-end
+          xcrun simctl terminate "$udid" $app || true
           cp "$docs/test-results.json" shots/test-results.json || true
           mkdir -p shots/crops
           ls "$docs/lots/pictures/" | grep '^card-' | head -40 | while read f; do cp "$docs/lots/pictures/$f" shots/crops/; done || true
@@ -194,6 +198,17 @@ jobs:
           # 3) live scan, with a test photo sliding past like a camera moving over the table
           rec_run live 45 -fakeCamera lot-1-table.jpg
           ls -la shots
+
+      - name: Keep the screenshots with this run
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: |
+            shots/*.png
+            shots/*.txt
+            shots/*.json
+          retention-days: 7
 
       - name: Save screenshots to the screenshots branch
         continue-on-error: true
