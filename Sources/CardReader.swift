@@ -24,7 +24,7 @@ enum CardReader {
         guard let cg = upright(photo, maxSide: 4032) else { return [] }
         let ci = CIImage(cgImage: cg)
         // every box that could be a card, from different finders (more contrast finds light cards on light tables)
-        let boxes = findRectangles(ci) + (contrast(ci).map { findRectangles($0) } ?? []) + CardOutline.find(cg)
+        let boxes = findRectangles(ci) + (contrast(ci).map { findRectangles($0) } ?? []) + CardFinder.find(cg)
         let quads = mostCardLike(ci, boxes)
         let read = quads.compactMap { q in readCard(ci, q, index: index).map { (q, $0) } }
         var found = wholeCards(ci, read, index: index).filter { card in
@@ -73,7 +73,7 @@ enum CardReader {
         let e = ci.extent
         let k = 360 / max(e.width, e.height, 1)
         let small = ci.transformed(by: CGAffineTransform(translationX: -e.minX, y: -e.minY)).transformed(by: CGAffineTransform(scaleX: k, y: k))
-        let outlines = context.createCGImage(small, from: small.extent.integral).map(CardOutline.find) ?? []
+        let outlines = context.createCGImage(small, from: small.extent.integral).map(CardFinder.find) ?? []
         let least = CGFloat(minimumSize)
         return tidy(findRectangles(ci, minimumSize: minimumSize) + outlines.filter { min($0.box.width, $0.box.height) >= least },
                     aspectFix: e.width / max(e.height, 1))

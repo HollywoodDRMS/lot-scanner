@@ -124,7 +124,7 @@ final class IdentifyTests: XCTestCase {
             UIColor.blue.setFill()
             c.fill(CGRect(x: -200, y: -270, width: 400, height: 270))
         }
-        let found = CardOutline.find(img.cgImage!)
+        let found = CardFinder.find(img.cgImage!)
         XCTAssertEqual(found.count, 1)
         guard let q = found.first else { return }
         // where the card's top left corner really is (Vision counts from the bottom)
@@ -141,7 +141,7 @@ final class IdentifyTests: XCTestCase {
             UIColor.brown.setFill()
             c.fill(CGRect(x: 0, y: 0, width: 600, height: 800))
         }
-        XCTAssertTrue(CardOutline.find(img.cgImage!).isEmpty)
+        XCTAssertTrue(CardFinder.find(img.cgImage!).isEmpty)
     }
 
     func testArtworkPicksBetweenCardsWithTheSameNumber() {

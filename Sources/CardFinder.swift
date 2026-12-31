@@ -5,7 +5,7 @@ import Foundation
 /// the card's own edge. This one learns the table's colour from the edges of the photo and outlines whatever isn't table.
 /// It needs a fairly plain table, so the two are used together (CardReader tries every outline and keeps the best).
 /// Tried out in Python first on the photos version 2 got wrong: it found the card in 58 of 60.
-enum CardOutline {
+enum CardFinder {
     private static let side = 360
 
     /// Outlines of everything card-shaped (Vision's corners: 0 to 1, bottom-left origin)
